@@ -19,12 +19,11 @@ interface Props {
   /** The wide card: image beside the text on desktop, inset image above it below. */
   featured?: boolean;
   mirrored?: boolean;
-  optimized?: boolean;
   pillAction?: boolean;
   flowAction?: boolean;
 }
 
-const { project, href, labels, insideLabels, meta, problem, whatItDoes, featured = false, mirrored = false, optimized = false, pillAction = false, flowAction = false } = Astro.props;
+const { project, href, labels, insideLabels, meta, problem, whatItDoes, featured = false, mirrored = false, pillAction = false, flowAction = false } = Astro.props;
 
 const facts = [
   { label: labels.problem, value: problem },
@@ -49,7 +48,7 @@ const factLists = [
 <article class:list={['card', { featured, mirrored, 'flow-action': flowAction }]}>
   {
     project.coverImage && (
-      optimized ? <Image class="cover" src={project.coverImage} alt={project.coverImageAlt ?? ''} loading="lazy" /> : <img class="cover" src={project.coverImage.src} width={project.coverImage.width} height={project.coverImage.height} alt={project.coverImageAlt ?? ''} loading="lazy" />
+      <Image class="cover" src={project.coverImage} alt={project.coverImageAlt ?? ''} loading="lazy" />
     )
   }
   <div class="body">
