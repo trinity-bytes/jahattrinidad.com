@@ -227,4 +227,5 @@ Owner: "antes de cerrar sesion quisiera que mejoremos e tema de seo y de la inde
 
 - [x] Search results for the owner's name on Google, Bing, DuckDuckGo and Ecosia, and Bing Webmaster Tools → `reports/seo-search-results.md` (F1–F10, owner actions). Google ranks the site first; Bing knew only `/`.
 - [x] The 25 production sitemap URLs submitted in Bing Webmaster Tools → URL Submission (2026-11-26, "Success: 25 URLs submitted").
-- [ ] T7 (code: mostly done, close-out in "T3 and T7 — state at interruption") and T8 (owner), table above.
+- [x] T7 closed on `feat/t3-t7-closeout` (`832174b`, `d9bf8aa`, `reports/code-t7-seo.md`), merged into `develop`.
+- [ ] T8 (owner), table above.
