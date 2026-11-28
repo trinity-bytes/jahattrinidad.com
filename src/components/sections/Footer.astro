@@ -1,5 +1,5 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import hill from '../../assets/hero/near-hill.png';
 import blueHour from '../../assets/footer/blue-hour.png';
 import type { Dictionary } from '../../lib/i18n';
@@ -26,7 +26,7 @@ const fill = await getImage({ src: blueHour, format: 'webp' });
 ---
 <footer class:list={['footer', { compact }]}>
   <div class="hill" aria-hidden="true">
-    <img src={hill.src} alt="" />
+    <Picture src={hill} formats={['avif', 'webp']} widths={[1746, 2400, 2952]} sizes="max(1746.36px, 108vw)" alt="" loading="lazy" />
     <div class="fade"></div>
   </div>
   <div class="content">

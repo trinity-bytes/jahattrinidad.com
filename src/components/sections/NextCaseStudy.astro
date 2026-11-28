@@ -7,7 +7,7 @@ import Backgrounds from './Backgrounds.astro';
 interface Props { project: CollectionEntry<'projects'>; href: string; allWorkHref: string; strings: Dictionary; kind: 'case-study' | 'project' }
 const { project, href, allWorkHref, strings: t, kind } = Astro.props;
 ---
-<section class="next"><Backgrounds variant="values" next="none" /><div class="container content"><header><h2>{t.caseStudy.nextProjectHeading}</h2><BackLink href={allWorkHref} label={t.caseStudy.allWork} /></header><ProjectCard project={project.data} href={href} meta={project.data.kind} problem={project.data.problem} whatItDoes={project.data.whatItDoes} labels={{...t.common, seeProject:t.work.seeProject}} insideLabels={t.home.inside.work.rowLabels} featured optimized pillAction={kind === 'case-study'} flowAction /></div></section>
+<section class="next"><Backgrounds variant="values" next="none" /><div class="container content"><header><h2>{t.caseStudy.nextProjectHeading}</h2><BackLink href={allWorkHref} label={t.caseStudy.allWork} /></header><ProjectCard project={project.data} href={href} meta={project.data.kind} problem={project.data.problem} whatItDoes={project.data.whatItDoes} labels={{...t.common, seeProject:t.work.seeProject}} insideLabels={t.home.inside.work.rowLabels} featured pillAction={kind === 'case-study'} flowAction /></div></section>
 <style>
   .next {
     position: relative;
