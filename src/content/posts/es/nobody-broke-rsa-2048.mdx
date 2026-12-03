@@ -1,0 +1,133 @@
+---
+title: 'Nadie rompió RSA-2048. Lo que pasó dice más sobre nosotros'
+description: 'Cómo una revelación real sobre criptografía de retículas se convirtió en "un laboratorio de IA rompió RSA" en dos semanas, y por qué tanta gente lo creyó.'
+lang: 'es'
+type: 'essay'
+translationKey: 'nobody-broke-rsa-2048'
+publishDate: 2026-12-02
+tags: ['seguridad', 'criptografía', 'ia']
+cover: '../../../assets/covers/posts/nobody-broke-rsa-2048.png'
+draft: false
+---
+
+Durante unas dos semanas, una frase recorrió X más rápido que cualquier
+paper: *un laboratorio de IA de frontera rompió RSA-2048*. Si eso fuera
+cierto, sería el fin de buena parte del cifrado que protege la banca en
+línea, las VPN, el software firmado y los certificados de los sitios web.
+
+<mark>No es cierto.</mark> Hasta hoy, nadie ha publicado los dos factores primos de una
+clave RSA de 2048 bits, y ningún laboratorio ha dicho haberlo logrado. Pero
+sí pasó algo real, y creo que es más interesante que el rumor.
+
+## Lo que realmente pasó
+
+El **30 de noviembre**, Anthropic publicó cuatro papers teóricos sobre
+criptografía de retículas (*lattices*), la base matemática de los nuevos
+estándares poscuánticos ML-KEM y ML-DSA. El resultado principal es un
+algoritmo cuántico que, en teoría, resuelve algunos de esos problemas más
+rápido que los métodos conocidos, pero solo con claves muchísimo más grandes
+que las que se usan en la práctica. Con claves reales, es mucho más lento que
+lo que ya existe. Según Anthropic, los resultados se obtuvieron con modelos
+de Claude que aún no ha lanzado. <mark>RSA no se menciona ni una sola vez.</mark>
+
+Ese mismo día, el **Cryptography Incident Review Group**, un grupo de 21
+criptógrafos entre los que están Dan Boneh, Matthew Green, Nadia Heninger y
+Chris Peikert, publicó su evaluación. Para describir lo que costaría el
+ataque contra los estándares actuales usan una sola palabra: "galáctico". Su
+recomendación es seguir migrando a criptografía poscuántica, preferir
+esquemas híbridos y diseñar sistemas que permitan cambiar de algoritmo
+rápidamente.
+
+Y el **2 de diciembre**, Washington publicó dos comunicados. En el primero,
+firmado en conjunto por la Oficina Nacional del Director Cibernético, la NSA
+y CISA, se lee que "empresas estadounidenses de SI han revelado
+descubrimientos que afectan la seguridad de parte de la criptografía en uso",
+pero que esos avances "no representan una amenaza inmediata y
+generalizada". SI es la sigla en inglés de *superinteligencia*, el término que
+usa el comunicado para los modelos de IA de frontera. En el segundo, la NSA pidió a los sistemas de seguridad
+nacional acelerar *de inmediato* la migración a criptografía poscuántica.
+
+<mark>No hay una amenaza inmediata, pero hay que actuar de inmediato.</mark> Las dos cosas
+son ciertas a la vez, y ese matiz es justo lo que se perdió en el camino.
+
+## Mi lectura: una filtración convertida en teléfono descompuesto
+
+Hay una fecha que me convenció. El grupo de revisión cuenta que Anthropic
+compartió sus resultados con varios de sus miembros el **16 de noviembre**.
+El primer rastro público del rumor que se ha podido reconstruir es un post
+del **15 de noviembre**, y no hablaba de RSA, sino de firmas digitales. Unos
+días después, la gente preguntaba por ataques a Ring-LWE, que es un problema
+de retículas. Luego se habló de "factorización". Y al final, de "RSA-2048".
+
+Mi teoría es que gente cercana a la investigación supo que venía algo grande y lo
+comentó antes de que se hiciera público. Cada vez que alguien lo repetía, lo
+simplificaba un poco más, hasta que un resultado teórico sobre retículas se
+convirtió en el fin de RSA. Kostas Kryptos lo describió como un teléfono
+descompuesto antes de que salieran los papers, y creo que no se equivocó.
+
+Hubo un momento que muestra lo poco que hacía falta. El 29 de noviembre, un
+día antes del anuncio, Steve Weis, ingeniero de Anthropic, publicó el enlace
+al sitio del grupo de revisión, sin ningún comentario. Siete millones de
+visualizaciones. Después aclaró que se trata de un grupo independiente, no
+de Anthropic, y que su post "no debía tomarse como ningún tipo de anuncio".
+Le creo. Ese es justamente el punto: <mark>nadie tuvo que mentir.</mark> Bastó un
+enlace sin contexto.
+
+## No fue una sola empresa
+
+Los dos comunicados del gobierno hablan en plural: <mark>"empresas de SI"</mark>. Y en las
+notas del propio grupo de revisión se mencionan ataques recientes a
+retículas estructuradas basados en una refutación de la Hipótesis del Tiempo
+Exponencial que hizo OpenAI. Es decir, hay al menos dos laboratorios con
+evidencia pública.
+
+Mi apuesta es que ese plural se refiere a los grandes laboratorios más
+cercanos al gobierno de Estados Unidos: Anthropic, OpenAI, Google y xAI. Esa
+parte es una inferencia mía; ningún comunicado lo confirma, y con gusto me
+corrijo si algún laboratorio dice lo contrario.
+
+## Lo que me preocupa
+
+El rumor era absurdo: factorizar en tiempo polinomial, P igual a NP, el fin
+de la privacidad. Y aun así, mucha gente seria no lo descartó. Musk dijo que
+lo había "escuchado de varias personas". La oficina federal de seguridad
+informática de Alemania dijo que sus expertos estaban "revisando el asunto
+intensamente". Y un grupo con algunos de los mejores criptógrafos del mundo
+estaba listo para evaluar lo que saliera.
+
+Eso dice mucho del momento en que estamos. La IA avanza tan rápido que casi
+cualquier cosa suena posible, y no tenemos una forma confiable de distinguir
+lo posible de lo cierto mientras está pasando. Si el rumor hubiera sido
+real, el impacto habría llegado a cada país, a cada banco y a cada persona
+con un teléfono, y la migración, que la NSA hoy llama urgente, lleva años.
+
+Como desarrollador, mi conclusión es aburrida y práctica: saber dónde usan
+RSA y curvas elípticas nuestros sistemas, preferir librerías que ya soporten
+intercambio de claves híbrido poscuántico, y diseñar para que cambiar de
+algoritmo sea cuestión de configuración y no una reescritura.
+
+## El día que no sea un rumor
+
+Esta vez el rumor era falso. Pero, siendo honestos: cuando lo leíste por
+primera vez, ¿te sonó imposible? A mí no. Y eso, más que cualquier paper, es
+la verdadera noticia.
+
+Así que te dejo la pregunta que no dejo de hacerme: ¿qué va a pasar el día
+en que no sea un rumor? La NSA ya advierte que hay adversarios recolectando
+datos cifrados hoy para leerlos cuando puedan. Cada mensaje, contrato e
+historia clínica que protegemos con la criptografía actual es una carta
+sellada que alguien abrirá en una fecha que no conocemos. Lo único que
+sabemos es que lo que no hayamos migrado para entonces nunca estuvo
+realmente a salvo.
+
+<p><mark>El rumor era falso. La cuenta regresiva, no.</mark></p>
+
+## Fuentes
+
+- <Source lang="es" href="https://x.com/AnthropicAI/status/2127538548119339339" label="Anuncio de Anthropic, 30 de noviembre" />
+- <Source lang="es" href="https://cirg.org/statements/1/" label="Cryptography Incident Review Group, evaluación inicial" />
+- <Source lang="es" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" label="Comunicado conjunto de ONCD, NSA y CISA, 2 de diciembre" />
+- <Source lang="es" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" label="Comunicado de la NSA, 2 de diciembre" />
+- <Source lang="es" href="https://www.reuters.com/business/media-telecom/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-2026-11-30/" label="Reuters sobre la revisión del BSI, 30 de noviembre" />
+- <Source lang="es" href="https://x.com/kostascrypto/status/2126869849456431452" label="Kostas Kryptos sobre el teléfono descompuesto" />
+- <Source lang="es" href="https://x.com/sweis/status/2126956656768799014" label="Post de Steve Weis con el enlace al grupo" />

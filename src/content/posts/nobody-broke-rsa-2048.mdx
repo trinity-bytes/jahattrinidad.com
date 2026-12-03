@@ -1,0 +1,130 @@
+---
+title: 'Nobody broke RSA-2048. What happened says more about us'
+description: 'How a real disclosure about lattice cryptography became "an AI lab broke RSA" in two weeks, and why so many people believed it.'
+lang: 'en'
+type: 'essay'
+translationKey: 'nobody-broke-rsa-2048'
+publishDate: 2026-12-02
+tags: ['security', 'cryptography', 'ai']
+cover: '../../assets/covers/posts/nobody-broke-rsa-2048.png'
+draft: false
+---
+
+For about two weeks, a sentence travelled around X faster than any paper
+ever could: *a frontier AI lab broke RSA-2048*. If that were true, it would
+be the end of most of the encryption that protects bank sessions, VPNs,
+signed software and website certificates.
+
+<mark>It is not true.</mark> As of today nobody has published the two prime factors of a
+2048-bit RSA key, and no lab has claimed to. But something real did happen,
+and I think it is more interesting than the rumor.
+
+## What actually happened
+
+On **November 30**, Anthropic released four theoretical papers on lattice
+cryptography, the math behind the new post-quantum standards ML-KEM and
+ML-DSA. The headline result is a quantum algorithm that, in theory, attacks
+some of those problems faster than known methods, but only at key sizes far
+larger than anyone uses. For real keys it is dramatically slower than what
+already exists. Anthropic says the results were found with unreleased Claude
+models. <mark>RSA is not mentioned once.</mark>
+
+The same day, the **Cryptography Incident Review Group**, 21 cryptographers
+including Dan Boneh, Matthew Green, Nadia Heninger and Chris Peikert,
+published its assessment. Their word for the cost of the attack against the
+current standards is "galactic". Their advice: keep migrating to
+post-quantum cryptography, prefer hybrid schemes, and build systems that can
+swap algorithms quickly.
+
+Then, on **December 2**, two statements came out of Washington. A joint one
+from the Office of the National Cyber Director, the NSA and CISA says that
+"American SI companies have disclosed discoveries that impact the security
+of some cryptography currently in use", and that these advances "do not
+present an immediate and widespread threat". SI stands for superintelligence,
+the statement's term for frontier AI models. The NSA, on its own, told
+national security systems to *immediately* accelerate the move to
+post-quantum cryptography.
+
+<mark>Not an immediate threat, and move immediately.</mark> Both are true at once, and
+that nuance is exactly what got lost along the way.
+
+## My read: a leak that played telephone
+
+Here is the date that convinced me. The review group writes that Anthropic
+shared its results with several of its members on **November 16**. The
+earliest public trace of the rumor that people have reconstructed so far is
+a post from **November 15**, and it did not talk about RSA at all. It
+talked about signatures. A few days later people were asking about attacks
+on Ring-LWE, which is lattices. Then it became "factoring". Then it became
+"RSA-2048".
+
+My theory is that people close to the work heard that something big was
+coming and talked about it before it was public. Every retelling simplified
+it a little more, until a theoretical result about lattices became the end
+of RSA. Kostas Kryptos called it a game of telephone before the papers were
+out, and I think he was right about the shape of it.
+
+There was even a moment that shows how little it took. On November 29, a
+day before the announcement, Steve Weis, an Anthropic engineer, posted a
+bare link to the review group's site. Seven million views. He later
+clarified that it is an independent group, not an Anthropic one, and that
+the post "should not be taken as any sort of announcement". I believe him.
+That is precisely the point: <mark>nobody had to lie.</mark> A link without context was
+enough fuel.
+
+## It was not one company
+
+Both government statements use the plural: <mark>"SI companies"</mark>. The review
+group's own notes mention recent attacks on structured lattices built on
+OpenAI's refutation of the Exponential Time Hypothesis. So at least two labs
+are on record.
+
+My bet is that the plural covers the big ones closest to the US government:
+Anthropic, OpenAI, Google and xAI. That part is my inference, not something
+any statement confirms, and I would like to be corrected if a lab says
+otherwise.
+
+## The part that worries me
+
+The rumor was absurd. Factoring in polynomial time, P equals NP, the end of
+privacy. And yet a lot of serious people did not dismiss it. Musk said he
+had "heard this from a few people". Germany's federal security office said
+its experts were "reviewing the matter intensively". A group of some of the
+best cryptographers alive was ready to assess whatever came out.
+
+That tells me where we are. AI is moving fast enough that almost anything
+sounds plausible, and we do not have a reliable way to tell the plausible
+from the true while it is happening. If the rumor had been real, the
+impact would have reached every country, every bank and every person with a
+phone, and the migration, which the NSA is now calling urgent, takes years.
+
+What I take from it as a developer is boring and practical: know where your
+systems use RSA and elliptic curves, prefer libraries that already support
+hybrid post-quantum key exchange, and design so that the algorithm is a
+configuration, not a rewrite.
+
+## The day it is not a rumor
+
+This time the rumor was false. But be honest with yourself: when you first
+read it, did it sound impossible? It did not to me. And that, more than any
+paper, is the real news.
+
+So I will leave you with the question I cannot stop asking myself: what
+happens the day it is not a rumor? The NSA already warns that adversaries
+are collecting encrypted data today, to read it once they can. Every
+message, contract and medical record we protect with today's cryptography is
+a sealed letter with an opening date nobody has told us. We do not know that
+date. We only know that whatever we have not migrated by then was never
+really safe.
+
+<p><mark>The rumor was false. The deadline is not.</mark></p>
+
+## Sources
+
+- <Source lang="en" href="https://x.com/AnthropicAI/status/2127538548119339339" label="Anthropic's announcement, November 30" />
+- <Source lang="en" href="https://cirg.org/statements/1/" label="Cryptography Incident Review Group, initial assessment" />
+- <Source lang="en" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" label="Joint statement by ONCD, NSA and CISA, December 2" />
+- <Source lang="en" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" label="NSA press release, December 2" />
+- <Source lang="en" href="https://www.reuters.com/business/media-telecom/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-2026-11-30/" label="Reuters on the BSI review, November 30" />
+- <Source lang="en" href="https://x.com/kostascrypto/status/2126869849456431452" label="Kostas Kryptos on the game of telephone" />
+- <Source lang="en" href="https://x.com/sweis/status/2126956656768799014" label="Steve Weis's post linking the review group" />
