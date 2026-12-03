@@ -5,6 +5,7 @@ lang: 'es'
 type: 'essay'
 translationKey: 'nobody-broke-rsa-2048'
 publishDate: 2026-12-02
+updatedDate: 2026-12-03
 tags: ['seguridad', 'criptografía', 'ia']
 cover: '../../../assets/covers/posts/nobody-broke-rsa-2048.png'
 draft: false
@@ -43,9 +44,9 @@ firmado en conjunto por la Oficina Nacional del Director Cibernético, la NSA
 y CISA, se lee que "empresas estadounidenses de SI han revelado
 descubrimientos que afectan la seguridad de parte de la criptografía en uso",
 pero que esos avances "no representan una amenaza inmediata y
-generalizada". SI es la sigla en inglés de *superinteligencia*, el término que
-usa el comunicado para los modelos de IA de frontera. En el segundo, la NSA pidió a los sistemas de seguridad
-nacional acelerar *de inmediato* la migración a criptografía poscuántica.
+generalizada". SI es la sigla en inglés de *superinteligencia*, el término
+que usa el comunicado para los modelos de IA de frontera. En el segundo, la
+NSA pidió a los sistemas de seguridad nacional acelerar *de inmediato* la migración a criptografía poscuántica.
 
 <mark>No hay una amenaza inmediata, pero hay que actuar de inmediato.</mark> Las dos cosas
 son ciertas a la vez, y ese matiz es justo lo que se perdió en el camino.
@@ -54,13 +55,13 @@ son ciertas a la vez, y ese matiz es justo lo que se perdió en el camino.
 
 Hay una fecha que me convenció. El grupo de revisión cuenta que Anthropic
 compartió sus resultados con varios de sus miembros el **16 de noviembre**.
-El primer rastro público del rumor que se ha podido reconstruir es un post
+El primer rastro público del rumor que se ha podido reconstruir es una publicación
 del **15 de noviembre**, y no hablaba de RSA, sino de firmas digitales. Unos
 días después, la gente preguntaba por ataques a Ring-LWE, que es un problema
 de retículas. Luego se habló de "factorización". Y al final, de "RSA-2048".
 
-Mi teoría es que gente cercana a la investigación supo que venía algo grande y lo
-comentó antes de que se hiciera público. Cada vez que alguien lo repetía, lo
+Mi teoría es que gente cercana a la investigación supo que venía algo grande
+y lo comentó antes de que se hiciera público. Cada vez que alguien lo repetía, lo
 simplificaba un poco más, hasta que un resultado teórico sobre retículas se
 convirtió en el fin de RSA. Kostas Kryptos lo describió como un teléfono
 descompuesto antes de que salieran los papers, y creo que no se equivocó.
@@ -69,7 +70,7 @@ Hubo un momento que muestra lo poco que hacía falta. El 29 de noviembre, un
 día antes del anuncio, Steve Weis, ingeniero de Anthropic, publicó el enlace
 al sitio del grupo de revisión, sin ningún comentario. Siete millones de
 visualizaciones. Después aclaró que se trata de un grupo independiente, no
-de Anthropic, y que su post "no debía tomarse como ningún tipo de anuncio".
+de Anthropic, y que su publicación "no debía tomarse como ningún tipo de anuncio".
 Le creo. Ese es justamente el punto: <mark>nadie tuvo que mentir.</mark> Bastó un
 enlace sin contexto.
 
@@ -89,7 +90,7 @@ corrijo si algún laboratorio dice lo contrario.
 ## Lo que me preocupa
 
 El rumor era absurdo: factorizar en tiempo polinomial, P igual a NP, el fin
-de la privacidad. Y aun así, mucha gente seria no lo descartó. Musk dijo que
+de la privacidad. Y aun así, mucha gente seria no lo descartó. Elon Musk dijo que
 lo había "escuchado de varias personas". La oficina federal de seguridad
 informática de Alemania dijo que sus expertos estaban "revisando el asunto
 intensamente". Y un grupo con algunos de los mejores criptógrafos del mundo
@@ -100,9 +101,14 @@ cualquier cosa suena posible, y no tenemos una forma confiable de distinguir
 lo posible de lo cierto mientras está pasando. Si el rumor hubiera sido
 real, el impacto habría llegado a cada país, a cada banco y a cada persona
 con un teléfono, y la migración, que la NSA hoy llama urgente, lleva años.
+NIST ya fijó las fechas. En su informe final de transición, publicado en
+octubre, RSA y las curvas elípticas quedan obsoletos después de 2030 y
+prohibidos en sus estándares después de 2035. El mismo informe recuerda que
+pasar de un estándar a su adopción completa ha tomado históricamente entre
+10 y 20 años.
 
-Como desarrollador, mi conclusión es aburrida y práctica: saber dónde usan
-RSA y curvas elípticas nuestros sistemas, preferir librerías que ya soporten
+Como desarrollador, llego a una conclusión aburrida y práctica: saber en qué partes
+de nuestros sistemas se usan RSA y curvas elípticas, preferir librerías que ya soporten
 intercambio de claves híbrido poscuántico, y diseñar para que cambiar de
 algoritmo sea cuestión de configuración y no una reescritura.
 
@@ -122,6 +128,39 @@ realmente a salvo.
 
 <p><mark>El rumor era falso. La cuenta regresiva, no.</mark></p>
 
+## Actualización, 3 de diciembre
+
+Pasaron muchas cosas mientras escribía esto.
+
+El **2 de diciembre**, ocho empresas que compiten entre sí en casi todo
+firmaron el mismo párrafo: Amazon, Anthropic, Apple, Cloudflare, Google,
+Microsoft, OpenAI y Oracle. Respaldan la guía del gobierno de Estados
+Unidos y piden migrar a los estándares poscuánticos de NIST "lo antes
+posible". <mark>Cuando los rivales firman la misma frase, la fecha límite deja de ser
+un pronóstico.</mark>
+
+En paralelo corría otra historia. El **30 de noviembre**, el mismo día de
+los papers sobre retículas, Sam Altman y Dario Amodei publicaron ensayos por
+separado pidiendo frenar el desarrollo de la IA de frontera, y ambos
+contaron que sus empresas ya habían frenado su propio desarrollo, "con un
+costo competitivo real", en palabras de Altman.
+
+La respuesta de China fue que no. Su postura oficial ya era pública: en
+septiembre, cuando Altman, Amodei y Musk hicieron un llamado parecido, el vocero de la
+cancillería, Guo Jiakun, afirmó que "el alarmismo, la confrontación y la
+competencia despiadada solo obstaculizan los esfuerzos hacia una gobernanza
+global sólida de la IA". El **2 de diciembre**, en un foro de gobernanza en
+Hong Kong, Gao Wen, director del Peng Cheng Laboratory y asesor de la
+estrategia nacional de IA de China, lo resumió así: "El desarrollo es lo primero". El moderador del panel, Xue
+Lan, agregó que la automejora recursiva, es decir, una IA que construye a
+sus propias sucesoras, "ya está ocurriendo". Son expertos cercanos al
+Estado y no hablan por el gobierno, pero el mensaje es el mismo.
+
+Eso cambia la pregunta con la que cerré. La próxima debilidad quizá no la
+encuentre un laboratorio que llame a la NSA antes de publicar. Si un lado
+frena y el otro no, ese hallazgo podría no llegar como paper ni como
+rumor, sino en silencio.
+
 ## Fuentes
 
 - <Source lang="es" href="https://x.com/AnthropicAI/status/2127538548119339339" label="Anuncio de Anthropic, 30 de noviembre" />
@@ -129,5 +168,9 @@ realmente a salvo.
 - <Source lang="es" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" label="Comunicado conjunto de ONCD, NSA y CISA, 2 de diciembre" />
 - <Source lang="es" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" label="Comunicado de la NSA, 2 de diciembre" />
 - <Source lang="es" href="https://www.reuters.com/business/media-telecom/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-2026-11-30/" label="Reuters sobre la revisión del BSI, 30 de noviembre" />
+- <Source lang="es" href="https://csrc.nist.gov/pubs/ir/8547/final" label="NIST IR 8547, informe de transición a criptografía poscuántica, octubre de 2026" />
 - <Source lang="es" href="https://x.com/kostascrypto/status/2126869849456431452" label="Kostas Kryptos sobre el teléfono descompuesto" />
 - <Source lang="es" href="https://x.com/sweis/status/2126956656768799014" label="Post de Steve Weis con el enlace al grupo" />
+- <Source lang="es" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" label="Comunicado conjunto de ocho tecnológicas sobre criptografía poscuántica, 2 de diciembre" />
+- <Source lang="es" href="https://www.scmp.com/tech/tech-war/article/3376612/chinese-ai-experts-reject-anthropic-and-openai-calls-pace-frontier-research" label="South China Morning Post sobre el rechazo de expertos chinos, 3 de diciembre" />
+- <Source lang="es" href="https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202609/t20260914_12021997.html" label="Conferencia de prensa de la cancillería china, 14 de septiembre" />
