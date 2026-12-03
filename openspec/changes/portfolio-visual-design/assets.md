@@ -263,3 +263,27 @@ Natural colors, no heavy saturation, no text, no watermark.
 - "light heather dark green" contradicts itself; write "heather dark green".
 - The LinkedIn expression does not say "lips together, no teeth showing", unlike the social prompts. Add it if a result shows teeth.
 - A dark green shirt against green foliage can blend in. The rim light and the mid-tone background are what separate them, so check the edge of the shoulders in each result.
+
+## Post covers
+
+A post may set its own hero cover in its frontmatter (`cover`, an `image()` in the posts schema). Without one, the post hero keeps the generic early-morning mist and the near hill. Owner, 2026-12-02: the generic sky barely shows, and a cover chosen for the article says more. Approved board: Figma `2618:1890` ("Page hero · Post · Desktop · custom cover · proposal").
+
+How a cover is laid out (`src/components/sections/PageHero.astro`, `.has-cover`):
+
+- Desktop: the cover is full-bleed (`object-fit: cover`, `object-position: 50% 94%`) under a cream scrim from the left (90% → 65% at 45% → 0 at 72%), plus a short cream band under the nav so the language links stay legible.
+- Tablet and mobile: the project pages' option A. The text sits on cream and the cover is its own band under it (280 px on mobile, 400 px on tablet, `object-position: 75% 90%`).
+
+Rules for a cover image, so the covers stay in the same world as the page covers above:
+
+- Wide 3:2, at least 1536 × 1024, photorealistic, same light and palette as Notes A: cream and ivory, muted sage and grey-green, deep forest green only on a small accent, a faint sun-yellow touch. No blue, no sunset orange.
+- The left half, and the upper left most of all, stays plain and light for the title. The subject sits low on the right.
+- No people, no readable text, no logos, no screens. Any tech detail is added to the image afterwards in Figma (as below), not asked of the image model.
+- The file is exported already composited from Figma into `src/assets/covers/posts/<slug>.png`. The scrim and the text are never part of the file: the CSS adds the scrim so it can change per breakpoint.
+
+### `nobody-broke-rsa-2048`
+
+Echoes the article's closing ("a sealed letter someone will open on a date we do not know"). Generated in Figma with `gpt-image-2.5-flare`; the owner then edited the background in Figma. The byte pattern on the envelope is the site's byte field (`src/components/sections/backgrounds/bytes.ts`, seed 5, columns 0–10): IBM Plex Mono 11, green-700 at 42%, multiply, rotated to the envelope (about −9°), and masked to the envelope's face minus the wax seal. The owner chose it over a lattice pattern on the seal, which did not read at a glance. Export frame: Figma `2621:1915`.
+
+```
+Post cover · nobody-broke-rsa-2048 — Photorealistic still life, wide 3:2, very early morning just after dawn. A single sealed paper envelope closed with a deep forest-green wax seal rests on a light oak windowsill at the lower right of the frame, slightly angled, the only focal point. Behind it, through a large window, smooth rolling green hills recede in soft layers, half dissolved in low white morning mist, each layer paler than the one in front. The left half of the frame, especially the upper left, is a calm, bright, softly out-of-focus cream wall and pale ivory light so dark text can sit on it. Palette: cream, warm ivory, aged paper, light oak, muted sage and grey-green hills, deep forest green only on the wax seal, a faint warm sun-yellow glow on the envelope edge. No blue, no cold tones, no sunset or orange. Low contrast, quiet, almost paper-like. Shallow depth of field, focus on the seal. No people, no readable text, no logos, no padlocks, no computers. Contemplative, editorial photography, light film grain.
+```

@@ -6,6 +6,7 @@
  */
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import { entryPath } from './paths';
+import { withEnglishFallback } from './post-locale';
 export { collectionPath, entryPath, ogImagePath } from './paths';
 
 export type Locale = 'en' | 'es' | 'pt';
@@ -87,6 +88,22 @@ export async function listPosts(o: ListOptions): Promise<PostListItem[]> {
     (e) => isVisible(e) && e.data.lang === o.lang
   );
   const sorted = sortByPublishDate(entries, o.order);
+  const limited = typeof o.limit === 'number' ? sorted.slice(0, o.limit) : sorted;
+  return limited.map((entry) => ({ entry, readingTime: getReadingTime(entry) }));
+}
+
+/**
+ * What a locale's Notes show: its own translations, plus the English posts
+ * not yet translated into it. Each item links in its entry's own `lang`
+ * (`entry.data.lang`), which may be English. Routes still use `postRoutes`,
+ * which never mixes locales.
+ */
+export async function listNotes(o: ListOptions): Promise<PostListItem[]> {
+  const entries = await getCollection(
+    'posts',
+    (e) => isVisible(e) && (e.data.lang === o.lang || e.data.lang === DEFAULT_LOCALE)
+  );
+  const sorted = sortByPublishDate(withEnglishFallback(entries, o.lang), o.order);
   const limited = typeof o.limit === 'number' ? sorted.slice(0, o.limit) : sorted;
   return limited.map((entry) => ({ entry, readingTime: getReadingTime(entry) }));
 }
