@@ -19,6 +19,12 @@ export interface OgCard {
   label: string;
   title: string;
   signature: string;
+  /**
+   * Absolute path of the page's own cover (a post's `cover`). It replaces the
+   * template's mist and hill, under the same cream scrim as the post hero, and
+   * the signature turns ink because the template's grass is no longer under it.
+   */
+  background?: string;
 }
 
 const WIDTH = 1200;
@@ -43,6 +49,30 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown) =>
   props: { style, children },
 });
 
+/** Cream from the left, as `.has-cover .scrim` in PageHero.astro, so the title reads over any cover. */
+const SCRIM = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}">
+  <defs><linearGradient id="s" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="${CREAM}" stop-opacity="0.94"/>
+    <stop offset="0.55" stop-color="${CREAM}" stop-opacity="0.85"/>
+    <stop offset="0.85" stop-color="${CREAM}" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="${CREAM}" stop-opacity="0"/>
+  </linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#s)"/>
+</svg>`;
+
+/** Fill 1200 × 630 the way the hero does (`object-fit: cover; object-position: 50% 94%`). */
+async function coverBackground(file: string): Promise<Buffer> {
+  const { width = WIDTH, height = HEIGHT } = await sharp(file).metadata();
+  const scale = Math.max(WIDTH / width, HEIGHT / height);
+  const w = Math.max(WIDTH, Math.round(width * scale));
+  const h = Math.max(HEIGHT, Math.round(height * scale));
+  return sharp(file)
+    .resize(w, h)
+    .extract({ left: Math.round((w - WIDTH) * 0.5), top: Math.round((h - HEIGHT) * 0.94), width: WIDTH, height: HEIGHT })
+    .composite([{ input: Buffer.from(SCRIM) }])
+    .toBuffer();
+}
+
 export async function renderOgCard(card: OgCard): Promise<Buffer> {
   const tree = el('div', { width: WIDTH, height: HEIGHT, display: 'flex', position: 'relative' }, [
     el('div', { position: 'absolute', left: 64, top: 64, width: 1000, display: 'flex', flexDirection: 'column', gap: 24 }, [
@@ -53,13 +83,14 @@ export async function renderOgCard(card: OgCard): Promise<Buffer> {
         card.title
       ),
     ]),
-    el('div', { position: 'absolute', left: 64, top: 566, fontFamily: 'IBM Plex Mono', fontWeight: 500, fontSize: 20, color: CREAM }, card.signature),
+    el('div', { position: 'absolute', left: 64, top: 566, fontFamily: 'IBM Plex Mono', fontWeight: 500, fontSize: 20, color: card.background ? INK : CREAM }, card.signature),
   ]);
 
   // satori's typings expect a ReactNode; the element objects above are that shape.
   const svg = await satori(tree as Parameters<typeof satori>[0], { width: WIDTH, height: HEIGHT, fonts: loadFonts() });
 
-  return sharp(asset('page-background.jpg'))
+  const background = card.background ? await coverBackground(card.background) : asset('page-background.jpg');
+  return sharp(background)
     .resize(WIDTH, HEIGHT)
     .composite([{ input: Buffer.from(svg) }])
     .jpeg({ quality: 85, mozjpeg: true })
