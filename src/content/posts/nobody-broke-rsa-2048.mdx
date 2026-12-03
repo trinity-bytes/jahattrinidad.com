@@ -5,12 +5,13 @@ lang: 'en'
 type: 'essay'
 translationKey: 'nobody-broke-rsa-2048'
 publishDate: 2026-12-02
+updatedDate: 2026-12-03
 tags: ['security', 'cryptography', 'ai']
 cover: '../../assets/covers/posts/nobody-broke-rsa-2048.png'
 draft: false
 ---
 
-For about two weeks, a sentence travelled around X faster than any paper
+For about two weeks, a sentence traveled around X faster than any paper
 ever could: *a frontier AI lab broke RSA-2048*. If that were true, it would
 be the end of most of the encryption that protects bank sessions, VPNs,
 signed software and website certificates.
@@ -55,7 +56,7 @@ shared its results with several of its members on **November 16**. The
 earliest public trace of the rumor that people have reconstructed so far is
 a post from **November 15**, and it did not talk about RSA at all. It
 talked about signatures. A few days later people were asking about attacks
-on Ring-LWE, which is lattices. Then it became "factoring". Then it became
+on Ring-LWE, which is a lattice problem. Then it became "factoring". Then it became
 "RSA-2048".
 
 My theory is that people close to the work heard that something big was
@@ -87,7 +88,7 @@ otherwise.
 ## The part that worries me
 
 The rumor was absurd. Factoring in polynomial time, P equals NP, the end of
-privacy. And yet a lot of serious people did not dismiss it. Musk said he
+privacy. And yet a lot of serious people did not dismiss it. Elon Musk said he
 had "heard this from a few people". Germany's federal security office said
 its experts were "reviewing the matter intensively". A group of some of the
 best cryptographers alive was ready to assess whatever came out.
@@ -97,6 +98,10 @@ sounds plausible, and we do not have a reliable way to tell the plausible
 from the true while it is happening. If the rumor had been real, the
 impact would have reached every country, every bank and every person with a
 phone, and the migration, which the NSA is now calling urgent, takes years.
+NIST has already set the dates. In its final transition report, published
+in October, RSA and elliptic curves are deprecated after 2030 and disallowed
+under its standards after 2035. The same report says that going from a
+standard to full adoption has historically taken 10 to 20 years.
 
 What I take from it as a developer is boring and practical: know where your
 systems use RSA and elliptic curves, prefer libraries that already support
@@ -119,6 +124,38 @@ really safe.
 
 <p><mark>The rumor was false. The deadline is not.</mark></p>
 
+## Update, December 3
+
+A lot happened while I was writing this.
+
+On **December 2**, eight companies that compete on almost everything signed
+the same paragraph: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft,
+OpenAI and Oracle. They back the US guidance and urge organizations to move to NIST's post-quantum standards "as soon as
+possible". <mark>When rivals sign the same sentence, the deadline is no longer a
+forecast.</mark>
+
+There was a second story running in parallel. On **November 30**, the same
+day as the lattice papers, Sam Altman and Dario Amodei published separate
+essays asking to slow down frontier AI, and both said their companies had
+already slowed internal development, "at a real competitive cost", in
+Altman's words.
+
+China's answer was no. The official position was already on record: in
+September, when Altman, Amodei and Musk made a similar call, foreign ministry spokesperson
+Guo Jiakun said that "fear-mongering, confrontation and vicious competition
+will only hamper efforts toward sound global AI governance". On
+**December 2**, at a governance forum in Hong Kong, Gao Wen, director of the
+Peng Cheng Laboratory and an adviser to China's national AI strategy, put it
+in three words: "Development is paramount." The panel's moderator, Xue Lan,
+added that recursive self-improvement, AI building its own successors, "was
+already happening". These are experts close to the state, not the
+government itself, but the message matches.
+
+That changes the question I ended with. The next weakness may not be found
+by a lab that calls the NSA before it publishes. If one side slows down
+and the other does not, that finding may arrive not as a paper or a rumor,
+but in silence.
+
 ## Sources
 
 - <Source lang="en" href="https://x.com/AnthropicAI/status/2127538548119339339" label="Anthropic's announcement, November 30" />
@@ -126,5 +163,9 @@ really safe.
 - <Source lang="en" href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" label="Joint statement by ONCD, NSA and CISA, December 2" />
 - <Source lang="en" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" label="NSA press release, December 2" />
 - <Source lang="en" href="https://www.reuters.com/business/media-telecom/german-cybersecurity-agency-examines-claim-rsa-2048-encryption-was-cracked-2026-11-30/" label="Reuters on the BSI review, November 30" />
+- <Source lang="en" href="https://csrc.nist.gov/pubs/ir/8547/final" label="NIST IR 8547, Transition to Post-Quantum Cryptography Standards, October 2026" />
 - <Source lang="en" href="https://x.com/kostascrypto/status/2126869849456431452" label="Kostas Kryptos on the game of telephone" />
 - <Source lang="en" href="https://x.com/sweis/status/2126956656768799014" label="Steve Weis's post linking the review group" />
+- <Source lang="en" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" label="Joint statement from eight tech companies on post-quantum cryptography, December 2" />
+- <Source lang="en" href="https://www.scmp.com/tech/tech-war/article/3376612/chinese-ai-experts-reject-anthropic-and-openai-calls-pace-frontier-research" label="South China Morning Post on Chinese experts rejecting the slowdown, December 3" />
+- <Source lang="en" href="https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202609/t20260914_12021997.html" label="China's Foreign Ministry press conference, September 14" />
