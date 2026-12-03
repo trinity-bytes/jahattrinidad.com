@@ -1,7 +1,8 @@
 /**
  * One social preview JPEG per note and per case study, rendered at build time
  * from the Figma template (visual-design 8.2). Every other page uses the
- * default image (`OG_DEFAULT_IMAGE` in `src/lib/seo.ts`).
+ * default image (`OG_DEFAULT_IMAGE` in `src/lib/seo.ts`). A note with its own
+ * `cover` uses it as the card's background instead of the template's.
  */
 import type { APIRoute } from 'astro';
 import { entrySlug, ogImagePath, postRoutes, projectRoutes, type Locale } from '../../lib/content';
@@ -17,7 +18,9 @@ async function cardsFor(lang: Locale) {
   const signature = t.meta.ogSignature;
   const notes = (await postRoutes(lang)).map(({ props: { entry } }) => {
     const type = entry.data.type === 'essay' ? t.notes.essay : t.notes.tutorial;
-    const card: OgCard = { label: `${type} · ${formatDate(entry.data.publishDate, lang)}`, title: entry.data.title, signature };
+    // `fsPath` is Astro's own (untyped) path to the image file; the post hero shows the same cover.
+    const background = (entry.data.cover as (ImageMetadata & { fsPath?: string }) | undefined)?.fsPath;
+    const card: OgCard = { label: `${type} · ${formatDate(entry.data.publishDate, lang)}`, title: entry.data.title, signature, background };
     return { params: { route: routeOf(ogImagePath('posts', lang, entrySlug(entry))) }, props: { card } };
   });
   const cases = (await projectRoutes(lang)).map(({ props: { entry } }) => {
