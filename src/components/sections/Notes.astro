@@ -8,7 +8,6 @@ import Annotation from '../ui/Annotation.astro';
 import AnnotationList from '../ui/annotation/AnnotationList.astro';
 import { formatDate } from '../../lib/format';
 import type { Dictionary } from '../../lib/i18n';
-import { entryPath } from '../../lib/paths';
 
 interface ElsewhereItem {
   platform: string;
@@ -17,15 +16,13 @@ interface ElsewhereItem {
 
 interface Props {
   lang: Locale;
-  /** Locale of the listed posts; differs from `lang` while posts are English-only. */
-  postsLang: Locale;
   marker: string;
   headline: string;
   strings: Dictionary['notes'];
   /** The Inside lens's copy: its marker replaces `marker`, and it carries the annotations. */
   inside: Dictionary['home']['inside']['notes'];
-  /** From listPosts, newest first: the first one is featured. */
-  posts: { entry: CollectionEntry<'posts'>; readingTime: number }[];
+  /** From listNotes, newest first: the first one is featured. `href` is in the entry's own `lang`. */
+  posts: { entry: CollectionEntry<'posts'>; readingTime: number; href: string }[];
   /** Where "All writing" goes. */
   allWritingHref: string;
   /** Profiles elsewhere. The column is left out when there are none. */
@@ -34,7 +31,7 @@ interface Props {
   index?: boolean;
 }
 
-const { lang, postsLang, marker, headline, strings, inside, posts, allWritingHref, elsewhere = [], seed = 5, index = false } = Astro.props;
+const { lang, marker, headline, strings, inside, posts, allWritingHref, elsewhere = [], seed = 5, index = false } = Astro.props;
 const dictionary = getDictionary(lang);
 const newTab = dictionary.common.newTab;
 const [featured, ...rest] = posts;
@@ -42,7 +39,6 @@ const typeLabel = (type: 'essay' | 'tutorial') => strings[type];
 const note = inside.annotations;
 // Numbers shown on tablet and mobile: the chip needs a featured post, the rows a second one.
 const notes = [note.feed, ...(featured ? [note.collection] : []), ...(rest.length > 0 ? [note.callSite] : [])];
-const postHref = (entry: CollectionEntry<'posts'>) => entryPath('posts', postsLang, entry.id);
 ---
 <section id="notes" class:list={["notes", { index }]} aria-labelledby="notes-heading">
   <Backgrounds variant="notes" next="none" seed={seed} />
@@ -76,7 +72,7 @@ const postHref = (entry: CollectionEntry<'posts'>) => entryPath('posts', postsLa
           <PostRow
             featured
             detailed={index}
-            href={postHref(featured.entry)}
+            href={featured.href}
             title={featured.entry.data.title}
             description={featured.entry.data.description}
             type={featured.entry.data.type}
@@ -101,9 +97,9 @@ const postHref = (entry: CollectionEntry<'posts'>) => entryPath('posts', postsLa
         {rest.length > 0 && (
           <div class="rows-wrap">
             <ul class="rows" data-reveal-children>
-              {rest.map(({ entry, readingTime }) => (
+              {rest.map(({ entry, readingTime, href }) => (
                 <li>
-                  <PostRow href={postHref(entry)} title={entry.data.title} type={entry.data.type} typeLabel={typeLabel(entry.data.type)} detailed={index} meta={`${formatDate(entry.data.publishDate, lang)} · ${dictionary.post.readingTime(readingTime)}`} />
+                  <PostRow href={href} title={entry.data.title} type={entry.data.type} typeLabel={typeLabel(entry.data.type)} detailed={index} meta={`${formatDate(entry.data.publishDate, lang)} · ${dictionary.post.readingTime(readingTime)}`} />
                 </li>
               ))}
             </ul>

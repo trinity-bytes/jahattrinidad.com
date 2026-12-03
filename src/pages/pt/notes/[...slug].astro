@@ -1,0 +1,13 @@
+---
+import Post from '../../_views/Post.astro';
+import { postRoutes, type Post as Entry } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return postRoutes('pt');
+}
+
+interface Props {
+  entry: Entry;
+}
+---
+<Post lang="pt" entry={Astro.props.entry} />

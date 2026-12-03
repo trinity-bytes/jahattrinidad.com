@@ -19,7 +19,7 @@ import {
   entrySlug,
   listExperience,
   listLinks,
-  listPosts,
+  listNotes,
   listProjects,
   type Locale,
   type Project,
@@ -36,8 +36,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-// S7: posts are English-only for now; every locale lists the English entries.
-const postsLang: Locale = 'en';
 const t = getDictionary(lang);
 const copy = t.home.outside;
 
@@ -51,7 +49,7 @@ if (!site) {
 const [allProjects, featuredProjects, posts, experience, links] = await Promise.all([
   listProjects({ lang }),
   listProjects({ lang, featuredOnly: true }),
-  listPosts({ lang: postsLang, order: 'newest', limit: 3 }),
+  listNotes({ lang, order: 'newest', limit: 3 }),
   listExperience(lang),
   listLinks(),
 ]);
@@ -150,12 +148,11 @@ const personSchema = jsonLdGraph([
   />
   <Notes
     lang={lang}
-    postsLang={postsLang}
     marker={copy.notes.marker}
     headline={t.home.notesHeadline}
     strings={t.notes}
     inside={t.home.inside.notes}
-    posts={posts}
+    posts={posts.map((item) => ({ ...item, href: entryPath('posts', item.entry.data.lang, entrySlug(item.entry)) }))}
     allWritingHref={notesPath}
   />
   <GlowTransition direction="descend" />
