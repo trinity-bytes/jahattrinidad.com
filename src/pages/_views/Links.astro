@@ -3,7 +3,7 @@ import { getImage, Image, Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/ui/Icon.astro';
 import KeepHyphenated from '../../components/ui/KeepHyphenated.astro';
-import { collectionPath, entryPath, entrySlug, listLinks, listPosts, listProjects, type Locale } from '../../lib/content';
+import { collectionPath, entryPath, entrySlug, listLinks, listNotes, listProjects, type Locale } from '../../lib/content';
 import { breadcrumbNode, buildSeo, jsonLdGraph, pageTitle, personNode } from '../../lib/seo';
 import { cvPath } from '../../lib/cv';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
@@ -17,8 +17,6 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-// S7: posts are English-only for now; every locale lists the English entries.
-const postsLang: Locale = 'en';
 const t = getDictionary(lang);
 const newTab = t.common.newTab;
 const copy = t.links;
@@ -34,7 +32,7 @@ if (!site) {
 const links = (await listLinks()).map((link) => link.data);
 const projects = await listProjects({ lang });
 const caseStudies = projects.filter((project) => project.data.tier === 'case-study').length;
-const [latest] = await listPosts({ lang: postsLang, order: 'newest', limit: 1 });
+const [latest] = await listNotes({ lang, order: 'newest', limit: 1 });
 
 const portrait = await getImage({ src: profile, width: 600, height: 600, format: 'jpg' });
 const person = personNode({
@@ -65,7 +63,7 @@ const cards = [
   { href: collectionPath('projects', lang), title: copy.workTitle, sub: copy.workSub(projects.length, caseStudies) },
   { href: collectionPath('posts', lang), title: copy.notesTitle, sub: copy.notesSub },
   ...(latest
-    ? [{ href: entryPath('posts', postsLang, entrySlug(latest.entry)), title: latest.entry.data.title, sub: `${formatDate(latest.entry.data.publishDate, lang)} · ${t.post.readingTime(latest.readingTime)}` }]
+    ? [{ href: entryPath('posts', latest.entry.data.lang, entrySlug(latest.entry)), title: latest.entry.data.title, sub: `${formatDate(latest.entry.data.publishDate, lang)} · ${t.post.readingTime(latest.readingTime)}` }]
     : []),
 ];
 ---

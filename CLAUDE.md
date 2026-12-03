@@ -14,7 +14,7 @@ enforces this mechanically on every `npm run check` and fails the build on
 a violation.
 
 If you need data from a collection, call one of the exported functions in
-`src/lib/content.ts` (`listProjects`, `listPosts`, `listLinks`, `getProject`,
+`src/lib/content.ts` (`listProjects`, `listPosts`, `listNotes`, `listLinks`, `getProject`,
 `getPost`, `projectRoutes`, `postRoutes`, `getTranslationGroup`,
 `getReadingTime`, `renderEntry`). If the function you need does not exist
 yet, add it there — do not reach around it.
@@ -123,8 +123,10 @@ bare string.
   and are routed by `entrySlug()`. Never route or link with `entry.id`.
 - Page bodies live in `src/pages/_views/`; each locale route is a thin
   wrapper. Add a page once there and three wrappers.
-- Posts are English-only for now: every locale's Notes lists the English
-  posts (`postsLang`). Chat copy lives in `src/lib/chat/script.<lang>.ts`.
+- Posts are translated per entry, like projects. A locale's Notes
+  (`listNotes`) list its own translations plus the English posts not yet
+  translated into it, each linked in its own `lang`; routes (`postRoutes`)
+  never mix locales. Chat copy lives in `src/lib/chat/script.<lang>.ts`.
 
 **Do not remove `translate="no"` from `<html>` or the `notranslate` meta in
 `Base.astro`.** They stop phones set to Spanish or Portuguese from

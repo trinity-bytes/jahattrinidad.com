@@ -1,0 +1,13 @@
+---
+import TextLink from '../ui/TextLink.astro';
+import { getDictionary, type Locale } from '../../lib/i18n';
+
+/** An external source cited in a post: ↗, new tab and the screen-reader note, per the arrow rule. */
+interface Props {
+  lang: Locale;
+  href: string;
+  label: string;
+}
+const { lang, href, label } = Astro.props;
+---
+<TextLink href={href} destination="external" label={label} newTab={getDictionary(lang).common.newTab} />

@@ -27,6 +27,7 @@
  * nav and the intro instead of a near hill. The word behaves like Notes.
  */
 import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import workSky from '../../assets/covers/work-terraces.png';
 import notesSky from '../../assets/covers/notes-mist.png';
 import studyDesk from '../../assets/covers/study-desk.png';
@@ -37,20 +38,23 @@ interface Props {
   variant: 'work' | 'case' | 'notes' | 'post' | 'about';
   /** Display word drawn between the sky and the near hill (Work and Notes). It is the page's h1. */
   word?: string;
+  /** A post's own cover (posts `cover`): full-bleed under a cream scrim, in place of the mist and the hill. */
+  cover?: ImageMetadata;
 }
-const { variant, word } = Astro.props;
-const sky = { work: workSky, notes: notesSky, post: notesSky, case: studyDesk, about: aboutMeadow }[variant];
+const { variant, word, cover } = Astro.props;
+const hasCover = variant === 'post' && Boolean(cover);
+const sky = (hasCover && cover) || { work: workSky, notes: notesSky, post: notesSky, case: studyDesk, about: aboutMeadow }[variant];
 const isCase = variant === 'case';
 // Notes has no near hill (owner, 2026-11-26): the grass hill is not reused on that cover.
-const hasHill = variant === 'work' || variant === 'post';
+const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
 ---
 
-<section class:list={['hero', variant]} data-hero aria-labelledby={word ? 'hero-word' : undefined}>
+<section class:list={['hero', variant, { 'has-cover': hasCover }]} data-hero aria-labelledby={word ? 'hero-word' : undefined}>
   <Picture
     src={sky}
     formats={['avif', 'webp']}
-    widths={[768, 1440, 2400, 3400]}
-    sizes="(min-width: 64.0625rem) 115vw, 260vw"
+    widths={hasCover ? [768, 1440, 1536] : [768, 1440, 2400, 3400]}
+    sizes={hasCover ? '100vw' : '(min-width: 64.0625rem) 115vw, 260vw'}
     alt=""
     class="layer sky"
     loading="eager"
@@ -58,7 +62,7 @@ const hasHill = variant === 'work' || variant === 'post';
   />
   {variant === 'about' && <div class="scrim-top" aria-hidden="true" />}
   {word && <h1 id="hero-word" class="word">{word}</h1>}
-  {isCase && <div class="scrim" aria-hidden="true" />}
+  {(isCase || hasCover) && <div class="scrim" aria-hidden="true" />}
   {hasHill && (
     <Picture
       src={hill}
@@ -323,12 +327,41 @@ const hasHill = variant === 'work' || variant === 'post';
   .hero.about .intro :global(.sub) { max-width: 32.5rem; text-wrap: pretty; }
   .post .intro { gap: var(--space-md); }
   .hero.post .intro :global(.title) { max-width: 53.125rem; font: 600 var(--font-size-h1) / 1.05 var(--font-display), sans-serif; letter-spacing: -0.02em; color: var(--color-heading); }
-  .post .intro :global(.meta) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+  /* Proposal 2615:1863 (approved 2026-12-02): the back link is navigation, on its own row; the meta line is the title's eyebrow. */
+  .post .intro :global(.meta) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xl); }
   /* The back link keeps its 44px in the layout, as drawn, instead of pulling its padding back. */
   .post .intro :global(.meta .meta-back) { margin-block: 0; }
   .post .intro :global(.meta-line) { font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text-muted); }
-  @media (min-width: 48rem) {
-    .post .intro :global(.meta) { flex-direction: row; align-items: center; }
+
+  /* A post with its own cover (Figma 2618:1890, approved 2026-12-02). Desktop: the cover full-bleed, its
+     subject low on the right, under a cream scrim from the left. Below desktop it follows the project
+     pages (option A): the text on cream, the cover as its own band under it, so the title never covers it. */
+  .has-cover { background: var(--cream); }
+  .has-cover .sky { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 94%; }
+  @media (min-width: 64.0625rem) {
+    .has-cover .scrim {
+      /* A short band under the nav keeps the language links legible over the cover. */
+      background:
+        linear-gradient(to bottom,
+          color-mix(in srgb, var(--cream) 85%, transparent) 0%,
+          color-mix(in srgb, var(--cream) 40%, transparent) 12%,
+          transparent 22%),
+        linear-gradient(to right,
+        color-mix(in srgb, var(--cream) 90%, transparent) 0%,
+        color-mix(in srgb, var(--cream) 65%, transparent) 45%,
+        transparent 72%);
+    }
+  }
+  @media (width < 64.0625rem) {
+    .hero.has-cover { --cover-photo-h: 280px; display: flex; flex-direction: column; height: auto; }
+    .has-cover .scrim { display: none; }
+    .has-cover .intro { position: static; padding: var(--intro-top) var(--edge) 40px; }
+    .has-cover :global(picture) { display: block; order: 1; }
+    .has-cover .sky { position: relative; inset: auto; height: var(--cover-photo-h); object-position: 75% 90%; translate: none; }
+  }
+  @media (min-width: 48rem) and (width < 64.0625rem) {
+    .hero.has-cover { --cover-photo-h: 400px; }
+    .has-cover .intro { padding-bottom: 48px; }
   }
 
   @media (prefers-reduced-motion: reduce) {

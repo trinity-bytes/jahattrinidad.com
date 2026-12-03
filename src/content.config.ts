@@ -143,7 +143,7 @@ const projects = defineCollection({
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/posts' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     lang: z.enum(LOCALES),
@@ -154,6 +154,8 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     type: z.enum(['essay', 'tutorial']),
     canonicalUrl: z.url().optional(), // cross-post → suppresses alternates (D10)
+    // The post hero's own cover (Figma 2618:1890); without one the hero keeps the generic mist and hill.
+    cover: image().optional(),
     // NO readingTime — derived in lib/content.ts (D6)
   }),
 });
