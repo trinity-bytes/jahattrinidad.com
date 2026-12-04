@@ -19,6 +19,7 @@ import {
   entrySlug,
   listExperience,
   listLinks,
+  homeWorkProjects,
   listNotes,
   listProjects,
   type Locale,
@@ -67,13 +68,9 @@ function projectMeta({ data }: Project): string | undefined {
   return meta || undefined;
 }
 
-// Limit after dropping the Garden (homeFeatured: false, shown in Values), so
-// Home always gets three Work cards. Non-home entries stay in the list because
-// Work.astro subtracts them from the "see all" count.
-const homeProjects = [
-  ...featuredProjects.filter((project) => project.data.homeFeatured).slice(0, 3),
-  ...featuredProjects.filter((project) => !project.data.homeFeatured),
-];
+// Three cards with a page, then the Garden (shown in Values), which Work.astro
+// subtracts from the "see all" count (lib/project-page.ts).
+const homeProjects = homeWorkProjects(featuredProjects);
 
 const workProjects = homeProjects.map((project) => ({
   data: project.data,

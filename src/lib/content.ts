@@ -7,6 +7,9 @@
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import { entryPath } from './paths';
 import { withEnglishFallback } from './post-locale';
+import { hasProjectPage } from './project-page';
+
+export { homeWorkProjects } from './project-page';
 export { collectionPath, entryPath, ogImagePath } from './paths';
 
 export type Locale = 'en' | 'es' | 'pt';
@@ -144,10 +147,7 @@ export async function getPost(slug: string, lang: Locale): Promise<Post | undefi
   return entry;
 }
 
-/** Whether a project entry is routed to a page (see projectRoutes). The one rule for routes and hreflang. */
-function hasProjectPage(entry: Project): boolean {
-  return entry.data.tier === 'case-study' || (entry.data.tier === 'project' && Boolean(entry.data.page));
-}
+const hasPage = (entry: Project) => hasProjectPage(entry.data);
 
 /**
  * The projects that get a page: every `case-study`, and the `project` entries
@@ -156,7 +156,7 @@ function hasProjectPage(entry: Project): boolean {
  * Live and Code, so a page for them would be an orphan in the sitemap.
  */
 export async function projectRoutes(lang: Locale): Promise<EntryRoute<Project>[]> {
-  const entries = (await listProjects({ lang })).filter(hasProjectPage);
+  const entries = (await listProjects({ lang })).filter(hasPage);
   return entries.map((entry) => ({ params: { slug: entrySlug(entry) }, props: { entry } }));
 }
 
@@ -193,7 +193,7 @@ export async function getTranslationGroup(
       ? await getCollection(
           'projects',
           // Only translations that have a page: an hreflang to an unrouted one would point at a 404.
-          (e) => isVisible(e) && e.data.translationKey === key && hasProjectPage(e)
+          (e) => isVisible(e) && e.data.translationKey === key && hasPage(e)
         )
       : await getCollection(
           'posts',
