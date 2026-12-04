@@ -115,7 +115,6 @@ export interface Dictionary {
     /** Mobile menu sheet (board 2349:86). */
     elsewhere: string;
     availability: string;
-    menuLinks: string;
     /** Accessible name of the EN / ES / PT switch. */
     language: string;
   };
@@ -185,11 +184,6 @@ export interface Dictionary {
     cost: string;
     mistakesMarker: string;
     growthMarker: string;
-    problemHeading: string;
-    featuresHeading: string;
-    decisionsHeading: string;
-    mistakesHeading: string;
-    growthHeading: string;
   };
   notes: {
     headline: string;
@@ -359,7 +353,6 @@ export const en: Dictionary = {
     // Mobile menu open state: boards 2349:86 / 2349:159.
     elsewhere: 'Elsewhere',
     availability: 'Open to an internship, now.',
-    menuLinks: 'Profiles',
     language: 'Language',
   },
   home: {
@@ -552,11 +545,6 @@ export const en: Dictionary = {
     cost: 'What it cost',
     mistakesMarker: '04 — WHAT I GOT WRONG',
     growthMarker: '05 — HOW IT GREW',
-    problemHeading: 'The problem',
-    featuresHeading: 'What it does',
-    decisionsHeading: 'Decisions',
-    mistakesHeading: 'What I got wrong',
-    growthHeading: 'How it grew',
   },
   // Notes index board 2301:86; intro and sub are approved draft copy.
   notes: {

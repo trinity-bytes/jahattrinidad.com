@@ -1,8 +1,12 @@
 ---
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import type { ComponentProps } from 'astro/types';
 import type { Dictionary } from '../../lib/i18n';
 import { navTargets } from '../../lib/nav';
+
+/** A profile in the mobile sheet; its icon comes from the `links` content, never from the label. */
+export interface ProfileLink { label: string; href: string; icon: ComponentProps<typeof Icon>['name'] }
 
 interface Props {
   home: string;
@@ -12,7 +16,7 @@ interface Props {
   strings: Dictionary['nav'];
   /** Screen-reader note: the profile logos open another site in a new tab. */
   newTab: string;
-  profileLinks?: { label: string; href: string }[];
+  profileLinks?: ProfileLink[];
   /** EN / ES / PT switch (Nav set `2185:122`), in switch order. */
   languages?: { lang: string; hrefLang: string; code: string; name: string; href: string; current: boolean }[];
   /** The page renders its own Contact section, so the Contact link stays on the page. */
@@ -29,10 +33,6 @@ const links = [
   { label: strings.about, href: targets.about, id: 'about', route: aboutPath },
 ];
 const contact = targets.contact;
-const profileIcons = {
-  GitHub: 'brand-github', LinkedIn: 'brand-linkedin', Instagram: 'brand-instagram',
-  YouTube: 'brand-youtube', X: 'brand-x',
-} as const;
 ---
 <div class="nav-sentinel" data-nav-sentinel aria-hidden="true"></div>
 {isHome && <script is:inline>if ('IntersectionObserver' in window && window.scrollY === 0) document.documentElement.dataset.navLogoInitial = 'hidden';</script>}
@@ -65,11 +65,10 @@ const profileIcons = {
       <div class="sheet-footer">
         <p class="availability"><span class="dot" aria-hidden="true"></span>{strings.availability}</p>
         {profileLinks.length > 0 && <ul class="profiles" aria-label={strings.elsewhere}>
-          {profileLinks.map((link) => {
-            const icon = profileIcons[link.label as keyof typeof profileIcons];
+          {profileLinks.map(({ label, href, icon }) => (
             // LinkedIn's solid square and the thin X read larger than the rest at the same box (HO-21).
-            return icon && <li><a href={link.href} target="_blank" rel="me noopener noreferrer" aria-label={`${link.label} ${newTab}`}><Icon name={icon} size={icon === 'brand-x' || icon === 'brand-linkedin' ? 18 : 20} /></a></li>;
-          })}
+            <li><a href={href} target="_blank" rel="me noopener noreferrer" aria-label={`${label} ${newTab}`}><Icon name={icon} size={icon === 'brand-x' || icon === 'brand-linkedin' ? 18 : 20} /></a></li>
+          ))}
         </ul>}
       </div>
     </div>
@@ -102,9 +101,21 @@ const profileIcons = {
         nav.dataset.logo = bottom - top > box.height * 0.25 ? 'hidden' : 'visible';
       };
       const schedule = () => { frame ||= requestAnimationFrame(update); };
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule);
-      window.addEventListener(GLOW_COVER_CHANGE, schedule);
+      // Only while the name is on screen can the brand change (off screen it is shown), so the measuring stops
+      // there: the rest of the page scrolls with no work from here.
+      const events = ['scroll', 'resize', GLOW_COVER_CHANGE];
+      let watching = false;
+      const watch = (on: boolean) => {
+        if (on === watching) return;
+        watching = on;
+        for (const type of events) {
+          if (on) window.addEventListener(type, schedule, { passive: true });
+          else window.removeEventListener(type, schedule);
+        }
+        schedule();
+      };
+      if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => watch(entry.isIntersecting)).observe(heroName);
+      else watch(true);
       update();
     }
     delete document.documentElement.dataset.navLogoInitial;
@@ -123,11 +134,13 @@ const profileIcons = {
       }
     };
     // The sheet opens in a circle that grows out of the menu button, its rows following one by one, and
-    // closes back into the button. Web Animations, not GSAP: the nav is on every page, GSAP only on the Home.
+    // closes back into the button. Web Animations: the browser runs them, and one open and close needs no GSAP timeline.
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const sheet = menu?.querySelector<HTMLElement>('.sheet');
     const scrim = menu?.querySelector<HTMLElement>('[data-menu-scrim]');
+    // The close runs two animations; a reopen during it cancels both, or the scrim would stay at its faded end.
     let closing: Animation | null = null;
+    let scrimClosing: Animation | null = null;
     const circleFromButton = () => {
       const b = button!.getBoundingClientRect();
       const x = b.left + b.width / 2;
@@ -145,7 +158,8 @@ const profileIcons = {
       const animate = !reducedMotion.matches && sheet && scrim;
       if (open) {
         closing?.cancel();
-        closing = null;
+        scrimClosing?.cancel();
+        closing = scrimClosing = null;
         menu.hidden = false;
         if (animate) {
           sheet.animate({ clipPath: circleFromButton() }, { duration: 560, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
@@ -159,14 +173,14 @@ const profileIcons = {
       }
       if (animate) {
         closing = sheet.animate({ clipPath: circleFromButton().reverse() }, { duration: 320, easing: 'cubic-bezier(0.55, 0, 1, 0.45)', fill: 'forwards' });
-        scrim.animate({ opacity: [1, 0] }, { duration: 320, easing: 'ease-in', fill: 'forwards' });
+        scrimClosing = scrim.animate({ opacity: [1, 0] }, { duration: 320, easing: 'ease-in', fill: 'forwards' });
         const done = closing;
         done.finished.then(() => {
           if (closing !== done) return;
           menu.hidden = true;
           sheet.getAnimations().forEach((animation) => animation.cancel());
           scrim.getAnimations().forEach((animation) => animation.cancel());
-          closing = null;
+          closing = scrimClosing = null;
         }, () => {});
       } else {
         menu.hidden = true;
@@ -217,20 +231,19 @@ const profileIcons = {
     const sections = 'scrollSpy' in nav.dataset
       ? Array.from(document.querySelectorAll<HTMLElement>('#work, #experience, #notes, #contact'))
       : [];
-    if (sections.length) {
+    if (sections.length && 'IntersectionObserver' in window) {
       // The current section is the one crossing a line 30% down the viewport; in the hero or in a section
-      // the nav does not list, none is. Recomputed on every scroll frame, so it clears as well as sets.
+      // the nav does not list, none is. The observer's root is that line (a band of no height), so the browser
+      // reports crossings and nothing is measured per scroll frame.
       const sectionLinks = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-section-link]'));
+      const crossing = new Set<Element>();
       let current: string | null | undefined;
-      let frame = 0;
-      const update = () => {
-        frame = 0;
-        const line = innerHeight * 0.3;
-        const crossing = sections.find((section) => {
-          const box = section.getBoundingClientRect();
-          return box.top <= line && box.bottom > line;
-        });
-        const id = crossing?.id ?? null;
+      const spy = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) crossing.add(entry.target);
+          else crossing.delete(entry.target);
+        }
+        const id = sections.find((section) => crossing.has(section))?.id ?? null;
         if (id === current) return;
         current = id;
         sectionLinks.forEach((link) => {
@@ -238,11 +251,8 @@ const profileIcons = {
           else link.removeAttribute('aria-current');
         });
         placePill();
-      };
-      const schedule = () => { frame ||= requestAnimationFrame(update); };
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', schedule);
-      update();
+      }, { rootMargin: '-30% 0px -70% 0px' });
+      sections.forEach((section) => spy.observe(section));
     }
   }
 </script>

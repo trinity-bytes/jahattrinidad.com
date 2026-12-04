@@ -1,10 +1,10 @@
 ---
 // Project page v1 (Figma `2443:12`): the lighter, openly technical page of a `tier: project` entry.
 // Overview and the decision table follow the case study (CaseStudy.astro) so both pages read as one family.
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import type { Dictionary } from '../../lib/i18n';
 import Backgrounds from './Backgrounds.astro';
+import BrowserFrame from '../ui/BrowserFrame.astro';
 type Data = CollectionEntry<'projects'>['data'];
 type Page = NonNullable<Data['page']>;
 interface Props {
@@ -24,7 +24,7 @@ const [head, ...rows] = page.how.table?.rows ?? [];
   <section class="overview band">
     <Backgrounds variant="work" next="none" />
     <div class="container inner">
-      {cover && <div class="browser"><div class="browser-bar"><i></i><i></i><i></i>{website && <span>{new URL(website).hostname}</span>}</div><Image src={cover} alt={coverAlt} /></div>}
+      {cover && <BrowserFrame src={cover} alt={coverAlt} website={website} />}
       <p class="marker" data-background-text>{t.atAGlance}</p>
       <dl class="glance">{page.glance.map((fact) => <div><dt data-background-text>{fact.label}</dt><dd data-background-text>{fact.value}</dd></div>)}</dl>
     </div>
@@ -93,41 +93,6 @@ const [head, ...rows] = page.how.table?.rows ?? [];
   /* Contain the negative margin so the section background never covers the hero. */
   .overview .inner {
     display: flow-root;
-  }
-  .browser {
-    position: relative;
-    max-width: 72rem;
-    container-type: inline-size;
-    margin: 0 0 var(--space-2xl);
-    overflow: hidden;
-    border-radius: 1rem;
-    background: var(--card);
-  }
-  .browser :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .browser-bar {
-    height: var(--space-2xl);
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: 0 var(--space-lg);
-    color: var(--green-700);
-    font: var(--type-meta);
-  }
-  .browser-bar i {
-    width: var(--space-xs);
-    height: var(--space-xs);
-    border-radius: 50%;
-    background: var(--green-300);
-  }
-  .browser-bar span {
-    margin-left: var(--space-xs);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
   .marker,
   dt {

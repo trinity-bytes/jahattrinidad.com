@@ -14,6 +14,8 @@ import { copyText } from './copy';
 
 /** Web3Forms JSON endpoint: https://docs.web3forms.com/getting-started/api-reference */
 const SUBMIT_URL = 'https://api.web3forms.com/submit';
+/** How long the submit, body included, may take before the chat shows the failure actions (retry, copy). */
+const SUBMIT_DEADLINE_MS = 15_000;
 /** One entry per language that has a script; D1 keeps English the only one for now. */
 const copies: Record<string, ChatCopy> = { en: chatEn, es: chatEs, pt: chatPt };
 
@@ -298,14 +300,20 @@ class Chat {
     actions.querySelector<HTMLElement>('[data-retry]')?.focus();
   }
 
-  /** POST to Web3Forms; 2xx with `success: true` is Sent, anything else is Failed with the fields kept. */
+  /**
+   * POST to Web3Forms; 2xx with `success: true` is Sent, anything else is Failed with the fields kept.
+   * One deadline covers the request and its body. No automatic retry: the message may already have
+   * arrived, so the visitor chooses between retry and copy.
+   */
   private async send(): Promise<void> {
     const { subject, body } = buildEmail(this.state, this.copy.script);
     const { name = '', company = '', email = '' } = this.state.fields;
+    const signal = AbortSignal.timeout(SUBMIT_DEADLINE_MS);
     let event: ChatEvent;
     try {
       const response = await fetch(SUBMIT_URL, {
         method: 'POST',
+        signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: this.root.dataset.key,
@@ -323,9 +331,9 @@ class Chat {
       event =
         response.ok && data?.success === true
           ? { type: 'sent' }
-          : { type: 'failed', reason: `http ${response.status}` };
+          : { type: 'failed', reason: signal.aborted ? 'timeout' : `http ${response.status}` };
     } catch {
-      event = { type: 'failed', reason: 'network' };
+      event = { type: 'failed', reason: signal.aborted ? 'timeout' : 'network' };
     }
     this.setBusy(false);
     await this.apply(event);

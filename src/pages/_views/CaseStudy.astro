@@ -5,16 +5,14 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import PageContact from '../../components/sections/PageContact.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
-import Icon from '../../components/ui/Icon.astro';
 import CaseStudy from '../../components/sections/CaseStudy.astro';
 import NextCaseStudy from '../../components/sections/NextCaseStudy.astro';
 import ProjectPage from '../../components/sections/ProjectPage.astro';
 import { collectionPath, entryPath, ogImagePath, listLinks, listProjects, entrySlug, getTranslationGroup, renderEntry, type Locale, type Project } from '../../lib/content';
 import { breadcrumbNode, buildSeo, isLiveApp, jsonLdGraph, metaDescription, pageTitle, personNode, projectNode, absoluteUrl, whatItIs } from '../../lib/seo';
-import { getImage } from 'astro:assets';
-import profile from '../../assets/profile/jahat.jpg';
 import { getDictionary, localizedPath } from '../../lib/i18n';
 import { nextInCycle } from '../../lib/cycle';
+import { profilePortraitUrl } from '../../lib/profile';
 
 export interface Props {
   entry: Project;
@@ -46,12 +44,12 @@ const description = metaDescription(
   entry.data.page?.sub ?? entry.data.heroDescription,
 );
 
-const portrait = await getImage({ src: profile, width: 600, height: 600, format: 'jpg' });
+const portraitUrl = await profilePortraitUrl();
 const person = personNode({
   site,
   description: t.meta.homeDescription,
   sameAs: links.map((link) => link.url),
-  image: portrait.src,
+  image: portraitUrl,
 });
 const jsonLd = jsonLdGraph([
   person,
@@ -99,7 +97,7 @@ const { data } = entry;
 const eyebrow = [data.page ? t.projectPage.eyebrow : t.caseStudy.eyebrow, data.kind].filter(Boolean).join(' · ');
 ---
 
-<Base lang={lang} seo={seo} contactOnPage profileLinks={links.map((link) => ({ label: link.label, href: link.url }))}>
+<Base lang={lang} seo={seo} contactOnPage profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
   <PageHero variant="case">
     <BackLink href={collectionPath('projects', lang)} label={t.caseStudy.allWork} />
     <p class="eyebrow">{eyebrow}</p>

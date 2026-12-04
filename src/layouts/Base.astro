@@ -3,6 +3,7 @@ import type { Locale } from '../lib/i18n';
 import { Font } from 'astro:assets';
 import '../styles/tokens.css';
 import Nav from '../components/sections/Nav.astro';
+import type { ProfileLink } from '../components/sections/Nav.astro';
 import Magnetic from '../components/ui/Magnetic.astro';
 import SmoothScroll from '../components/sections/SmoothScroll.astro';
 import { getDictionary, localizedPath, LOCALES, LOCALE_NAMES } from '../lib/i18n';
@@ -18,7 +19,7 @@ export interface Props {
   /** Launcher pages (/links/) render without the nav; the skip link and landmarks stay. */
   nav?: boolean;
   /** Profile links for the mobile menu; pages read them from content.ts (layouts may not). */
-  profileLinks?: { label: string; href: string }[];
+  profileLinks?: ProfileLink[];
   /** The page renders its own Contact section (PageContact); the nav's Contact link then stays on the page. */
   contactOnPage?: boolean;
   /** The Home's schema.org graph; every other page carries its own in `seo.jsonLd`. */
@@ -67,10 +68,13 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
         // the hero component it came after the hero's markup, so phones painted the whole hero for a moment and
         // then hid it. Only at the top of a fresh load, with motion allowed, and not when the page arrives through
         // the page transition (html[data-page-reveal], set by the script above): two circles at once would fight.
-        // A safety timeout releases everything if the hero script never runs.
+        // A safety timeout releases everything if the hero script never runs. Once the script has started the
+        // intro (data-hero-intro="playing") the intro owns the marker: released mid-circle, the hero showed unclipped
+        // for a frame on slow phones.
         if (window.scrollY === 0 && !('pageReveal' in document.documentElement.dataset) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.dataset.heroIntro = '';
-          setTimeout(() => delete document.documentElement.dataset.heroIntro, 3500);
+          const root = document.documentElement;
+          root.dataset.heroIntro = '';
+          setTimeout(() => { if (root.dataset.heroIntro !== 'playing') delete root.dataset.heroIntro; }, 3500);
         }
       </script>
     )}

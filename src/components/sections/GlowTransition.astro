@@ -35,16 +35,6 @@ const { direction } = Astro.props;
 
   gsap.registerPlugin(ScrollTrigger);
 
-  let media: gsap.MatchMedia | undefined;
-  let observer: MutationObserver | undefined;
-
-  function cleanup() {
-    observer?.disconnect();
-    observer = undefined;
-    media?.revert();
-    media = undefined;
-  }
-
   /**
    * The section this transition belongs to: the next <section> sibling as rendered (Astro may render a
    * <script> in between). Once moved, a rise lives inside that section and a descend at the end of the
@@ -98,11 +88,10 @@ const { direction } = Astro.props;
   }
 
   function init() {
-    cleanup();
     const transitions = document.querySelectorAll<HTMLElement>('[data-glow-transition]:not([data-lens-preview] *)');
     if (!transitions.length) return;
 
-    media = gsap.matchMedia();
+    const media = gsap.matchMedia();
     // Desktop only (the 64.0625rem breakpoint of the styles). On phones and tablets the hero is shorter
     // than many viewports, so the next section is already in view at load and the glow would climb
     // over content that is already showing; there the sections meet at a plain edge. Leaving the
@@ -172,9 +161,7 @@ const { direction } = Astro.props;
         });
       });
 
-      // The hero's height and the lens change the layout; keep the trigger positions current.
-      observer = new MutationObserver(() => ScrollTrigger.refresh());
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-lens'] });
+      // The lens changes the layout too: SmoothScroll refreshes every trigger once per switch.
       return () => {
         transitions.forEach((transition) => delete transition.dataset.ready);
         document.querySelectorAll<HTMLElement>('[data-glow-leaving]').forEach((section) => delete section.dataset.glowLeaving);
@@ -183,8 +170,6 @@ const { direction } = Astro.props;
     });
   }
 
-  document.addEventListener('astro:before-swap', cleanup);
-  document.addEventListener('astro:page-load', init);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 </script>

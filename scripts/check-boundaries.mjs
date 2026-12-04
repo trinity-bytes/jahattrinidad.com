@@ -17,6 +17,8 @@ const FROM_RE = /^[ \t]*(?:import|export)\b[^'"]*?\bfrom[ \t]*['"]([^'"]+)['"]/g
 const BARE_RE = /^[ \t]*import[ \t]*['"]([^'"]+)['"]/gm;
 const DYNAMIC_RE = /\bimport[ \t]*\([ \t]*['"]([^'"]+)['"]/g;
 const GLOB_RE = /\bimport\.meta\.glob[ \t]*\(/g;
+const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+const EXECUTABLE_TYPES = new Set(['module', 'text/javascript', 'application/javascript', 'text/typescript']);
 
 // ── Step 2 — classify into a layer, longest-prefix-first ──
 const LAYER_ORDER = [
@@ -171,23 +173,40 @@ for (const file of files) {
     fail(`could not read ${file} — ${err.message}`);
   }
 
-  // .astro files: frontmatter-only, with line-offset tracking. All other
+  // .astro files: the frontmatter and every executable <script> body, each
+  // with its own line offset; the rest of the template is markup. All other
   // extensions (including .mdx, which is executable in its body) are
   // scanned in full.
-  let scanText = rawText;
-  let lineOffset = 0;
-  if (extname(file) === '.astro') {
-    const lines = rawText.split('\n');
-    const firstFence = lines.findIndex((l) => l.trim() === '---');
-    if (firstFence === -1) continue; // no frontmatter, nothing to scan
-    const secondFence = lines.findIndex(
-      (l, i) => i > firstFence && l.trim() === '---'
-    );
-    if (secondFence === -1) continue;
-    scanText = lines.slice(firstFence + 1, secondFence).join('\n');
-    lineOffset = firstFence + 1;
-  }
+  const segments = extname(file) === '.astro' ? astroSegments(rawText) : [{ text: rawText, offset: 0 }];
+  for (const { text, offset } of segments) scan(file, layer, text, offset);
+}
 
+/** Frontmatter and executable <script> bodies of an .astro file, as { text, offset } (0-based start line). */
+function astroSegments(rawText) {
+  const segments = [];
+  const lines = rawText.split('\n');
+  let templateStart = 0;
+  const firstFence = lines.findIndex((l) => l.trim() === '---');
+  if (firstFence !== -1 && lines.slice(0, firstFence).every((l) => l.trim() === '')) {
+    const secondFence = lines.findIndex((l, i) => i > firstFence && l.trim() === '---');
+    if (secondFence !== -1) {
+      segments.push({ text: lines.slice(firstFence + 1, secondFence).join('\n'), offset: firstFence + 1 });
+      templateStart = secondFence + 1;
+    }
+  }
+  const template = lines.slice(templateStart).join('\n');
+  SCRIPT_RE.lastIndex = 0;
+  let sm;
+  while ((sm = SCRIPT_RE.exec(template))) {
+    const type = /\btype[ \t]*=[ \t]*["']?([^"'\s>]+)/i.exec(sm[1])?.[1].toLowerCase();
+    if (type && !EXECUTABLE_TYPES.has(type)) continue; // JSON-LD and other data blocks
+    const bodyStart = sm.index + sm[0].indexOf('>') + 1;
+    segments.push({ text: sm[2], offset: templateStart + template.slice(0, bodyStart).split('\n').length - 1 });
+  }
+  return segments;
+}
+
+function scan(file, layer, scanText, lineOffset) {
   const lineAt = (index) => lineOffset + scanText.slice(0, index).split('\n').length;
 
   const record = (spec, typeOnly, atIndex, stmt) => {

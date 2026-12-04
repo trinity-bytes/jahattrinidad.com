@@ -19,6 +19,7 @@ import {
   entrySlug,
   listExperience,
   listLinks,
+  homeWorkProjects,
   listNotes,
   listProjects,
   type Locale,
@@ -26,10 +27,10 @@ import {
 } from '../../lib/content';
 import { CONTACT_EMAIL, OWNER_NAME, SOURCE_URL } from '../../lib/consts';
 import { buildSeo, jsonLdGraph, personNode, profilePageNode, websiteNode } from '../../lib/seo';
-import profile from '../../assets/profile/jahat.jpg';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
 // Placeholder for the Garden screenshot until the real entry lands (task 8.1).
 import gardenPlaceholder from '../../content/projects/inspiration-garden/cover.png';
+import { profilePortraitUrl } from '../../lib/profile';
 
 interface Props {
   lang: Locale;
@@ -67,13 +68,9 @@ function projectMeta({ data }: Project): string | undefined {
   return meta || undefined;
 }
 
-// Limit after dropping the Garden (homeFeatured: false, shown in Values), so
-// Home always gets three Work cards. Non-home entries stay in the list because
-// Work.astro subtracts them from the "see all" count.
-const homeProjects = [
-  ...featuredProjects.filter((project) => project.data.homeFeatured).slice(0, 3),
-  ...featuredProjects.filter((project) => !project.data.homeFeatured),
-];
+// Three cards with a page, then the Garden (shown in Values), which Work.astro
+// subtracts from the "see all" count (lib/project-page.ts).
+const homeProjects = homeWorkProjects(featuredProjects);
 
 const workProjects = homeProjects.map((project) => ({
   data: project.data,
@@ -94,22 +91,22 @@ const seo = buildSeo({
   group: localeGroup('/'),
 });
 
-const portrait = await getImage({ src: profile, width: 600, height: 600, format: 'jpg' });
+const portraitUrl = await profilePortraitUrl();
 const person = personNode({
   site,
   description: t.meta.homeDescription,
   sameAs: links.map((link) => link.data.url),
-  image: portrait.src,
+  image: portraitUrl,
 });
 const homePath = localizedPath(lang, '/');
 const personSchema = jsonLdGraph([
   websiteNode({ site, path: homePath, lang }),
-  profilePageNode({ site, path: homePath, lang, image: portrait.src }),
+  profilePageNode({ site, path: homePath, lang, image: portraitUrl }),
   person,
 ]);
 ---
 
-<Base lang={lang} seo={seo} jsonLd={personSchema} heroIntro profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url }))}>
+<Base lang={lang} seo={seo} jsonLd={personSchema} heroIntro profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
   <Hero strings={copy.hero} insideStrings={t.home.inside.hero} workHref={workSection} />
   {/* The lens is fixed to the viewport; it sits here so it is the Tab stop right after the hero's CTA. */}
   <Lens strings={t.lens} />

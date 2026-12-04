@@ -1,0 +1,57 @@
+---
+/*
+ * A screenshot in a plain browser window: a bar with three dots and the site's host, then the image.
+ * Shared by the case study and the project page, which show a project's cover this way.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** The site the screenshot shows; its host is written in the bar. */
+  website?: string;
+  /** Centre the frame in its column (it starts at the column's left edge otherwise). */
+  centered?: boolean;
+}
+const { src, alt, website, centered = false } = Astro.props;
+---
+<div class:list={['browser', { centered }]}><div class="browser-bar"><i></i><i></i><i></i>{website && <span>{new URL(website).hostname}</span>}</div><Image {src} {alt} /></div>
+<style>
+  .browser {
+    position: relative;
+    max-width: 72rem;
+    container-type: inline-size;
+    margin: 0 0 var(--space-2xl);
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--card);
+  }
+  .centered { margin-inline: auto; }
+  .browser :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .browser-bar {
+    height: var(--space-2xl);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 0 var(--space-lg);
+    color: var(--green-700);
+    font: var(--type-meta);
+  }
+  .browser-bar i {
+    width: var(--space-xs);
+    height: var(--space-xs);
+    border-radius: 50%;
+    background: var(--green-300);
+  }
+  .browser-bar span {
+    margin-left: var(--space-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

@@ -6,7 +6,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const DIST = 'dist';
+// A folder of HTML to check (a fixture) can be passed as the first argument.
+const DIST = process.argv[2] ?? 'dist';
 const SITE_HOSTS = new Set(['jahattrinidad.com', 'www.jahattrinidad.com']);
 // The arrow-up-right icon path (src/components/ui/Icon.astro and the chat's own copy).
 const UP_RIGHT = 'M7 17 17 7';
@@ -30,7 +31,8 @@ function attr(tag, name) {
 
 function kind(href) {
   if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return 'skip';
-  if (/^https?:\/\//.test(href)) return SITE_HOSTS.has(new URL(href).host) ? 'self' : 'out';
+  // Protocol-relative //host/path is another host too, not a site path.
+  if (/^(?:https?:)?\/\//.test(href)) return SITE_HOSTS.has(new URL(href, 'https://jahattrinidad.com').host) ? 'self' : 'out';
   if (/\.(pdf|xml)$/.test(href)) return 'out';
   return 'in';
 }
@@ -54,6 +56,11 @@ for (const file of htmlFiles(DIST)) {
       if (!blank) fail('leaves the site without opening a new tab');
       if (RIGHT.test(inner)) fail('leaves the site with the → arrow (use ↗)');
       if (!NEW_TAB.some((note) => label.includes(note))) fail('leaves the site without the new-tab screen-reader note');
+      const rel = (attr(open, 'rel') ?? '').split(/\s+/);
+      if (!rel.includes('noopener') || !rel.includes('noreferrer')) fail('leaves the site without rel="noopener noreferrer"');
+      // A logo-only button carries no arrow; its aria-label holds the new-tab note instead.
+      const logoOnly = !inner.replace(/<svg[\s\S]*?<\/svg>|<[^>]*>/g, '').trim() && NEW_TAB.some((note) => (attr(open, 'aria-label') ?? '').includes(note));
+      if (!logoOnly && !inner.includes(UP_RIGHT)) fail('leaves the site without the ↗ arrow');
     }
     if (type === 'in') {
       if (blank) fail('site page opens a new tab');
