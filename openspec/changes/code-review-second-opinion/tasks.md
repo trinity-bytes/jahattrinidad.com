@@ -16,7 +16,7 @@ Read `proposal.md` first (findings, what was checked, decisions D1-D5), then the
 - Do not re-open the items the first audit dropped (S4, S5, S6, cover widths, `en` dictionary move).
 - When a task is done, tick it here with the commit hash and the evidence (one line), and move "Resume here".
 
-## Resume here → done (all eight fixed on 2026-12-04, `402e822`..`8311c51`). Pending: owner's phone check of R2 before release, and the push.
+## Resume here → closed. All eight fixed on 2026-12-04 (`402e822`..`8311c51`), checked by the owner on a phone, shipped in release `v1.15.3`.
 
 ## Tasks
 
@@ -82,7 +82,7 @@ Read `proposal.md` first (findings, what was checked, decisions D1-D5), then the
   (2) halfway through the circle reveal; in both, the hero is fully visible and no intro style is written
   after cancellation (sample past the original end time). Normal intro and a reduced-motion fresh load
   unchanged. The owner checks it on a phone before release.
-  Done: `8311c51`. Chromium, reduced motion emulated during the decode wait and with the circle past 200 px, at 390 and 1440: RED kept writing clip-path and transforms after the change; GREEN: no intro write after the cleanup, `hero-intro-done` fires, marker gone, hero fully visible. Normal intro and a reduced-motion fresh load unchanged. GSAP: tweens created after an `await` are not recorded by the matchMedia context, hence the per-run handle. Phone check by the owner pending.
+  Done: `8311c51`. Chromium, reduced motion emulated during the decode wait and with the circle past 200 px, at 390 and 1440: RED kept writing clip-path and transforms after the change; GREEN: no intro write after the cleanup, `hero-intro-done` fires, marker gone, hero fully visible. Normal intro and a reduced-motion fresh load unchanged. GSAP: tweens created after an `await` are not recorded by the matchMedia context, hence the per-run handle. Owner checked it on a phone (L3).
 
 ## Log
 
@@ -93,3 +93,7 @@ Read `proposal.md` first (findings, what was checked, decisions D1-D5), then the
 - L2 (2026-12-04) Owner: "en openspec hay un informe sobre fallas encontradas y que estan pendientes de correccion.
   encsrgste de eso". All eight fixed in the D1 order, one commit each, `npm run check` green on every commit
   (113 unit tests). Evidence on each task above. Not pushed.
+- L3 (2026-12-04) Pushed to `origin/develop`. Owner tested on a phone over Tailscale (R2 with "Remove animations"
+  toggled mid-intro, R1 quick reopen, A3 profile icons): "ya lo probe. todo bien. saca release con git-flow y deja
+  documentado en openspec que terminaste de hacer las correcciones. que la reoease sea un fix nomas". Released as
+  patch `v1.15.3` (git-flow `release/1.15.3`). This change is complete.
