@@ -109,7 +109,7 @@ const morePosts = (await listNotes({ lang })).filter((post) => post.entry.id !==
 const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
-<Base lang={lang} seo={seo} profileLinks={links.map((link) => ({ label: link.label, href: link.url }))}>
+<Base lang={lang} seo={seo} profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
   <PageHero variant="post" cover={entry.data.cover}>
     <div class="meta">
       <BackLink class="meta-back" href={collectionPath('posts', lang)} label={t.notes.allNotes} />

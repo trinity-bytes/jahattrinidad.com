@@ -68,7 +68,7 @@ const seo = buildSeo({
 const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
-<Base lang={lang} seo={seo} contactOnPage profileLinks={links.map((link) => ({ label: link.label, href: link.url }))}>
+<Base lang={lang} seo={seo} contactOnPage profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
   <PageHero variant="about" word={t.nav.about}>
     <p class="eyebrow">{a.eyebrow}</p>
     <p class="headline">{a.headline}</p>

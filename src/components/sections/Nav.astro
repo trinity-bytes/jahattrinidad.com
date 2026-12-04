@@ -1,8 +1,12 @@
 ---
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import type { ComponentProps } from 'astro/types';
 import type { Dictionary } from '../../lib/i18n';
 import { navTargets } from '../../lib/nav';
+
+/** A profile in the mobile sheet; its icon comes from the `links` content, never from the label. */
+export interface ProfileLink { label: string; href: string; icon: ComponentProps<typeof Icon>['name'] }
 
 interface Props {
   home: string;
@@ -12,7 +16,7 @@ interface Props {
   strings: Dictionary['nav'];
   /** Screen-reader note: the profile logos open another site in a new tab. */
   newTab: string;
-  profileLinks?: { label: string; href: string }[];
+  profileLinks?: ProfileLink[];
   /** EN / ES / PT switch (Nav set `2185:122`), in switch order. */
   languages?: { lang: string; hrefLang: string; code: string; name: string; href: string; current: boolean }[];
   /** The page renders its own Contact section, so the Contact link stays on the page. */
@@ -29,10 +33,6 @@ const links = [
   { label: strings.about, href: targets.about, id: 'about', route: aboutPath },
 ];
 const contact = targets.contact;
-const profileIcons = {
-  GitHub: 'brand-github', LinkedIn: 'brand-linkedin', Instagram: 'brand-instagram',
-  YouTube: 'brand-youtube', X: 'brand-x',
-} as const;
 ---
 <div class="nav-sentinel" data-nav-sentinel aria-hidden="true"></div>
 {isHome && <script is:inline>if ('IntersectionObserver' in window && window.scrollY === 0) document.documentElement.dataset.navLogoInitial = 'hidden';</script>}
@@ -65,11 +65,10 @@ const profileIcons = {
       <div class="sheet-footer">
         <p class="availability"><span class="dot" aria-hidden="true"></span>{strings.availability}</p>
         {profileLinks.length > 0 && <ul class="profiles" aria-label={strings.elsewhere}>
-          {profileLinks.map((link) => {
-            const icon = profileIcons[link.label as keyof typeof profileIcons];
+          {profileLinks.map(({ label, href, icon }) => (
             // LinkedIn's solid square and the thin X read larger than the rest at the same box (HO-21).
-            return icon && <li><a href={link.href} target="_blank" rel="me noopener noreferrer" aria-label={`${link.label} ${newTab}`}><Icon name={icon} size={icon === 'brand-x' || icon === 'brand-linkedin' ? 18 : 20} /></a></li>;
-          })}
+            <li><a href={href} target="_blank" rel="me noopener noreferrer" aria-label={`${label} ${newTab}`}><Icon name={icon} size={icon === 'brand-x' || icon === 'brand-linkedin' ? 18 : 20} /></a></li>
+          ))}
         </ul>}
       </div>
     </div>

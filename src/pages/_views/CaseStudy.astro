@@ -97,7 +97,7 @@ const { data } = entry;
 const eyebrow = [data.page ? t.projectPage.eyebrow : t.caseStudy.eyebrow, data.kind].filter(Boolean).join(' · ');
 ---
 
-<Base lang={lang} seo={seo} contactOnPage profileLinks={links.map((link) => ({ label: link.label, href: link.url }))}>
+<Base lang={lang} seo={seo} contactOnPage profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
   <PageHero variant="case">
     <BackLink href={collectionPath('projects', lang)} label={t.caseStudy.allWork} />
     <p class="eyebrow">{eyebrow}</p>
