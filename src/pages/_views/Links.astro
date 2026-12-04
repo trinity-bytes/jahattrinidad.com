@@ -71,8 +71,8 @@ const cards = [
 <Base lang={lang} seo={seo} nav={false}>
   <div class="page">
     <div class="landscape" aria-hidden="true">
-      <Picture src={sky} formats={['avif', 'webp']} widths={[768, 1440, 2400, 3400]} sizes="(min-width: 64.0625rem) 115vw, 260vw" alt="" class="layer sky" loading="eager" fetchpriority="high" />
-      <Picture src={hill} formats={['avif', 'webp']} widths={[768, 1440, 2400, 2952]} sizes="(min-width: 64.0625rem) 115vw, 310vw" alt="" class="layer hill" loading="eager" />
+      <Picture src={sky} formats={['avif', 'webp']} fallbackFormat="webp" widths={[768, 1440, 2400, 3400]} sizes="(min-width: 64.0625rem) 115vw, 260vw" alt="" class="layer sky" loading="eager" fetchpriority="high" />
+      <Picture src={hill} formats={['avif', 'webp']} fallbackFormat="webp" widths={[768, 1440, 2400, 2952]} sizes="(min-width: 64.0625rem) 115vw, 310vw" alt="" class="layer hill" loading="eager" />
       <div class="veil"></div>
     </div>
     <div class="content">

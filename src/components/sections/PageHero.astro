@@ -54,7 +54,7 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
 <section class:list={['hero', variant, { 'has-cover': hasCover }]} data-hero aria-labelledby={word ? 'hero-word' : undefined}>
   <Picture
     src={sky}
-    formats={['avif', 'webp']}
+    formats={['avif', 'webp']} fallbackFormat="webp"
     widths={hasCover ? [768, 1440, 1536] : [768, 1440, 2400, 3400]}
     sizes={hasCover ? '100vw' : '(min-width: 64.0625rem) 115vw, 260vw'}
     alt=""
@@ -68,7 +68,7 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
   {hasHill && (
     <Picture
       src={hill}
-      formats={['avif', 'webp']}
+      formats={['avif', 'webp']} fallbackFormat="webp"
       widths={[768, 1440, 2400, 2952]}
       sizes="(min-width: 64.0625rem) 115vw, 310vw"
       alt=""

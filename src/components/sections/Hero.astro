@@ -52,7 +52,7 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
 >
   <Picture
     src={sky}
-    formats={['avif', 'webp']}
+    formats={['avif', 'webp']} fallbackFormat="webp"
     widths={[768, 1440, 2400, 3400]}
     sizes="(min-width: 64.0625rem) max(1993px, 139vw), 260vw"
     alt=""
@@ -69,7 +69,7 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
   </div>
   <Picture
     src={hill}
-    formats={['avif', 'webp']}
+    formats={['avif', 'webp']} fallbackFormat="webp"
     widths={[768, 1440, 2400, 2952]}
     sizes="(min-width: 64.0625rem) 124vw, 310vw"
     alt=""
@@ -78,7 +78,7 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
   />
   <Picture
     src={portrait}
-    formats={['avif', 'webp']}
+    formats={['avif', 'webp']} fallbackFormat="webp"
     widths={[300, 360, 520, 1040, 1400]}
     sizes="(min-width: 64.0625rem) 623px, (min-width: 48rem) 440px, 380px"
     alt={OWNER_NAME}
