@@ -1,6 +1,6 @@
 # Code review, second opinion (2026-12-04)
 
-> Status: **review done, nothing fixed yet. Resume at `tasks.md`, task R1.** Reviewed commit: `03fefcf` on `develop`. Everything needed to do the fixes is in this folder, in `CLAUDE.md` and in `odd/tasks/code-audit-fixes.md`; nothing depends on Engram or on a previous session.
+> Status: **all eight findings fixed on 2026-12-04 (`402e822`..`8311c51`), see `tasks.md`.** Pending: the owner's phone check of R2. Reviewed commit: `03fefcf` on `develop`. Everything needed to do the fixes is in this folder, in `CLAUDE.md` and in `odd/tasks/code-audit-fixes.md`; nothing depends on Engram or on a previous session.
 
 ## Why
 
