@@ -490,13 +490,39 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
      * After Effects-style easy ease). The name rises from behind the hill and the portrait steps up as the
      * circle reaches them; the copy, the nav and the lens follow once it is fully open.
      */
-    async function playIntro() {
+    /** One run of the intro. Built after an await, the timeline is outside the matchMedia context, so the
+     *  context's cleanup cancels it through this handle (see cancelIntro). */
+    type IntroRun = { cancelled: boolean; timeline?: gsap.core.Timeline };
+
+    /** Ends the intro for good: the marker goes, and whoever waits for the intro (the lens, the parallax) is told. */
+    function finishIntro() {
+      delete root.dataset.heroIntro;
+      window.dispatchEvent(new CustomEvent('hero-intro-done'));
+    }
+
+    /**
+     * Reduced motion turned on mid-intro: stop it where it is and leave the hero in its static, fully visible
+     * state, as a reduced-motion load shows it. Every inline style the intro writes is cleared.
+     */
+    function cancelIntro(run: IntroRun) {
+      run.cancelled = true;
+      if (!('heroIntro' in root.dataset)) return; // already over
+      run.timeline?.kill();
+      hero!.style.clipPath = '';
+      const dock = document.querySelector<HTMLElement>('[data-lens-dock]');
+      gsap.set([...names, ...portrait, ...intro, ...footnote, ...navItems, nav, dock], { clearProps: 'opacity,transform,translate' });
+      dock?.querySelector<HTMLElement>('[data-lens-open]')?.style.removeProperty('--scale');
+      finishIntro();
+    }
+
+    async function playIntro(run: IntroRun) {
       // From here the intro owns the marker: Base.astro's safety timeout leaves it alone (onComplete clears it).
       root.dataset.heroIntro = 'playing';
       // Start only once the sky, the hill and the portrait can paint (or after a short wait), so the circle
       // never opens on an empty fill or a half-painted image (phones showed the portrait cut mid-load).
       const images = [...sky, ...hero!.querySelectorAll('.hill, .portrait')].filter((el): el is HTMLImageElement => el instanceof HTMLImageElement);
       await Promise.race([Promise.all(images.map((img) => img.decode?.().catch(() => {}))), new Promise((done) => setTimeout(done, IMAGE_WAIT))]);
+      if (run.cancelled) return;
 
       const box = hero!.getBoundingClientRect();
       const sun = sunCentre();
@@ -529,10 +555,9 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
       };
 
       const circle = { r: startRadius };
-      const timeline = gsap.timeline({
+      const timeline = (run.timeline = gsap.timeline({
         onComplete: () => {
-          delete root.dataset.heroIntro;
-          window.dispatchEvent(new CustomEvent('hero-intro-done'));
+          finishIntro();
           hero!.style.clipPath = '';
           // Inline opacity stays until here: the starting CSS still applies while html[data-hero-intro] is set.
           gsap.set([...portrait, ...intro, ...footnote, nav, document.querySelector('[data-lens-dock]')], { clearProps: 'opacity' });
@@ -543,7 +568,7 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
           // the browser bars hid showed cut until a repaint. Nothing else moves the portrait after the intro.
           gsap.set(portrait, { clearProps: 'transform,translate' });
         },
-      });
+      }));
       timeline.to(circle, {
         r: endRadius,
         duration,
@@ -587,7 +612,8 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
     }
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      if ('heroIntro' in root.dataset) void playIntro();
+      const run: IntroRun = { cancelled: false };
+      if ('heroIntro' in root.dataset) void playIntro(run);
 
       // Scroll parallax, scrubbed over the hero's exit. Values are fractions of the hero's height:
       // the farther the layer, the more it lags. The portrait, nearest, moves with the page (it never
@@ -626,7 +652,7 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
         delete hero.dataset.scrollParallax;
         parallax?.scrollTrigger?.kill();
         parallax?.kill();
-        delete root.dataset.heroIntro;
+        cancelIntro(run);
       };
     });
 
