@@ -135,7 +135,7 @@ const profileIcons = {
       }
     };
     // The sheet opens in a circle that grows out of the menu button, its rows following one by one, and
-    // closes back into the button. Web Animations, not GSAP: the nav is on every page, GSAP only on the Home.
+    // closes back into the button. Web Animations: the browser runs them, and one open and close needs no GSAP timeline.
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const sheet = menu?.querySelector<HTMLElement>('.sheet');
     const scrim = menu?.querySelector<HTMLElement>('[data-menu-scrim]');

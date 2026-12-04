@@ -21,9 +21,9 @@ import { aboutPageNode, breadcrumbNode, buildSeo, jsonLdGraph, pageTitle, person
 import { formatPeriod } from '../../lib/format';
 import { OWNER_NAME } from '../../lib/consts';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
-import profile from '../../assets/profile/jahat.jpg';
 import portraitTree from '../../assets/about/portrait-tree.jpg';
 import headshot from '../../assets/about/headshot.jpg';
+import { profilePortraitUrl } from '../../lib/profile';
 
 interface Props {
   lang: Locale;
@@ -45,10 +45,10 @@ const education = (await listExperience(lang)).filter((entry) => entry.data.grou
 const homePath = localizedPath(lang, '/');
 const aboutPath = localizedPath(lang, '/about/');
 
-const portrait = await getImage({ src: profile, width: 600, height: 600, format: 'jpg' });
+const portraitUrl = await profilePortraitUrl();
 const pagePortrait = await getImage({ src: portraitTree, width: 800, format: 'jpg' });
 const jsonLd = jsonLdGraph([
-  personNode({ site, description: t.meta.homeDescription, sameAs: links.map((link) => link.url), image: portrait.src }),
+  personNode({ site, description: t.meta.homeDescription, sameAs: links.map((link) => link.url), image: portraitUrl }),
   aboutPageNode({ site, path: aboutPath, homePath, lang, image: pagePortrait.src }),
   breadcrumbNode(site, [
     { name: t.nav.home, path: homePath },

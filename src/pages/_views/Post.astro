@@ -2,7 +2,7 @@
 import BackLink from '../../components/ui/BackLink.astro';
 import Button from '../../components/ui/Button.astro';
 import TextLink from '../../components/ui/TextLink.astro';
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 import profile from '../../assets/profile/jahat.jpg';
 import PostRow from '../../components/content/PostRow.astro';
 import PullQuote from '../../components/content/PullQuote.astro';
@@ -32,6 +32,7 @@ import {
 import { absoluteUrl, blogPostingNode, breadcrumbNode, buildSeo, jsonLdGraph, metaDescription, pageTitle, personNode, POST_TITLE_MAX } from '../../lib/seo';
 import { getDictionary } from '../../lib/i18n';
 import { formatDate } from '../../lib/format';
+import { profilePortraitUrl } from '../../lib/profile';
 
 export interface Props {
   lang: Locale;
@@ -59,12 +60,12 @@ const cardPath = ogImagePath('posts', lang, slug);
 const description = metaDescription(entry.data.description, t.meta.postSignatures);
 const typeLabel = t.notes[entry.data.type];
 
-const portrait = await getImage({ src: profile, width: 600, height: 600, format: 'jpg' });
+const portraitUrl = await profilePortraitUrl();
 const person = personNode({
   site,
   description: t.meta.homeDescription,
   sameAs: links.map((link) => link.url),
-  image: portrait.src,
+  image: portraitUrl,
 });
 const jsonLd = jsonLdGraph([
   person,

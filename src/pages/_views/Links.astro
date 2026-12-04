@@ -1,5 +1,5 @@
 ---
-import { getImage, Image, Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/ui/Icon.astro';
 import KeepHyphenated from '../../components/ui/KeepHyphenated.astro';
@@ -11,6 +11,7 @@ import { formatDate } from '../../lib/format';
 import sky from '../../assets/hero/sky.png';
 import hill from '../../assets/hero/near-hill.png';
 import profile from '../../assets/profile/jahat.jpg';
+import { profilePortraitUrl } from '../../lib/profile';
 
 interface Props {
   lang: Locale;
@@ -34,12 +35,12 @@ const projects = await listProjects({ lang });
 const caseStudies = projects.filter((project) => project.data.tier === 'case-study').length;
 const [latest] = await listNotes({ lang, order: 'newest', limit: 1 });
 
-const portrait = await getImage({ src: profile, width: 600, height: 600, format: 'jpg' });
+const portraitUrl = await profilePortraitUrl();
 const person = personNode({
   site,
   description: t.meta.homeDescription,
   sameAs: links.map((link) => link.url),
-  image: portrait.src,
+  image: portraitUrl,
 });
 const jsonLd = jsonLdGraph([
   person,

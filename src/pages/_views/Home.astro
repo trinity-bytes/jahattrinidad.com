@@ -26,10 +26,10 @@ import {
 } from '../../lib/content';
 import { CONTACT_EMAIL, OWNER_NAME, SOURCE_URL } from '../../lib/consts';
 import { buildSeo, jsonLdGraph, personNode, profilePageNode, websiteNode } from '../../lib/seo';
-import profile from '../../assets/profile/jahat.jpg';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
 // Placeholder for the Garden screenshot until the real entry lands (task 8.1).
 import gardenPlaceholder from '../../content/projects/inspiration-garden/cover.png';
+import { profilePortraitUrl } from '../../lib/profile';
 
 interface Props {
   lang: Locale;
@@ -94,17 +94,17 @@ const seo = buildSeo({
   group: localeGroup('/'),
 });
 
-const portrait = await getImage({ src: profile, width: 600, height: 600, format: 'jpg' });
+const portraitUrl = await profilePortraitUrl();
 const person = personNode({
   site,
   description: t.meta.homeDescription,
   sameAs: links.map((link) => link.data.url),
-  image: portrait.src,
+  image: portraitUrl,
 });
 const homePath = localizedPath(lang, '/');
 const personSchema = jsonLdGraph([
   websiteNode({ site, path: homePath, lang }),
-  profilePageNode({ site, path: homePath, lang, image: portrait.src }),
+  profilePageNode({ site, path: homePath, lang, image: portraitUrl }),
   person,
 ]);
 ---

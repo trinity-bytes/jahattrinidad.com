@@ -34,6 +34,9 @@ const CREAM = '#FAF6E8';
 
 const asset = (file: string) => readFileSync(resolve('src/assets/og', file));
 
+/** The default card background, read once for every card that has no cover of its own. */
+let pageBackground: Buffer | undefined;
+
 let fonts: { name: string; data: Buffer; weight: 500 | 600; style: 'normal' }[] | undefined;
 function loadFonts() {
   fonts ??= [
@@ -89,7 +92,7 @@ export async function renderOgCard(card: OgCard): Promise<Buffer> {
   // satori's typings expect a ReactNode; the element objects above are that shape.
   const svg = await satori(tree as Parameters<typeof satori>[0], { width: WIDTH, height: HEIGHT, fonts: loadFonts() });
 
-  const background = card.background ? await coverBackground(card.background) : asset('page-background.jpg');
+  const background = card.background ? await coverBackground(card.background) : (pageBackground ??= asset('page-background.jpg'));
   return sharp(background)
     .resize(WIDTH, HEIGHT)
     .composite([{ input: Buffer.from(svg) }])
