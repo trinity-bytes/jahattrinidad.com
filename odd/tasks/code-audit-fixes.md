@@ -13,6 +13,7 @@ Branch: develop (owner's git-flow). Delivery: one commit per task. Tests: `npm r
 - S6 (dropped) The background mask is rebuilt only when the measured text boxes change. Dropped after measuring, see L6.
 - S7 The nav's scroll work (hero-name logo, scroll spy) runs only while it can change something.
 - S8 Images: no full-size PNG fallback in `<Picture>`. (Responsive cover widths dropped, see L7.)
+- S10 The post contents ("In this post") and the lens's idle shake do no layout work per scroll frame or forced reflow.
 - S9 Structure and junk: duplicated browser frame, repeated profile portrait, OG background read per card, stale comments, unused declarations. (`en` dictionary move left out, see L8.)
 
 ## Tasks
@@ -25,6 +26,7 @@ Branch: develop (owner's git-flow). Delivery: one commit per task. Tests: `npm r
 | T4 | S7 | inline | done | 7ac3ca4 |
 | T5 | S8 | inline | done | e086fef |
 | T6 | S9 | inline | done | ffb5294 |
+| T7 | S10 | inline | done | see L11 |
 
 ## Log
 
@@ -38,3 +40,5 @@ Branch: develop (owner's git-flow). Delivery: one commit per task. Tests: `npm r
 - L7 (2026-12-04) T5: the 8 `<Picture>` (Hero, PageHero, Footer, Links) fell back to full-size PNG (`<img src>` of the home sky was a 9.1 MB PNG). With fallbackFormat="webp": PNGs in dist/_astro 31 -> 2, dist/_astro 8.1 MB; no HTML references a PNG under /_astro. Covers already ship as 1440 px WebP (60-175 KB), so responsive widths were not worth it. The 2 remaining PNGs are the unreferenced originals of forest-hero-2 and coursera-clone covers (emitted by the content schema, never downloaded); left as is.
 - L8 (2026-12-04) T6: ui/BrowserFrame.astro replaces the frame duplicated in CaseStudy and ProjectPage (only difference: centred margin in the case study, now the `centered` prop); lib/profile.ts replaces the portrait getImage copied in 7 views; og.ts reads the default background once; stale Nav comment fixed; unused `Icon` import (views/CaseStudy) and `group` binding (Experience) removed (astro check hints 6 -> 4, the rest are in openspec/ tooling). Parity: all 54 pages' HTML identical once scope attributes and asset hashes are ignored, except the shared CSS chunk name (jahat -> profile) and the `centered` class; computed styles and boxes of the frame identical to the previous build on a project page and a case study (en, es) at 390 and 1440. Moving the `en` dictionary out of i18n.ts was left out: CLAUDE.md names that location, so it is the owner's call.
 - L9 (2026-12-04) Close: T1-T6 handled (T3 and S6 dropped after measuring). T2-T6 committed locally on develop, not pushed. Pending: owner's phone test of T1 (parallax) and T4 (nav brand), and the push.
+- L10 (2026-12-04) User, after "con ello terminaste la correccion de todas las pbservaciones?" and the list of pending items: "si.dale" (post contents and lens shake).
+- L11 (2026-12-04) T7: the post contents track headings with an IntersectionObserver (root from the reading line to far below the page, thresholds 0 and 1, so jumps are reported too) and reuse activeHeadingIndex; 0 mismatches against the rule over 119 positions (desktop and mobile, +-1 px around each heading, plus jumps), samples identical to the previous build, click-to-section unchanged. The lens shake restarts a stuck animation over two frames instead of a forced reflow; normal shake at intro + 1.2 s, stuck case replayed at the next interval.

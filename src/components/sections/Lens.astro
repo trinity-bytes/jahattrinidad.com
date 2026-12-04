@@ -263,11 +263,15 @@ const { strings } = Astro.props;
     if (!reducedMotion.matches) {
       const nudge = () => {
         if (discovered || root.dataset.lens === 'inside' || drag || lens.matches(':hover, :focus-visible') || document.hidden) return;
-        // Restart from scratch every time: if a previous shake never reported its end, setting the
-        // attribute again would not replay the animation.
+        // A previous shake that never reported its end leaves the attribute set, and setting it again would not
+        // replay the animation: drop it, let one frame render without it, then set it. Two frames instead of a
+        // forced reflow, which could lay out the whole page in the middle of a scroll.
+        if (!('nudge' in lens.dataset)) {
+          lens.dataset.nudge = '';
+          return;
+        }
         delete lens.dataset.nudge;
-        void lens.offsetWidth;
-        lens.dataset.nudge = '';
+        requestAnimationFrame(() => requestAnimationFrame(() => { lens.dataset.nudge = ''; }));
       };
       // The first shake waits for the hero's load to finish (the lens is invisible until then), then
       // repeats every NUDGE_EVERY. Pages without that load (or a load that never reports) start on a timer.
