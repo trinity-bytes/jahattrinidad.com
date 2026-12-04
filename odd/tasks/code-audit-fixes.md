@@ -20,11 +20,11 @@ Branch: develop (owner's git-flow). Delivery: one commit per task. Tests: `npm r
 | ID | Specs | Route | Status | Commit |
 | --- | --- | --- | --- | --- |
 | T1 | S2 | inline | done | 44d19ba |
-| T2 | S3 | inline | done | (this commit) |
+| T2 | S3 | inline | done | cbc0c8f |
 | T3 | S5 | inline | dropped (measured, no clear win) | |
-| T4 | S7 | inline | done | (this commit) |
-| T5 | S8 | inline | done | (this commit) |
-| T6 | S9 | inline | done | (this commit) |
+| T4 | S7 | inline | done | 7ac3ca4 |
+| T5 | S8 | inline | done | e086fef |
+| T6 | S9 | inline | done | ffb5294 |
 
 ## Log
 
@@ -37,3 +37,4 @@ Branch: develop (owner's git-flow). Delivery: one commit per task. Tests: `npm r
 - L6 (2026-12-04) T4 on a 1440 build, full-page scroll: mask writes 10 at load + 24 during reveals; height-only resizes changed nothing (Chromium drops a write of the same value). Grouping reveals (120 ms) only took it to 22, and dropping the window resize listener would miss text that moves without resizing (vh-based spacing). Backgrounds reverted (S6 dropped). Nav (S7): the hero-name logo now measures only while the name intersects the viewport, and the scroll spy uses an IntersectionObserver on a 0-height band 30% down. Parity: logo state and current link identical at 32 scroll positions (0-7778 px, step 250) against the previous build.
 - L7 (2026-12-04) T5: the 8 `<Picture>` (Hero, PageHero, Footer, Links) fell back to full-size PNG (`<img src>` of the home sky was a 9.1 MB PNG). With fallbackFormat="webp": PNGs in dist/_astro 31 -> 2, dist/_astro 8.1 MB; no HTML references a PNG under /_astro. Covers already ship as 1440 px WebP (60-175 KB), so responsive widths were not worth it. The 2 remaining PNGs are the unreferenced originals of forest-hero-2 and coursera-clone covers (emitted by the content schema, never downloaded); left as is.
 - L8 (2026-12-04) T6: ui/BrowserFrame.astro replaces the frame duplicated in CaseStudy and ProjectPage (only difference: centred margin in the case study, now the `centered` prop); lib/profile.ts replaces the portrait getImage copied in 7 views; og.ts reads the default background once; stale Nav comment fixed; unused `Icon` import (views/CaseStudy) and `group` binding (Experience) removed (astro check hints 6 -> 4, the rest are in openspec/ tooling). Parity: all 54 pages' HTML identical once scope attributes and asset hashes are ignored, except the shared CSS chunk name (jahat -> profile) and the `centered` class; computed styles and boxes of the frame identical to the previous build on a project page and a case study (en, es) at 390 and 1440. Moving the `en` dictionary out of i18n.ts was left out: CLAUDE.md names that location, so it is the owner's call.
+- L9 (2026-12-04) Close: T1-T6 handled (T3 and S6 dropped after measuring). T2-T6 committed locally on develop, not pushed. Pending: owner's phone test of T1 (parallax) and T4 (nav brand), and the push.
