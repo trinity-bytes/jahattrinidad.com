@@ -59,13 +59,15 @@ const fill = await getImage({ src: blueHour, format: 'webp' });
   /*
    * Scroll parallax as the footer comes in: the hill climbs over the contact sky faster than the page, and
    * the closing name rises out of its clipped band, landing as the page ends. Reduced motion: both rest.
+   * Native scroll-driven animation where supported (see the styles), so phones never wait on a main-thread
+   * write per scroll tick; GSAP scrubs the same offsets elsewhere.
    */
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
   gsap.registerPlugin(ScrollTrigger);
 
-  document.querySelectorAll<HTMLElement>('.footer:not([data-lens-preview] *)').forEach((footer) => {
+  if (!CSS.supports('animation-timeline: view()')) document.querySelectorAll<HTMLElement>('.footer:not([data-lens-preview] *)').forEach((footer) => {
     const hill = footer.querySelector<HTMLElement>('.hill');
     const name = footer.querySelector<HTMLElement>('.ghost');
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
@@ -85,7 +87,6 @@ const fill = await getImage({ src: blueHour, format: 'webp' });
       if (name) timeline.fromTo(name, { yPercent: 45 }, { yPercent: 0, duration: 1 }, 0);
     });
   });
-  new MutationObserver(() => ScrollTrigger.refresh()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lens'] });
 
   const key = 'lens-shortcut-disabled';
   document.querySelectorAll<HTMLButtonElement>('[data-shortcut-toggle]').forEach((button) => {
@@ -157,4 +158,24 @@ const fill = await getImage({ src: blueHour, format: 'webp' });
     .signature { margin-top: 40px; }
   }
   @media (forced-colors: active) { .signature { display: none; } .content { padding-bottom: 25px; } }
+
+  /* Scroll parallax (see the script): from the footer's top entering the viewport (entry 0%) to the page's
+     end, which is the footer's bottom reaching the viewport's bottom (entry 100%; the footer closes the page).
+     `translate`, so the GSAP fallback's transform and these never meet. Longhands: the minifier folds a
+     timeline into the `animation` shorthand, which browsers reject. */
+  @keyframes footer-hill-climb { from { translate: 0 0; } to { translate: 0 calc(-1 * min(72px, 8vh)); } }
+  @keyframes footer-name-rise { from { translate: 0 45%; } to { translate: 0 0; } }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .footer { view-timeline: --footer block; }
+      .hill, .ghost {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --footer;
+        animation-range: entry 0% entry 100%;
+      }
+      .hill { animation-name: footer-hill-climb; }
+      .ghost { animation-name: footer-name-rise; }
+    }
+  }
 </style>

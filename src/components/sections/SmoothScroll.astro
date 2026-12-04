@@ -51,4 +51,9 @@ import 'lenis/dist/lenis.css';
   const apply = () => (reduced.matches ? stop() : start());
   reduced.addEventListener('change', apply);
   apply();
+
+  // The lens changes the layout (copy, heights), so every ScrollTrigger on the page re-measures once per switch.
+  // One observer for the whole page: each section used to keep its own, and the lens reveal then ran a full
+  // refresh per section inside its view transition, before the new state's snapshot.
+  new MutationObserver(() => ScrollTrigger.refresh()).observe(root, { attributes: true, attributeFilter: ['data-lens'] });
 </script>

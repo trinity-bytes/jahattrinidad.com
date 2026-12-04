@@ -18,9 +18,11 @@
  * lit by the Home's sunset, is cooled with a filter to match the morning light.
  *
  * Parallax: on scroll the sky drifts slowest, the display word a little faster and the hill
- * fastest, all slower than the page. `--parallax` (the scroll offset in px, capped at the hero's
- * height) is read through `translate`, so the mirroring `transform` stays untouched. Reduced
- * motion: none.
+ * fastest, all slower than the page. Each layer moves its `--depth` times the scroll offset, capped
+ * at the hero's height, through `translate`, so the mirroring `transform` stays untouched. Native
+ * scroll-driven animation where supported (the browser moves the layers with the scroll itself, so
+ * phones never wait on a main-thread write per scroll tick); elsewhere the script writes the offset
+ * to --parallax. Reduced motion: none.
  *
  * About (Figma "Proposed · About", boards 2596:13 and 2600:285, approved 2026-11-27): its own cover,
  * an afternoon meadow at a forest edge, full-bleed like the case study, with a cream scrim under the
@@ -100,9 +102,10 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
     background: var(--color-light-sun);
   }
   .layer { position: absolute; display: block; max-width: none; height: auto; pointer-events: none; }
-  .sky { width: var(--sky-w); left: var(--sky-left); top: var(--sky-top); translate: 0 calc(var(--parallax, 0) * 0.4px); }
-  .hill { width: var(--hill-w); left: var(--hill-left); top: var(--hill-top); translate: 0 calc(var(--parallax, 0) * 0.12px); }
-  .word { translate: 0 calc(var(--parallax, 0) * 0.24px); }
+  .sky { --depth: 0.4; width: var(--sky-w); left: var(--sky-left); top: var(--sky-top); }
+  .hill { --depth: 0.12; width: var(--hill-w); left: var(--hill-left); top: var(--hill-top); }
+  .word { --depth: 0.24; }
+  .sky, .hill, .word { translate: 0 calc(var(--parallax, 0) * var(--depth) * 1px); }
 
   /* The near hill is lit by the Home's sunset: cooled toward the morning of each cover. */
   .work .hill, .post .hill { filter: brightness(1.04) saturate(0.85) hue-rotate(6deg); }
@@ -306,7 +309,7 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
     .case .intro { position: static; max-width: none; padding: var(--intro-top) var(--edge) 40px; }
     .case .intro :global(.actions) { align-self: stretch; align-items: stretch; margin-top: 8px; }
     .case :global(picture) { display: block; order: 1; }
-    .case .sky { position: relative; inset: auto; width: 100%; height: var(--case-photo-h); object-fit: cover; translate: none; }
+    .case .sky { --depth: 0; position: relative; inset: auto; width: 100%; height: var(--case-photo-h); object-fit: cover; }
   }
   @media (min-width: 48rem) and (width < 64.0625rem) {
     .hero.case { --intro-top: 100px; --case-photo-h: 400px; }
@@ -357,7 +360,7 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
     .has-cover .scrim { display: none; }
     .has-cover .intro { position: static; padding: var(--intro-top) var(--edge) 40px; }
     .has-cover :global(picture) { display: block; order: 1; }
-    .has-cover .sky { position: relative; inset: auto; height: var(--cover-photo-h); object-position: 75% 90%; translate: none; }
+    .has-cover .sky { --depth: 0; position: relative; inset: auto; height: var(--cover-photo-h); object-position: 75% 90%; }
   }
   @media (min-width: 48rem) and (width < 64.0625rem) {
     .hero.has-cover { --cover-photo-h: 400px; }
@@ -367,13 +370,32 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
   @media (prefers-reduced-motion: reduce) {
     .sky, .hill, .word { translate: none; }
   }
+
+  /* Native parallax: on the root scroller over the hero's height (--parallax-range, set by the script),
+     each layer reaching --depth times that height. Longhands: the minifier folds a timeline into the
+     `animation` shorthand, which browsers reject. */
+  @keyframes page-hero-parallax { to { translate: 0 calc(var(--parallax-range) * var(--depth)); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero[data-scroll-parallax] :is(.sky, .hill, .word) {
+      animation-name: page-hero-parallax;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--parallax-range);
+    }
+  }
 </style>
 
 <script>
-  // Parallax of the hero layers: writes the scroll offset, capped at the hero's height, to --parallax.
+  // Parallax of the hero layers (see the note at the top). Native: only the hero's height is measured here, when
+  // its box changes (a ResizeObserver: on phones the browser bars fire window resize while scrolling).
+  // Elsewhere: writes the scroll offset, capped at the hero's height, to --parallax.
   const hero = document.querySelector<HTMLElement>('section.hero[data-hero]');
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-  if (hero) {
+  if (hero && CSS.supports('animation-timeline: scroll()')) {
+    new ResizeObserver(() => hero.style.setProperty('--parallax-range', `${hero.offsetHeight}px`)).observe(hero);
+    hero.dataset.scrollParallax = '';
+  } else if (hero) {
     let frame = 0;
     const update = () => {
       frame = 0;

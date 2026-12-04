@@ -595,12 +595,13 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
       let parallax: gsap.core.Timeline | undefined;
       // Native where supported (styles under .hero[data-scroll-parallax]): only the hero height is set from here.
       // Elsewhere GSAP scrubs the same offsets.
+      // The range follows the hero's own box (a ResizeObserver, not window resize: on phones the browser bars
+      // fire resize while scrolling, and the hero's height does not change with them).
       const nativeParallax = CSS.supports('animation-timeline: scroll()');
-      const setHeroHeight = () => hero.style.setProperty('--parallax-range', `${hero.offsetHeight}px`);
+      const heroHeight = new ResizeObserver(() => hero.style.setProperty('--parallax-range', `${hero.offsetHeight}px`));
       const armParallax = () => {
         if (nativeParallax) {
-          setHeroHeight();
-          window.addEventListener('resize', setHeroHeight);
+          heroHeight.observe(hero);
           hero.dataset.scrollParallax = '';
           return;
         }
@@ -619,7 +620,7 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
       return () => {
         // Built outside this matchMedia context when it waited for the intro, so it is reverted by hand.
         window.removeEventListener('hero-intro-done', armParallax);
-        window.removeEventListener('resize', setHeroHeight);
+        heroHeight.disconnect();
         delete hero.dataset.scrollParallax;
         parallax?.scrollTrigger?.kill();
         parallax?.kill();
@@ -652,8 +653,5 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
         hero.style.removeProperty('--my');
       };
     });
-
-    // The lens and the hero's viewport-based height move the trigger; keep it current.
-    new MutationObserver(() => ScrollTrigger.refresh()).observe(root, { attributes: true, attributeFilter: ['data-lens'] });
   }
 </script>
