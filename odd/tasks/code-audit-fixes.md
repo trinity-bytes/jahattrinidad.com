@@ -9,8 +9,8 @@ Branch: develop (owner's git-flow). Delivery: one commit per task. Tests: `npm r
 - S2 Scroll-linked motion must not write styles from the main thread on each scroll frame where a native scroll timeline can do it (done in 44d19ba).
 - S3 The hero load intro must never show an unclipped hero frame because of the safety timeout in Base.astro.
 - S4 (dropped) The pointer tilt of the hero name applies only where the pointer parallax runs. Refuted: on touch the name is composited by the parallax animation, not by the zero-angle 3D rotate (CDP LayerTree, see L4).
-- S5 Starting a lens drag must not clone and lay out page sections far from the viewport.
-- S6 The Values/sections background mask is rebuilt only when the measured text boxes change, never on window resize alone.
+- S5 (dropped) Starting a lens drag must not clone and lay out page sections far from the viewport. Dropped after measuring, see L5.
+- S6 (dropped) The background mask is rebuilt only when the measured text boxes change. Dropped after measuring, see L6.
 - S7 The nav's scroll work (hero-name logo, scroll spy) runs only while it can change something.
 - S8 Images: no full-size PNG fallback in `<Picture>`; content covers ship responsive widths.
 - S9 Structure and junk: duplicated browser frame, repeated profile portrait, `en` dictionary location, OG background read per card, stale comments.
@@ -21,8 +21,8 @@ Branch: develop (owner's git-flow). Delivery: one commit per task. Tests: `npm r
 | --- | --- | --- | --- | --- |
 | T1 | S2 | inline | done | 44d19ba |
 | T2 | S3 | inline | done | (this commit) |
-| T3 | S5 | inline | pending | |
-| T4 | S6, S7 | inline | pending | |
+| T3 | S5 | inline | dropped (measured, no clear win) | |
+| T4 | S7 | inline | done | (this commit) |
 | T5 | S8 | inline | pending | |
 | T6 | S9 | inline | pending | |
 
@@ -33,3 +33,5 @@ Branch: develop (owner's git-flow). Delivery: one commit per task. Tests: `npm r
 - L3 (2026-12-04) User: "lo pruebo luego. haz commit, sube a remote y continua con lo siguitne". T1 committed and pushed (44d19ba). Phone test of T1 pending (owner).
 - Not deleted on purpose: untracked `open.png` and `docs/arbol.png` (owner's working files); `getProject`/`getPost` (listed in CLAUDE.md as the content API).
 - L4 (2026-12-04) T2: RED with the previous build (Hero script delayed 3.1 s): data-hero-intro cleared at 3524 ms, intro done at 6066 ms. GREEN: "playing" at 3162 ms, kept past 3.5 s, cleared after done (6071 ms). S4 refuted with CDP LayerTree on a 390 touch context: h1.name and the outline copy are layers for ActiveTransformAnimation only; no 3D-transform reason. Contact sky, footer hill and name confirmed on the compositor (ActiveTranslateAnimation).
+- L5 (2026-12-04) T3 measured on a 390 touch context, CPU x4: first drag frame 229-395 ms with the full clone. Keeping far sections as empty boxes gave 229-361 ms (within noise) and broke the preview's fidelity: the copy is laid out Inside, whose heights differ, so boxes sized from the Outside page moved the near sections away from what the switch then shows (up to 2 k px when scrolled). Disabling the copy's animations, images or filters each stayed within noise. Reverted; a device trace is needed before changing the preview.
+- L6 (2026-12-04) T4 on a 1440 build, full-page scroll: mask writes 10 at load + 24 during reveals; height-only resizes changed nothing (Chromium drops a write of the same value). Grouping reveals (120 ms) only took it to 22, and dropping the window resize listener would miss text that moves without resizing (vh-based spacing). Backgrounds reverted (S6 dropped). Nav (S7): the hero-name logo now measures only while the name intersects the viewport, and the scroll spy uses an IntersectionObserver on a 0-height band 30% down. Parity: logo state and current link identical at 32 scroll positions (0-7778 px, step 250) against the previous build.
