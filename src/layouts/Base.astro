@@ -67,10 +67,13 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
         // the hero component it came after the hero's markup, so phones painted the whole hero for a moment and
         // then hid it. Only at the top of a fresh load, with motion allowed, and not when the page arrives through
         // the page transition (html[data-page-reveal], set by the script above): two circles at once would fight.
-        // A safety timeout releases everything if the hero script never runs.
+        // A safety timeout releases everything if the hero script never runs. Once the script has started the
+        // intro (data-hero-intro="playing") the intro owns the marker: released mid-circle, the hero showed unclipped
+        // for a frame on slow phones.
         if (window.scrollY === 0 && !('pageReveal' in document.documentElement.dataset) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.dataset.heroIntro = '';
-          setTimeout(() => delete document.documentElement.dataset.heroIntro, 3500);
+          const root = document.documentElement;
+          root.dataset.heroIntro = '';
+          setTimeout(() => { if (root.dataset.heroIntro !== 'playing') delete root.dataset.heroIntro; }, 3500);
         }
       </script>
     )}

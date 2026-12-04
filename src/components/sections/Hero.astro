@@ -491,6 +491,8 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
      * circle reaches them; the copy, the nav and the lens follow once it is fully open.
      */
     async function playIntro() {
+      // From here the intro owns the marker: Base.astro's safety timeout leaves it alone (onComplete clears it).
+      root.dataset.heroIntro = 'playing';
       // Start only once the sky, the hill and the portrait can paint (or after a short wait), so the circle
       // never opens on an empty fill or a half-painted image (phones showed the portrait cut mid-load).
       const images = [...sky, ...hero!.querySelectorAll('.hill, .portrait')].filter((el): el is HTMLImageElement => el instanceof HTMLImageElement);
