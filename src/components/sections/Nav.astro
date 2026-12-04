@@ -139,7 +139,9 @@ const profileIcons = {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const sheet = menu?.querySelector<HTMLElement>('.sheet');
     const scrim = menu?.querySelector<HTMLElement>('[data-menu-scrim]');
+    // The close runs two animations; a reopen during it cancels both, or the scrim would stay at its faded end.
     let closing: Animation | null = null;
+    let scrimClosing: Animation | null = null;
     const circleFromButton = () => {
       const b = button!.getBoundingClientRect();
       const x = b.left + b.width / 2;
@@ -157,7 +159,8 @@ const profileIcons = {
       const animate = !reducedMotion.matches && sheet && scrim;
       if (open) {
         closing?.cancel();
-        closing = null;
+        scrimClosing?.cancel();
+        closing = scrimClosing = null;
         menu.hidden = false;
         if (animate) {
           sheet.animate({ clipPath: circleFromButton() }, { duration: 560, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
@@ -171,14 +174,14 @@ const profileIcons = {
       }
       if (animate) {
         closing = sheet.animate({ clipPath: circleFromButton().reverse() }, { duration: 320, easing: 'cubic-bezier(0.55, 0, 1, 0.45)', fill: 'forwards' });
-        scrim.animate({ opacity: [1, 0] }, { duration: 320, easing: 'ease-in', fill: 'forwards' });
+        scrimClosing = scrim.animate({ opacity: [1, 0] }, { duration: 320, easing: 'ease-in', fill: 'forwards' });
         const done = closing;
         done.finished.then(() => {
           if (closing !== done) return;
           menu.hidden = true;
           sheet.getAnimations().forEach((animation) => animation.cancel());
           scrim.getAnimations().forEach((animation) => animation.cancel());
-          closing = null;
+          closing = scrimClosing = null;
         }, () => {});
       } else {
         menu.hidden = true;
