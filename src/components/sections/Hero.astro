@@ -392,6 +392,24 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
   :global(html[data-hero-intro]) .footnote { opacity: 0; }
   :global(html[data-hero-intro] [data-nav]) { opacity: 0; }
   :global(html[data-hero-intro] [data-lens-dock]) { opacity: 0; }
+
+  /* Scroll parallax as a native scroll-driven animation (set up in the script below): the browser moves the
+     layers with the scroll itself, so phones no longer stutter on a main-thread write per scroll tick. Range: the
+     root scroller over the hero's height (--parallax-range); fractions of that height per layer (--parallax).
+     `transform`, not `translate`: the pointer parallax pins the name's `translate` with !important, and the load
+     intro is over (its transforms back at rest) before this is switched on. */
+  @keyframes hero-parallax { to { transform: translateY(calc(var(--parallax-range) * var(--parallax))); } }
+  :global(.hero[data-scroll-parallax] :is(.sky, .sun-mask, [data-follow='sky'], .name, [data-follow='name'], .hill, [data-follow='hill'])) {
+    /* Longhands on purpose: the minifier folds a timeline into the `animation` shorthand, which browsers reject. */
+    animation-name: hero-parallax;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--parallax-range);
+  }
+  :global(.hero[data-scroll-parallax] :is(.sky, .sun-mask, [data-follow='sky'])) { --parallax: 0.35; }
+  :global(.hero[data-scroll-parallax] :is(.name, [data-follow='name'])) { --parallax: 0.18; }
+  :global(.hero[data-scroll-parallax] :is(.hill, [data-follow='hill'])) { --parallax: 0.08; }
 </style>
 
 
@@ -410,9 +428,13 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
 <script>
   /*
    * Hero motion (GSAP):
-   *   Load: the sky settles, "Jahat" rises from behind the hill (it is painted under the near hill),
-   *         then the portrait, the intro lines (staggered), the footnote and the nav.
-   *   Scroll: depth by lag. Far layers fall behind the page as the hero leaves (sky most, name less);
+   *   Load: the circle opens from the sun, "Jahat" rises from behind the hill (it is painted under the
+   *         near hill), then the portrait, the intro lines (staggered), the footnote and the nav.
+   *         The copy, the nav and the lens wait until the circle is fully open. Phones could not repaint
+   *         the circle's clip and the entrances in the same frames: painted scenery and copy flickered off
+   *         in rectangles. For the same reason the sky stays still: even a compositor-run zoom (1.04 → 1)
+   *         needs a layer the size of the whole sky, too large for a phone's GPU budget (A/B, 2026-12-04).
+   *   Scroll (native scroll-driven animation, GSAP fallback): depth by lag. Far layers fall behind the page as the hero leaves (sky most, name less);
    *         the hill and the portrait move with the page, since the portrait is cropped by the hero's
    *         bottom and must never rise past it. The sun sinks as you scroll down.
    * Reduced motion: neither runs. Only transform and opacity are animated.
@@ -465,13 +487,12 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
 
     /**
      * Load: a circle the size of the sun opens from the sun until it covers the hero (INTRO_EASE, an
-     * After Effects-style easy ease). Each text block appears only once the circle encloses all of it,
-     * so nothing is seen sliced by the edge; the name rises from behind the hill as the circle reaches it.
+     * After Effects-style easy ease). The name rises from behind the hill and the portrait steps up as the
+     * circle reaches them; the copy, the nav and the lens follow once it is fully open.
      */
     async function playIntro() {
       // Start only once the sky, the hill and the portrait can paint (or after a short wait), so the circle
       // never opens on an empty fill or a half-painted image (phones showed the portrait cut mid-load).
-      const image = sky[0] instanceof HTMLImageElement ? sky[0] : null;
       const images = [...sky, ...hero!.querySelectorAll('.hill, .portrait')].filter((el): el is HTMLImageElement => el instanceof HTMLImageElement);
       await Promise.race([Promise.all(images.map((img) => img.decode?.().catch(() => {}))), new Promise((done) => setTimeout(done, IMAGE_WAIT))]);
 
@@ -527,10 +548,6 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
         ease: INTRO_EASE,
         onUpdate: () => { hero!.style.clipPath = `circle(${circle.r}px at ${sun.x}px ${sun.y}px)`; },
       }, 0);
-      // Scale the sky around the sun itself, so the sun stays centred in the opening circle.
-      const skyBox = image?.getBoundingClientRect();
-      const origin = skyBox ? `${sun.x - (skyBox.left - box.left)}px ${sun.y - (skyBox.top - box.top)}px` : '50% 50%';
-      timeline.fromTo(sky, { scale: 1.04, transformOrigin: origin }, { scale: 1, duration: duration + 0.6, ease: 'power2.out' }, 0);
 
       const nameAt = Math.min(...names.map((name) => { const d = enclosed(name); return d === null ? Infinity : reach(d * 0.7); }));
       // y: 0 explicitly: GSAP would otherwise read the CSS starting translateY(55%) as a px y and keep it.
@@ -545,21 +562,21 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
       timeline
         .fromTo(portrait, { y: 160 }, { y: 0, duration: 1.6, ease: 'power3.out' }, portraitAt)
         .fromTo(portrait, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out' }, portraitAt);
-      for (const element of [...intro, ...footnote]) {
-        const distance = enclosed(element);
-        timeline.fromTo(element, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, distance === null ? duration : reach(distance));
+      // The copy enters once the circle is fully open (see the note at the top), staggered in reading order.
+      for (const [index, element] of [...intro, ...footnote].entries()) {
+        timeline.fromTo(element, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, duration + index * 0.08);
       }
       // The nav comes in item by item, each dropping softly from above, left to right.
       if (nav) {
-        timeline.set(nav, { opacity: 1 }, duration - 0.3);
-        timeline.fromTo(navItems, { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08 }, duration - 0.3);
+        const navAt = duration + 0.2;
+        timeline.set(nav, { opacity: 1 }, navAt);
+        timeline.fromTo(navItems, { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08 }, navAt);
       }
-      // The lens dock is fixed to the viewport, outside the hero: it pops in when the circle reaches it.
+      // The lens dock is fixed to the viewport, outside the hero: it pops in last, after the copy and the nav.
       const dock = document.querySelector<HTMLElement>('[data-lens-dock]');
       const lensButton = dock?.querySelector<HTMLElement>('[data-lens-open]');
       if (dock && lensButton) {
-        const d = lensButton.getBoundingClientRect();
-        const at = reach(far(d.left - box.left + d.width / 2, d.top - box.top + d.height / 2));
+        const at = duration + 0.5;
         timeline
           .fromTo(dock, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power1.out' }, at)
           // The lens scales through its own --scale (its transform also carries the drag offset).
@@ -573,16 +590,41 @@ const portraitMask = await getImage({ src: portrait, format: 'webp', width: 1040
       // Scroll parallax, scrubbed over the hero's exit. Values are fractions of the hero's height:
       // the farther the layer, the more it lags. The portrait, nearest, moves with the page (it never
       // rises, so its cut never shows); the hill lags a little behind it, so the two read as planes.
-      const parallax = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
-      });
-      parallax
-        .to([...sky, ...sunMask, ...followSky], { y: () => hero.offsetHeight * 0.35 }, 0)
-        .to([...names, ...followName], { y: () => hero.offsetHeight * 0.18 }, 0)
-        .to([...hill, ...followHill], { y: () => hero.offsetHeight * 0.08 }, 0);
+      // Armed only once the load intro is over: its ScrollTrigger setup and refreshes on load were extra
+      // main-thread work during the circle, part of what made phones drop raster tiles (see the note above).
+      let parallax: gsap.core.Timeline | undefined;
+      // Native where supported (styles under .hero[data-scroll-parallax]): only the hero height is set from here.
+      // Elsewhere GSAP scrubs the same offsets.
+      const nativeParallax = CSS.supports('animation-timeline: scroll()');
+      const setHeroHeight = () => hero.style.setProperty('--parallax-range', `${hero.offsetHeight}px`);
+      const armParallax = () => {
+        if (nativeParallax) {
+          setHeroHeight();
+          window.addEventListener('resize', setHeroHeight);
+          hero.dataset.scrollParallax = '';
+          return;
+        }
+        parallax = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
+        });
+        parallax
+          .to([...sky, ...sunMask, ...followSky], { y: () => hero.offsetHeight * 0.35 }, 0)
+          .to([...names, ...followName], { y: () => hero.offsetHeight * 0.18 }, 0)
+          .to([...hill, ...followHill], { y: () => hero.offsetHeight * 0.08 }, 0);
+      };
+      if ('heroIntro' in root.dataset) window.addEventListener('hero-intro-done', armParallax, { once: true });
+      else armParallax();
 
-      return () => delete root.dataset.heroIntro;
+      return () => {
+        // Built outside this matchMedia context when it waited for the intro, so it is reverted by hand.
+        window.removeEventListener('hero-intro-done', armParallax);
+        window.removeEventListener('resize', setHeroHeight);
+        delete hero.dataset.scrollParallax;
+        parallax?.scrollTrigger?.kill();
+        parallax?.kill();
+        delete root.dataset.heroIntro;
+      };
     });
 
     // Pointer parallax (mouse and pen only, see the --mx / --my styles): eased toward the pointer, back to rest when it leaves the window.
