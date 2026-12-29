@@ -9,6 +9,8 @@ Give jahattrinidad.com its visual identity and page designs, and record the deci
 
 ## Read this first
 
+> **2026-12-29: a new direction is in progress** in `openspec/changes/oxapampa-direction/` (own photos, changing accents, new hero, one Home instead of Outside / Inside). Its desktop hero is approved. The decisions below stay in force for the live site until the whole new Home is approved.
+
 1. **Figma is the source of truth for visuals.** File key `gq6glEp9QrPOnEyYG9dldh`. The node map is in `design.md`.
 2. **`src/styles/tokens.css` is NOT the brand.** Never derive colors, type or image direction from it.
 3. **No UI code until the owner approves the hi-fi.** The owner has pushed back on code proposals during the design phase more than once. Propose in Figma.
