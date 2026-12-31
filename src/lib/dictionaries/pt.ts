@@ -10,9 +10,9 @@ export const pt: Dictionary = {
     values: {
       marker: 'O que você ganha', headline: ['Lançamentos mais rápidos.', 'Menos repasses.', 'Sem retrabalho.'], sub: 'O que sua equipe ganha com uma pessoa que desenha e desenvolve. Cada ponto é comprovado em um produto que lancei.', how: 'Como eu faço',
       rows: [
-        { title: 'De ideias a produtos funcionais, rápido.', description: 'Levo uma ideia inicial a um produto que as pessoas podem usar, sem esperar por um designer e um desenvolvedor separados.', practice: 'Uma primeira versão funcional na primeira semana.', detail: 'Uma versão inicial pronta para publicação cedo, seguida de pequenas versões etiquetadas, em vez de um desenvolvimento longo e invisível.' },
-        { title: 'Uma ponte entre design e engenharia.', description: 'Falo as duas línguas: designs que seus engenheiros conseguem construir e código que seus designers reconhecem como seu.', practice: 'Versões pequenas e numeradas.', detail: 'Mudanças de interface e desempenho saem em versões pequenas, às vezes várias no mesmo dia, nunca em uma grande entrega.' },
-        { title: 'Feito para crescer, não para refazer.', description: 'Planejo o que vem depois para que novas funções se integrem ao que existe, sem começar do zero.', practice: 'Ampliar a base, sem bifurcá-la.', detail: 'Novas funções chegam à mesma Worker API, sem descartar a primeira versão.' },
+        { title: 'De ideias a produtos funcionais, rápido.', description: 'Levo uma ideia inicial a um produto que as pessoas podem usar, sem esperar por um designer e um desenvolvedor separados.', practice: 'Uma primeira versão funcional na primeira semana.', detail: 'Publico cedo uma primeira versão e a melhoro com entregas pequenas, em vez de um desenvolvimento longo que ninguém vê.' },
+        { title: 'Uma ponte entre design e engenharia.', description: 'Falo as duas línguas: faço designs que seus engenheiros conseguem construir e código que seus designers reconhecem como deles.', practice: 'Versões pequenas e numeradas.', detail: 'Mudanças de interface e desempenho saem em versões pequenas, às vezes várias no mesmo dia, nunca em uma grande entrega.' },
+        { title: 'Feito para crescer, não para refazer.', description: 'Planejo o que vem depois para que novas funções se integrem ao que existe, sem começar do zero.', practice: 'Construir sobre o que já existe.', detail: 'As novas funções se somam à mesma API, então a primeira versão nunca é descartada.' },
       ],
       proof: 'Prova', gardenTitle: 'Inspiration Garden', gardenDescription: 'Uma ferramenta para guardar referências de design, ferramentas, bibliotecas, artigos e tutoriais que encontro na web. Desenhada, desenvolvida e lançada por mim.', facts: [{ figure: '7 dias', description: 'do primeiro commit ao lançamento' }, { figure: '1 pessoa', description: 'produto, design e código' }, { figure: '1 semana', description: 'do lançamento a novas funções' }], gardenLink: 'Como o Garden foi criado', pause: 'Pausar o vídeo de fundo', play: 'Reproduzir o vídeo de fundo',
     },
@@ -90,7 +90,7 @@ export const pt: Dictionary = {
     principles: [
       { title: 'Design e código nas mesmas mãos', text: 'Projeto uma funcionalidade e a desenvolvo eu mesmo, assim nada se perde na passagem entre um e outro.' },
       { title: 'Algo funcionando, cedo', text: 'Primeiro coloco diante das pessoas uma versão simples que funcione, depois refino o que elas realmente usam.' },
-      { title: 'Versões pequenas, decisões por escrito', text: 'Publico em passos pequenos e versionados e escrevo por que escolhi o que escolhi. Algumas dessas notas acabam neste site.' },
+      { title: 'Versões pequenas, decisões por escrito', text: 'Publico versões pequenas e numeradas e anoto o porquê das minhas decisões. Algumas dessas notas acabam neste site.' },
     ],
     notesLink: 'Leia como eu decido, nas minhas notas',
     educationMarker: '04 — ESTUDOS E IDIOMAS',
