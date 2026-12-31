@@ -1,7 +1,7 @@
 ---
 /*
  * The latest article as a card, then one list with the other articles and the posts published on other sites,
- * newest first. The Home shows it bare (Figma 2723:15); the Notes page adds a photo to each row and lets the
+ * newest first. The Home shows it bare (Figma 2723:15); the Notes page and the end of an article add a photo to each row and lets the
  * card rise over its cover (Figma 2744:259 at 1440, 2767:1399 at 768, 2767:1611 at 390).
  */
 import { Image } from 'astro:assets';
@@ -19,8 +19,10 @@ interface Props {
   published: Published;
   /** On the Notes page: photos on the rows, and the card is in the first screen. */
   page?: boolean;
+  /** Level of the two labels. */
+  heading?: 'h2' | 'h3';
 }
-const { lang, strings, labels, published: { latest, rest }, page = false } = Astro.props;
+const { lang, strings, labels, published: { latest, rest }, page = false, heading: Heading = 'h3' } = Astro.props;
 
 const sources = { linkedin: { name: 'LinkedIn', icon: 'brand-linkedin' } } as const;
 const articleMeta = (date: Date, readingTime: number) => `${formatDate(date, lang)}\u00a0· ${labels.readingTime(readingTime)}`;
@@ -28,7 +30,7 @@ const thumbSizes = '(min-width: 64.0625rem) 156px, (min-width: 48rem) 120px, 132
 ---
 {latest && (
   <div data-reveal>
-    <h3 class:list={['label', { 'visually-hidden': page }]}>{strings.latest}</h3>
+    <Heading class:list={['label', { 'visually-hidden': page }]}>{strings.latest}</Heading>
     <a class="card" href={latest.href} hreflang={latest.lang}>
       {latest.cover && <Image class="cover" src={latest.cover} alt="" widths={[360, 640, 960, 1280]} sizes="(min-width: 64.0625rem) 624px, 92vw" loading={page ? 'eager' : 'lazy'} />}
       <span class="body" lang={latest.lang}>
@@ -42,7 +44,7 @@ const thumbSizes = '(min-width: 64.0625rem) 156px, (min-width: 48rem) 120px, 132
 )}
 {rest.length > 0 && (
   <div class:list={['more', { page }]}>
-    <h3 class="label" data-reveal>{strings.also}</h3>
+    <Heading class="label" data-reveal>{strings.also}</Heading>
     <ul data-reveal-children>
       {rest.map((item) => {
         const thumb = page && item.thumb;
@@ -73,10 +75,9 @@ const thumbSizes = '(min-width: 64.0625rem) 156px, (min-width: 48rem) 120px, 132
   </div>
 )}
 <style>
-  h3, ul { margin: 0; padding: 0; }
-  ul { list-style: none; }
+  ul { margin: 0; padding: 0; list-style: none; }
   a { color: inherit; text-decoration: none; }
-  .label { margin-bottom: var(--space-sm); font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  .label { margin: 0 0 var(--space-sm); font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text-muted); }
   .meta { font: var(--type-meta); letter-spacing: 0.02em; color: var(--color-text-muted); }
 
   .tag { display: inline-flex; align-items: center; gap: 0.375rem; padding: var(--space-2xs) var(--space-xs); border: 1px solid var(--color-tag-border); border-radius: var(--radius-sm); background: var(--color-essay-chip); color: var(--color-essay-chip-text); font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; white-space: nowrap; }

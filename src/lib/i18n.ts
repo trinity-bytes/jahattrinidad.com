@@ -225,7 +225,7 @@ export interface Dictionary {
   };
   post: {
     readingTime: (minutes: number) => string;
-    inThisPost: string; published: string; updated: string; author: string; authorRole: string; write: string; keepReading: string; copy: string; copied: string; code: string; note: string;
+    inThisPost: string; showSections: (count: number) => string; hideSections: string; published: string; updated: string; keepReading: string; copy: string; copied: string; code: string; note: string;
   };
   links: {
     description: string;
@@ -508,7 +508,7 @@ export const en: Dictionary = {
   },
   post: {
     readingTime: (minutes) => `${minutes} min read`,
-    inThisPost: 'In this post', published: 'First published on dev.to', updated: 'Updated', author: 'Written by Jahat Trinidad', authorRole: 'Design engineer, frontend and product. Open to an internship, now.', write: 'Write to me', keepReading: 'Keep reading', copy: 'Copy', copied: 'Copied', code: 'Code', note: 'Note',
+    inThisPost: 'In this article', showSections: (count) => `Show ${count} ${count === 1 ? 'section' : 'sections'}`, hideSections: 'Hide sections', published: 'First published on dev.to', updated: 'Updated', keepReading: 'Keep reading', copy: 'Copy', copied: 'Copied', code: 'Code', note: 'Note',
   },
   // Labels reused by Work and case-study cards (boards 2239:17 and 2298:2).
   links: {
