@@ -64,6 +64,6 @@ const seo = buildSeo({
   {/* Writing content comes from the same collection as Home. */}
   <Notes index lang={lang} marker={t.notes.writingMarker} headline={t.notes.writingHeading}
     strings={{ ...t.notes, elsewhereLatest: t.footer.elsewhere }} inside={t.home.inside.notes} posts={posts} elsewhere={elsewhere} allWritingHref="/rss.xml" />
-  <PageContact lang={lang} links={links} marker={t.notes.contactMarker} />
-  <PageFooter slot="footer" lang={lang} links={links} contactOnPage compact />
+  <PageContact lang={lang} links={links} />
+  <PageFooter slot="footer" lang={lang} links={links} contactOnPage />
 </Base>

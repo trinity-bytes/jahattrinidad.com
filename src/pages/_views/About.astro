@@ -11,7 +11,6 @@ import PageHero from '../../components/sections/PageHero.astro';
 import PageContact from '../../components/sections/PageContact.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
 import Backgrounds from '../../components/sections/Backgrounds.astro';
-import GlowTransition from '../../components/sections/GlowTransition.astro';
 import Reveal from '../../components/sections/Reveal.astro';
 import ExperienceRow from '../../components/content/ExperienceRow.astro';
 import PullQuote from '../../components/content/PullQuote.astro';
@@ -194,10 +193,9 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
   </section>
 
   {/* Same ending as the Home: 04 hangs over Contact and pulls back up (desktop, motion allowed). */}
-  <GlowTransition direction="descend" />
-  <PageContact lang={lang} links={links} marker={a.contactMarker} />
+  <PageContact lang={lang} links={links} />
   <Reveal />
-  <PageFooter slot="footer" lang={lang} links={links} contactOnPage compact />
+  <PageFooter slot="footer" lang={lang} links={links} contactOnPage />
 </Base>
 
 <style>

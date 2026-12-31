@@ -9,8 +9,8 @@ import Work from '../../components/sections/Work.astro';
 import Experience from '../../components/sections/Experience.astro';
 import Notes from '../../components/sections/Notes.astro';
 import AboutBand from '../../components/sections/AboutBand.astro';
-import Contact from '../../components/sections/Contact.astro';
-import Footer from '../../components/sections/Footer.astro';
+import PageContact from '../../components/sections/PageContact.astro';
+import PageFooter from '../../components/sections/PageFooter.astro';
 import Lens from '../../components/sections/Lens.astro';
 import Reveal from '../../components/sections/Reveal.astro';
 import {
@@ -25,7 +25,7 @@ import {
   type Locale,
   type Project,
 } from '../../lib/content';
-import { CONTACT_EMAIL, OWNER_NAME, SOURCE_URL } from '../../lib/consts';
+import { OWNER_NAME } from '../../lib/consts';
 import { buildSeo, jsonLdGraph, personNode, profilePageNode, websiteNode } from '../../lib/seo';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
 // Placeholder for the Garden screenshot until the real entry lands (task 8.1).
@@ -59,7 +59,6 @@ const workPath = collectionPath('projects', lang);
 // The hero CTA follows the nav's convention: on the Home it scrolls to the Work section (lib/nav.ts).
 const workSection = navTargets({ home: localizedPath(lang, ''), workPath, notesPath: collectionPath('posts', lang), aboutPath: localizedPath(lang, '/about/'), isHome: true, contactOnPage: true }).work;
 const notesPath = collectionPath('posts', lang);
-const linkOf = (id: string) => links.find((link) => link.id === id)?.data.url;
 
 /** Card meta line, e.g. "University SaaS · Team of 5 · 2026". */
 function projectMeta({ data }: Project): string | undefined {
@@ -152,36 +151,7 @@ const personSchema = jsonLdGraph([
     posts={posts.map((item) => ({ ...item, href: entryPath('posts', item.entry.data.lang, entrySlug(item.entry)) }))}
     allWritingHref={notesPath}
   />
-  <GlowTransition direction="descend" />
-  <Contact
-    lang={lang}
-    marker={copy.contact.marker}
-    headline={copy.contact.headline}
-    strings={t.contact}
-    inside={t.home.inside.contact}
-    chat={t.chat}
-    email={CONTACT_EMAIL}
-    linkedInHref={linkOf('linkedin')}
-  />
+  <PageContact lang={lang} links={links.map((link) => link.data)} />
   <Reveal />
-  <Footer
-    slot="footer"
-    strings={t.footer}
-    newTab={t.common.newTab}
-    navigation={[
-      { label: t.nav.work, href: '#work' },
-      { label: t.nav.experience, href: '#experience' },
-      { label: t.nav.notes, href: '#notes' },
-      { label: t.nav.about, href: localizedPath(lang, '/about/') },
-      { label: t.nav.contact, href: '#contact' },
-    ]}
-    elsewhere={[
-      ...links.map((link) => ({ label: link.data.label, href: link.data.url })),
-      { label: t.footer.rss, href: '/rss.xml' },
-    ]}
-    source={{ label: t.footer.builtWith, href: SOURCE_URL }}
-    copyright={t.footer.copyright(new Date().getFullYear())}
-    outsideName={copy.hero.name}
-    insideName={t.nav.brandInside}
-  />
+  <PageFooter slot="footer" lang={lang} links={links.map((link) => link.data)} isHome />
 </Base>

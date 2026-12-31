@@ -65,7 +65,7 @@ const seo = buildSeo({
   </PageHero>
   {featured.length > 0 && <Work index copy={{ ...t.home.outside.work, marker: t.work.featuredMarker }} insideCopy={t.home.inside.work} headline={t.work.featuredHeading} labels={{ ...t.common, seeProject: t.work.seeProject }} projects={featured} count={featured.length} allProjectsHref={collectionPath('projects', lang)} />}
   {(more.length > 0 || experiments.length > 0) && <WorkMore projects={more} experiments={experiments} lang={lang} strings={t.work} pageHrefs={pageHrefs} />}
-  <PageContact lang={lang} links={links} marker={t.work.contactMarker} />
+  <PageContact lang={lang} links={links} />
   <PageFooter slot="footer" lang={lang} links={links} contactOnPage />
 </Base>
 

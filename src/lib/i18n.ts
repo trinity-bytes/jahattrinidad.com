@@ -34,7 +34,6 @@ interface InsideNote {
 interface InsideLowerCopy {
   experience: { carriesOver: string; notesLabel: string };
   notes: { notesLabel: string; annotations: Record<'feed' | 'collection' | 'callSite', InsideNote> };
-  contact: { notesLabel: string; annotations: Record<'composer', InsideNote> };
 }
 
 interface HomeLensCopy {
@@ -65,11 +64,6 @@ interface HomeLensCopy {
   };
   notes: {
     marker: string;
-  };
-  contact: {
-    marker: string;
-    /** Phrases, like `values.headline`. */
-    headline: string[];
   };
 }
 
@@ -124,7 +118,7 @@ export interface Dictionary {
     /** Band between Experience and Notes that links to the About page (approved 2026-11-27); same copy in both views. */
     about: { marker: string; heading: string; text: string; link: string };
     outside: HomeLensCopy;
-    inside: Omit<HomeLensCopy, 'hero' | 'values' | 'work' | 'experience' | 'notes' | 'contact'> & {
+    inside: Omit<HomeLensCopy, 'hero' | 'values' | 'work' | 'experience' | 'notes'> & {
       hero: InsideHeroCopy;
       values: HomeLensCopy['values'] & { notesLabel: string; annotations: { source: InsideNote } };
       work: HomeLensCopy['work'] & {
@@ -134,7 +128,6 @@ export interface Dictionary {
       };
       experience: HomeLensCopy['experience'] & InsideLowerCopy['experience'];
       notes: HomeLensCopy['notes'] & InsideLowerCopy['notes'];
-      contact: HomeLensCopy['contact'] & InsideLowerCopy['contact'];
     };
   };
   work: {
@@ -149,7 +142,6 @@ export interface Dictionary {
     moreSub: string;
     experimentsMarker: string;
     experimentsHeading: string;
-    contactMarker: string;
     seeProject: string;
     live: string;
     code: string;
@@ -165,7 +157,6 @@ export interface Dictionary {
     scrollableTable: (title: string) => string;
     nextProjectHeading: string;
     eyebrow: string;
-    contactMarker: string;
     openProject: string;
     source: string;
     atAGlance: string;
@@ -192,7 +183,6 @@ export interface Dictionary {
     allNotes: string;
     writingMarker: string;
     writingHeading: string;
-    contactMarker: string;
     essay: string;
     tutorial: string;
     writingLatest: string;
@@ -234,7 +224,6 @@ export interface Dictionary {
     educationHeading: string;
     languagesLabel: string;
     languages: { name: string; level: string }[];
-    contactMarker: string;
   };
   lens: {
     lookInside: string;
@@ -244,17 +233,13 @@ export interface Dictionary {
     outsideAnnouncement: string;
   };
   contact: {
-    startConversation: string;
+    marker: string;
+    headline: string;
+    availability: string;
     copyEmail: string;
     linkedIn: string;
     cv: string;
-    lookingFor: string;
-    available: string;
-    basedIn: string;
     or: string;
-    lookingForValue: string;
-    availableValue: string;
-    basedInValue: string;
     composerLabel: string;
     send: string;
     copied: string;
@@ -263,17 +248,7 @@ export interface Dictionary {
   footer: {
     navigate: string;
     elsewhere: string;
-    thisSite: string;
-    /** The footer button's label flips between the two as the shortcut is turned off and on. */
-    shortcut: string;
-    shortcutOn: string;
-    /** Inside only: how to leave the lens. */
-    insideHint: string;
     builtWith: string;
-    availability: string;
-    github: string;
-    instagram: string;
-    youtube: string;
     rss: string;
     copyright: (year: number) => string;
   };
@@ -410,12 +385,6 @@ export const en: Dictionary = {
       notes: {
         marker: '06 — NOTES',
       },
-      contact: {
-        marker: '07 — CONTACT',
-        headline: [
-          'Looking for someone who can design it and build it? Let’s talk.',
-        ],
-      },
     },
     inside: {
       hero: {
@@ -485,15 +454,6 @@ export const en: Dictionary = {
           callSite: { title: '[one call site · both rows]', note: 'src/lib/content.ts · boundary-checked' },
         },
       },
-      contact: {
-        marker: '07 — CONTACT · HOW THE CHAT WORKS',
-        headline: ['You’ve seen how I build.', 'What should we build together?'],
-        notesLabel: 'Contact notes',
-        // Chat design: openspec/changes/portfolio-implementation/design.md §3 (scripted, no language model).
-        annotations: {
-          composer: { title: '[component · composer]', note: 'free text or a chip · scripted, no AI model' },
-        },
-      },
     },
   },
   // Work board 2239:17 (hero copy is the board's approved draft).
@@ -509,7 +469,6 @@ export const en: Dictionary = {
     moreSub: 'Tools, landings and games that are live. Smaller in scope, built with the same care.',
     experimentsMarker: '03 — SMALL EXPERIMENTS',
     experimentsHeading: 'Small experiments',
-    contactMarker: '04 — CONTACT',
     seeProject: 'See the project',
     live: 'Live',
     code: 'Code',
@@ -526,7 +485,6 @@ export const en: Dictionary = {
     nextProjectHeading: 'Next project',
     // The project's `kind` follows it on the hero: "CASE STUDY · PERSONAL PRODUCT".
     eyebrow: 'CASE STUDY',
-    contactMarker: 'CONTACT',
     openProject: 'Open the project',
     source: 'Source on GitHub',
     atAGlance: 'AT A GLANCE',
@@ -551,7 +509,6 @@ export const en: Dictionary = {
     eyebrow: 'Notes · writing and elsewhere',
     writingMarker: '01 — WRITING',
     writingHeading: 'Essays and tutorials',
-    contactMarker: '02 — CONTACT',
     essay: 'Essay',
     tutorial: 'Tutorial',
     writingLatest: 'Writing · Latest',
@@ -618,7 +575,6 @@ export const en: Dictionary = {
       { name: 'English', level: 'Advanced · EF SET C2' },
       { name: 'Portuguese', level: 'Basic · A2' },
     ],
-    contactMarker: '05 — CONTACT',
   },
   // Pointer hint: lens component 2168:10. Remaining text: implementation design §2.
   lens: {
@@ -628,39 +584,25 @@ export const en: Dictionary = {
     insideAnnouncement: 'Inside view: how each part is built',
     outsideAnnouncement: 'Outside view',
   },
-  // Contact labels: Home board 2191:86. CTA supplied in the implementation brief.
+  // Closing 7 (Figma 2685:310), approved 2026-12-30.
   contact: {
-    startConversation: 'Start a conversation',
+    marker: 'Contact',
+    headline: 'Looking for someone who can design it and build it? Let’s\u00a0talk.',
+    availability: 'I’m available now for an internship in frontend or product design engineering, in Lima or remote.',
     copyEmail: 'Copy my email',
     linkedIn: 'LinkedIn',
     cv: 'CV (PDF)',
-    lookingFor: 'Looking for',
-    available: 'Available',
-    basedIn: 'Based in',
     or: 'Or',
-    // Facts: owner-provided (D16). The line break follows the board.
-    lookingForValue: 'An internship in frontend\nor product design engineering',
-    availableValue: 'Now',
-    basedInValue: 'Lima, Peru\nopen to remote',
     composerLabel: 'Your message',
     send: 'Send',
     copied: 'Email copied',
   },
   // Greeting, chips and the conversation script live in chat/script.en.ts (pure, testable under node --test).
   chat: chatEn,
-  // Footer labels: Home board 2191:86; shortcut label describes the required control.
   footer: {
     navigate: 'Navigate',
     elsewhere: 'Elsewhere',
-    thisSite: 'This site',
-    shortcut: 'Turn off the I shortcut',
-    shortcutOn: 'Turn on the I shortcut',
-    insideHint: 'Press Esc or I to go back outside',
     builtWith: 'Built with Astro · source on GitHub',
-    availability: 'Open to an internship, now.\nLima, Peru · remote.',
-    github: 'GitHub',
-    instagram: 'Instagram',
-    youtube: 'YouTube',
     rss: 'RSS',
     copyright: (year) => `© ${year} Jahat Trinidad`,
   },

@@ -26,8 +26,8 @@ Design records: `openspec/changes/oxapampa-direction/` (`proposal.md`, `tasks.md
 
 Route: inline, unless noted. Method (owner, L3): every visual section is written new from its board, never edited from the old one; the commit that connects it deletes the old one. Content, `src/lib/` seams, SEO, i18n, chat logic, tests and checks stay.
 
-- [ ] T1 — Tokens in `tokens.css`; `light-dark()` stays and resolves by surface (`data-surface="dark"` sets the dark scheme) (S4)
-- [ ] T2 — Shared frame: neutral nav over photos, Contact with the cloud forest, compact footer (S11, S14)
+- [x] T1 — Tokens in `tokens.css`; `light-dark()` stays and resolves by surface (`data-surface="dark"` sets the dark scheme) (S4)
+- [x] T2 — Shared frame: neutral nav over photos, Contact with the cloud forest, compact footer (S11, S14)
 - [ ] T3 — Hero wall: tested pure math in `src/lib/`, shader and controls, HTML fallback, mobile fit (S5, S6)
 - [ ] T4 — Work cards that open in place (S7)
 - [ ] T5 — What you get with the recording, re-encoded to 1.5 MB or less and loaded only near the viewport (S8)
@@ -47,3 +47,5 @@ Not blocking: the new hero portrait (task 3.1 of the direction). The current one
 - **L2 (2026-12-30), owner, on the plan:** "dale"
 - 2026-12-30: branch created; records committed in `bfe3deb`, hackathon content in `9b5b0d8`. Baseline check green. F1 launched. No design or component code yet: the direction's records ask for this plan to be shown to the owner first.
 - **L3 (2026-12-30), owner:** "aunqne,awanta, si estamos en una rama nueva, por que no simpelemtne se empieza de cero y se extrae solo lo qu ese va a usar de la rama principal, o es mas complejidad?" Agreed ("dale"): from zero for the visual sections only. The lens is removed at the end of the Home instead of file by file at the start, so no code is cleaned that is about to be deleted. T1–T7 renumbered; nothing had been built.
+- 2026-12-30, T1: semantic values follow the modes "Oxapampa light" and "Oxapampa dark" that Codex filled in Figma, except `essay-chip`, which stays green 200 with ink text as the approved Notes board draws it (to correct in Figma).
+- 2026-12-30, T2: Contact, Footer and PageFooter written new; the nav keeps its behaviour (menu, focus, scroll spy) with a new skin and an `overDark` state. Measured against the boards: Contact 1220 px and footer 209 px at 1440 (exact), no horizontal overflow at 390. Chat opened in Spanish at 1440 and 390. The numbers in the section markers are gone, as in the boards. Tests: visual sections have no meaningful runnable RED; checked by screenshots, types, boundaries and the existing suite.
