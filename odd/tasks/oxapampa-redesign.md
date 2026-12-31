@@ -40,7 +40,7 @@ Route: inline, unless noted. Method (owner, L3): every visual section is written
 - [x] T12 — Owner's review of the built site: glow transitions, a smoother Garden recording, the fixed column of Experience. Route: inline, reviewed by Codex
 - [x] T13 — Second review: the light in the new palette, a visible enter after it, Experience updated from LinkedIn. Route: inline
 - [x] T14 — First place block on the Home, between What you get and Experience, in en, es and pt; the hackathon row leaves Experience. Route: inline. Commit `975afd9`
-- [x] T15 — Third review: How I do it always visible in What you get, and Spanish texts that read as a translation. Route: inline. Commits `9052696`, `a2c484a`; the other Spanish texts wait for the owner
+- [x] T15 — Third review: How I do it always visible in What you get, and Spanish texts that read as a translation. Route: inline. Commits `9052696`, `a2c484a`, `2af5305`
 - [x] F1 — Figma: Brand and Design system pages. Closed on 2026-12-31 by `odd/tasks/figma-oxapampa-sync.md`, which brought the whole file in step with the code. Route: delegated to Codex in Herdr pane `w5:p2`, agent `figma-brand`, spec `openspec/changes/oxapampa-direction/figma-handoff.md`
 
 Not blocking: the new hero portrait (task 3.1 of the direction). The current one is replaced when the owner has it.
@@ -138,3 +138,4 @@ Not blocking: the new hero portrait (task 3.1 of the direction). The current one
 - **2026-12-31, owner, on the built site:** "y estos botones de cerrar y como lo hago?" and, after the recommendation to drop them, "respecto a lo de inspiration, si, quitalos". Each one hid a title and one sentence, which is the proof of the promise above it. Changed in the three current Home boards and in code.
 - **2026-12-31, owner, on "Pasos cortos, publicados pronto y por escrito." (About):** "este texto suen raro en espssñol". Now "Avanzo de a poco, publico pronto y anoto el porqué."; the Portuguese one had the same literal translation and is now "Avanço aos poucos, publico cedo e anoto o porquê."
 - **Checks of T15:** `npm run check` exit 0, 126 tests, 0 errors, 54 pages, links clean. Browser at 1440, 1855, 768 and 390 (en, es, pt): three practices visible, only the video button left, no horizontal overflow. Risk: none.
+- **2026-12-31, owner:** "si", to the six Spanish texts proposed for What you get and How I work, and to the same change in Portuguese where it read just as literal (five texts). Tests 126 pass, `astro check` 0 errors, build and links clean; browser at 1855, 768 (es) and 390 (pt) without overflow. The Spanish heading of What you get takes three lines on desktop, as the English board does.
