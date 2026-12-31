@@ -123,6 +123,7 @@ Since 2026-12-30 the page "Proposal · Oxapampa" (`2628:14`) holds only the curr
 | Hero fit test · 360 × 640 | `2694:399` | Drawn 2026-12-30 |
 | Work index `2743:7377`, project page (Viora) `2745:315`, Notes index `2744:259`, 1440 | see left | Proposed 2026-12-30 |
 | About hero, sharp window over the blurred photo `2753:409`, 1440 | see left | Proposed 2026-12-31; replaces the large valley photo if approved |
+| Covers at 390: About `2759:409`, Work `2759:436`, Notes `2759:464` | see left | Proposed 2026-12-31, the same template as the 1440 boards |
 | About hero with the hill at full width, daylight `2750:472` and backlit `2752:409` | see left | Rejected 2026-12-31: they broke O4 |
 | About v2 · valley hero, 1440 | `2686:317` | Superseded by v3, archived |
 | About v3 · 1440, 768, 390 | `2709:15` `2712:14` `2712:314` | Approved 2026-12-30 |
