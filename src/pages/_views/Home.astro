@@ -3,7 +3,6 @@ import { navTargets } from '../../lib/nav';
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/sections/Hero.astro';
-import GlowTransition from '../../components/sections/GlowTransition.astro';
 import Values from '../../components/sections/Values.astro';
 import Work from '../../components/sections/Work.astro';
 import Experience from '../../components/sections/Experience.astro';
@@ -11,7 +10,6 @@ import Notes from '../../components/sections/Notes.astro';
 import AboutBand from '../../components/sections/AboutBand.astro';
 import PageContact from '../../components/sections/PageContact.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
-import Lens from '../../components/sections/Lens.astro';
 import Reveal from '../../components/sections/Reveal.astro';
 import {
   collectionPath,
@@ -79,6 +77,13 @@ const workProjects = homeProjects.map((project) => ({
   whatItDoes: project.data.whatItDoes,
 }));
 
+/** Name and line of a project of the hero wall. A missing entry must stop the build, not leave a hole. */
+function wallProject(slug: string) {
+  const entry = allProjects.find((project) => entrySlug(project) === slug);
+  if (!entry) throw new Error(`The hero wall needs the project "${slug}" in ${lang}`);
+  return { name: entry.data.title, line: entry.data.description };
+}
+
 const gardenImage = await getImage({ src: gardenPlaceholder, width: 752 });
 
 const seo = buildSeo({
@@ -105,11 +110,8 @@ const personSchema = jsonLdGraph([
 ]);
 ---
 
-<Base lang={lang} seo={seo} jsonLd={personSchema} heroIntro profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
-  <Hero strings={copy.hero} insideStrings={t.home.inside.hero} workHref={workSection} />
-  {/* The lens is fixed to the viewport; it sits here so it is the Tab stop right after the hero's CTA. */}
-  <Lens strings={t.lens} />
-  <GlowTransition direction="rise" />
+<Base lang={lang} seo={seo} jsonLd={personSchema} navOverDark profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
+  <Hero strings={t.home.hero} workHref={workSection} projects={{ minka: wallProject('minka'), viora: wallProject('viora'), tranqui: wallProject('tranqui') }} />
   <Values
     copy={copy.values}
     insideCopy={t.home.inside.values}

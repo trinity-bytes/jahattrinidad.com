@@ -7,24 +7,6 @@ import type { ChatCopy } from './chat/script';
 import { es } from './dictionaries/es';
 import { pt } from './dictionaries/pt';
 
-interface HeroCopy {
-  name: string;
-  eyebrow: string;
-  cta: string;
-  hint: string;
-  marker: string;
-  headline: string;
-  sub: string;
-}
-
-/** Inside annotations of the hero, in list order (the number shown on small screens). */
-interface InsideHeroCopy extends HeroCopy {
-  /** `sub` without the keyboard shortcut: shown on touch-only devices, where there is no I key to press. */
-  subTouch: string;
-  notesLabel: string;
-  annotations: Record<'sky' | 'hill' | 'name' | 'portrait', { title: string; note: string }>;
-}
-
 interface InsideNote {
   title: string;
   note: string;
@@ -37,7 +19,6 @@ interface InsideLowerCopy {
 }
 
 interface HomeLensCopy {
-  hero: HeroCopy;
   values: {
     marker: string;
     /** Phrases of the heading: a line breaks between them, and inside one only when it does not fit. */
@@ -113,13 +94,24 @@ export interface Dictionary {
     language: string;
   };
   home: {
+    hero: {
+      role: string;
+      /** Two lines; the second one takes the accent of the active project. */
+      headline: [string, string];
+      promise: string;
+      cta: string;
+      projectsLabel: string;
+      position: (current: number, total: number) => string;
+      show: (project: string) => string;
+      pause: string;
+      play: string;
+    };
     workHeadline: string;
     notesHeadline: string;
     /** Band between Experience and Notes that links to the About page (approved 2026-11-27); same copy in both views. */
     about: { marker: string; heading: string; text: string; link: string };
     outside: HomeLensCopy;
-    inside: Omit<HomeLensCopy, 'hero' | 'values' | 'work' | 'experience' | 'notes'> & {
-      hero: InsideHeroCopy;
+    inside: Omit<HomeLensCopy, 'values' | 'work' | 'experience' | 'notes'> & {
       values: HomeLensCopy['values'] & { notesLabel: string; annotations: { source: InsideNote } };
       work: HomeLensCopy['work'] & {
         headline: string;
@@ -331,6 +323,18 @@ export const en: Dictionary = {
     language: 'Language',
   },
   home: {
+    // Hero copy approved 2026-12-30 (openspec/changes/oxapampa-direction/proposal.md, "Hero copy").
+    hero: {
+      role: 'Design Engineer · Frontend & Product',
+      headline: ['I design products and build them,', 'from first sketch to working code.'],
+      promise: 'Nothing gets lost between design and code: it looks right, it works, and it ships sooner.',
+      cta: 'See my work',
+      projectsLabel: 'Featured projects',
+      position: (current, total) => `${current} of ${total}`,
+      show: (project) => `Show ${project}`,
+      pause: 'Pause the project wall',
+      play: 'Play the project wall',
+    },
     // Shared across both views; board 2191:86 and approved R9.
     workHeadline: 'Selected work',
     notesHeadline: 'Notes on building things',
@@ -342,16 +346,6 @@ export const en: Dictionary = {
     },
     // Markers and non-draft-copy text follow the Home boards 2191:86 and 2191:503.
     outside: {
-      hero: {
-        name: 'Jahat',
-        eyebrow: 'DESIGN ENGINEER · FRONTEND & PRODUCT',
-        cta: 'See my work',
-        hint: 'drag the lens, or press I, to look inside',
-        marker: '01 — OUTSIDE',
-        headline:
-          'I build products people actually use — designed and built by the same person.',
-        sub: 'So nothing gets lost between design and code: it looks right, it works, and it ships sooner.',
-      },
       values: {
         marker: '02 — WHAT YOU GET',
         headline: ['Faster launches.', 'Fewer handoffs.', 'Nothing rebuilt.'],
@@ -387,24 +381,6 @@ export const en: Dictionary = {
       },
     },
     inside: {
-      hero: {
-        name: 'Jahat',
-        eyebrow: 'DESIGN ENGINEER · FRONTEND & PRODUCT',
-        cta: 'See my work',
-        hint: 'press Esc or I to go back outside',
-        marker: '01 — INSIDE',
-        headline:
-          'The same page, taken apart — every layer, token and decision.',
-        sub: 'Press I anywhere to see how a thing is built: what it is made of, and why.',
-        subTouch: 'See how a thing is built: what it is made of, and why.',
-        notesLabel: 'Hero layer notes',
-        annotations: {
-          sky: { title: '[layer 01 · sky + far hills]', note: 'sky.png · moves slowest' },
-          hill: { title: '[layer 02 · near hill]', note: 'near-hill.png · moves fastest' },
-          name: { title: '[layer 03 · display name]', note: 'Epilogue Medium · 270 px · sits behind the hill' },
-          portrait: { title: '[layer 04 · portrait]', note: 'generated from my own reference photos' },
-        },
-      },
       values: {
         marker: '02 — WHAT YOU GET · HOW IT WAS BUILT',
         headline: ['How each promise', 'was built.'],
