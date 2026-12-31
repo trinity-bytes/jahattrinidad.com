@@ -18,11 +18,11 @@ Check: screenshots of the nodes against the captures of the built site, `figma/b
 ## Tasks
 
 - [x] T1 — Order of the file: pages renamed and sorted, approved sections renamed, share cards moved to Brand, discarded pieces archived (S4, S9). Route: parent
-- [ ] T2 — Design system and Brand pages (S2 to S9). Route: Codex in Herdr, reason: independent unit, asked for by the owner (S1)
-- [ ] T3 — Boards of Home, the hero states and About. Route: delegated, independent unit
-- [ ] T4 — Boards of Work and the project pages. Route: delegated, independent unit
-- [ ] T5 — Boards of Notes, the article, Links and the covers. Route: delegated, independent unit
-- [ ] T6 — Seam check over the whole file, records and `CLAUDE.md` with the new page names. Route: parent
+- [x] T2 — Design system and Brand pages (S2 to S9). Route: Codex in Herdr, reason: independent unit, asked for by the owner (S1)
+- [x] T3 — Boards of Home, the hero states and About. Route: delegated, independent unit
+- [x] T4 — Boards of Work and the project pages. Route: delegated, independent unit
+- [x] T5 — Boards of Notes, the article, Links and the covers. Route: delegated, independent unit
+- [x] T6 — Seam check over the whole file, records and `CLAUDE.md` with the new page names. Route: parent
 
 ### T2 in detail
 
@@ -55,3 +55,9 @@ When a board is correct, its name is `<Page> · <width> · approved 2026-12-31`,
 - **L1 (2026-12-31), owner:** "en realidad seria para actualizar todo el figma de una vez. apoyate de un subagente codex con herdr para que te ayude, y usa los subagentes que necesites"
 - 2026-12-31: state found. Variables match `tokens.css` (exception: `color/footer`, mist in Figma for the footer and ground in the code, which uses it only behind code blocks). The Oxapampa components cover only Home and About. The brand section holds share cards that the approved ones replace. Boards were never brought back in line with the code after T4 to T11.
 - 2026-12-31, T1 done: pages renamed and sorted, share cards `2779:832` on Brand, archive section `2785:832` with five discarded pieces. File version before the first write: `2439166602355378138`. T2 launched with Codex (Herdr agent `figma-sync`); T3, T4 and T5 with one subagent each.
+- 2026-12-31, T3, T4 and T5 done: 28 boards corrected by three subagents, then compared side by side with the captures of the built site at 1440, 768 and 390. Texts and structure match; heights differ by 23 px or less, and some paragraphs wrap a word earlier or later. The work cards on the Work boards were detached (their overrides did not show, S6).
+- 2026-12-31, parent pass over all boards: Color and Breakpoint modes, text styles and color variables linked where the value was exact. Two mistakes of that pass, found by comparing with earlier screenshots and corrected: a paint bound to a variable loses its opacity (hairlines, active nav pill, menu ring), and the width's mode shrank 20 titles. The site gives those titles their own sizes (48, 34, 26 and 22 px at 768 and 390, larger than the tokens of that width), so they carry the mode that gives that size. Links take the underline of `TextLink.astro`, arrows the geometry of `Icon.astro`.
+- 2026-12-31, T2: first delivery of Codex reviewed by screenshot, 14 corrections sent back (project photo behind the covers, too many variants, repeated text styles, order of the reading view).
+- 2026-12-31, T2 done: the second round of Codex was checked by screenshot against its 14 corrections. The parent then corrected what was left: the current page in the nav of the About, Notes and article covers; the plain "Next project", which is light in the code; the play icon, now a vector; the line breaks of the Contact title at 390; the underline of links; focus rings cut by their frames; the portrait of the LinkedIn banner, whose head touched the edge. One mistake of that pass, corrected: it underlined the "LinkedIn" tags of the published rows, which are not links.
+- 2026-12-31, T6 done: 34 component sets and 2 single components on "Design system", no overlapping sections on "Pages · Oxapampa" or "Brand", and no instance without its component on the boards. "Proposed" marks only the four assets that wait for the owner: LinkedIn banner `2737:15`, X banner `2737:18`, GitHub preview `2737:50` and Figma thumbnail `2737:58`. Closing file version: `2439177718259738907`. `CLAUDE.md` got the new page names in `73d19df`.
+- Not checked: how the file looks in the owner's own Figma (S6); every check here is by script or by screenshot from the API.
