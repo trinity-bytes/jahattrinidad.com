@@ -30,11 +30,14 @@ const t = getDictionary(lang);
 const strings = t.contact;
 const newTab = t.common.newTab;
 
-// Each size has its own crop, so the whole range fits on a phone.
+// Each size has its own crop, so the whole range fits on a phone. Each source states its own shape:
+// without it the browser reserves the desktop crop's height and the scene jumps when the image arrives.
 const crop = async (src: ImageMetadata, widths: number[]) =>
   Promise.all((['avif', 'webp'] as const).map(async (format) => ({
     type: `image/${format}`,
     srcset: (await getImage({ src, format, widths, quality: 60 })).srcSet.attribute,
+    width: src.width,
+    height: src.height,
   })));
 const [wide, medium, narrow] = await Promise.all([
   crop(desktop, [1024, 1440, 1920, 2880]),
@@ -45,9 +48,9 @@ const fallback = await getImage({ src: desktop, format: 'webp', width: 1440, qua
 ---
 <section id="contact" class="contact" data-surface="dark" aria-labelledby="contact-heading">
   <picture>
-    {wide.map((source) => <source media="(min-width: 64.0625rem)" type={source.type} srcset={source.srcset} sizes="100vw" />)}
-    {medium.map((source) => <source media="(min-width: 35rem)" type={source.type} srcset={source.srcset} sizes="100vw" />)}
-    {narrow.map((source) => <source type={source.type} srcset={source.srcset} sizes="100vw" />)}
+    {wide.map((source) => <source media="(min-width: 64.0625rem)" type={source.type} srcset={source.srcset} sizes="100vw" width={source.width} height={source.height} />)}
+    {medium.map((source) => <source media="(min-width: 35rem)" type={source.type} srcset={source.srcset} sizes="100vw" width={source.width} height={source.height} />)}
+    {narrow.map((source) => <source type={source.type} srcset={source.srcset} sizes="100vw" width={source.width} height={source.height} />)}
     <img class="scene" src={fallback.src} alt="" width={desktop.width} height={desktop.height} loading="lazy" decoding="async" />
   </picture>
   <div class="content">
