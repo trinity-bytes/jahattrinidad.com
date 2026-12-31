@@ -24,18 +24,18 @@ Design records: `openspec/changes/oxapampa-direction/` (`proposal.md`, `tasks.md
 
 ## Tasks
 
-Route: inline, unless noted.
+Route: inline, unless noted. Method (owner, L3): every visual section is written new from its board, never edited from the old one; the commit that connects it deletes the old one. Content, `src/lib/` seams, SEO, i18n, chat logic, tests and checks stay.
 
-- [ ] T1 — Retire the lens: `Lens`, `lens/`, `lens-keys`, `data-show` pairs, annotations and Inside-only strings; the `CLAUDE.md` rules that describe them (S3)
-- [ ] T2 — Tokens in `tokens.css`; `light-dark()` stays and resolves by surface (`data-surface="dark"` sets the dark scheme) (S4)
-- [ ] T3 — Shared frame: neutral nav over photos, Contact with the cloud forest, compact footer (S11, S14)
-- [ ] T4 — Hero wall: tested pure math in `src/lib/`, shader and controls, HTML fallback, mobile fit (S5, S6)
-- [ ] T5 — Work cards that open in place (S7)
-- [ ] T6 — What you get with the recording, re-encoded to 1.5 MB or less and loaded only near the viewport (S8)
-- [ ] T7 — Experience with the diploma, About card, Notes with the external post (S9, S10, S13)
+- [ ] T1 — Tokens in `tokens.css`; `light-dark()` stays and resolves by surface (`data-surface="dark"` sets the dark scheme) (S4)
+- [ ] T2 — Shared frame: neutral nav over photos, Contact with the cloud forest, compact footer (S11, S14)
+- [ ] T3 — Hero wall: tested pure math in `src/lib/`, shader and controls, HTML fallback, mobile fit (S5, S6)
+- [ ] T4 — Work cards that open in place (S7)
+- [ ] T5 — What you get with the recording, re-encoded to 1.5 MB or less and loaded only near the viewport (S8)
+- [ ] T6 — Experience with the diploma, About card, Notes with the external post (S9, S10, S13)
+- [ ] T7 — Remove the lens once nothing on the Home uses it: `Lens`, `lens/`, `lens-keys`, annotations, `data-show`, Inside-only strings, and the `CLAUDE.md` rules that describe them (S3)
 - [ ] T8 — About page (S12, S13)
-- [ ] T9 — Figma: boards for the remaining pages at 1440, 768 and 390, using the components Codex is building; owner approval (S15). Can start once the design system is ready, in parallel with T4–T8
-- [ ] T10 — Code of the remaining pages, and the texts about the lens in `portfolio.mdx` (en, es, pt) (S15)
+- [ ] T9 — Figma: boards for the remaining pages at 1440, 768 and 390, using the components Codex is building; owner approval (S15). Can start once the design system is ready, in parallel with T3–T8
+- [ ] T10 — Code of the remaining pages, removal of the old covers and page hero, and the texts about the lens in `portfolio.mdx` (en, es, pt) (S15)
 - [ ] T11 — Release checks: three sizes, three languages, keyboard and screen reader names, contrast, reduced motion, loading weight against the live site, share images; mark D1, D2, D5, D11 and D18 as superseded (S1)
 - [ ] F1 — Figma: Brand and Design system pages. Route: delegated to Codex in Herdr pane `w5:p2`, agent `figma-brand`, spec `openspec/changes/oxapampa-direction/figma-handoff.md`
 
@@ -44,4 +44,6 @@ Not blocking: the new hero portrait (task 3.1 of the direction). The current one
 ## Log
 
 - **L1 (2026-12-30), owner:** "vamos a pasar con la implementacion del diseño en codigo. podriamos ir trabajando en una rama a aparte antes de sacar release. osea, obviametne iremos pasando el resto de diseños al nuevo lenguaje. mientras tanto, delega a codex con herdr para que actualice las paginas de brand y design system en el figma"
+- **L2 (2026-12-30), owner, on the plan:** "dale"
 - 2026-12-30: branch created; records committed in `bfe3deb`, hackathon content in `9b5b0d8`. Baseline check green. F1 launched. No design or component code yet: the direction's records ask for this plan to be shown to the owner first.
+- **L3 (2026-12-30), owner:** "aunqne,awanta, si estamos en una rama nueva, por que no simpelemtne se empieza de cero y se extrae solo lo qu ese va a usar de la rama principal, o es mas complejidad?" Agreed ("dale"): from zero for the visual sections only. The lens is removed at the end of the Home instead of file by file at the start, so no code is cleaned that is about to be deleted. T1–T7 renumbered; nothing had been built.
