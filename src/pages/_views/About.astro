@@ -1,11 +1,12 @@
 ---
 /*
  * About page v3 (Figma 2709:15 at 1440, 2712:14 at 768, 2712:314 at 390), approved by the owner on 2026-12-30.
+ * Its cover follows 2753:409 and 2759:409, approved on 2026-12-31.
  * Every photo stands beside a text that already names its subject; captions only say what it shows.
  */
 import { getImage, Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import AboutHero from '../../components/sections/AboutHero.astro';
+import PageCover, { type CoverPhoto } from '../../components/sections/PageCover.astro';
 import PageContact from '../../components/sections/PageContact.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
 import Reveal from '../../components/sections/Reveal.astro';
@@ -18,6 +19,9 @@ import { aboutPageNode, breadcrumbNode, buildSeo, jsonLdGraph, pageTitle, person
 import { formatPeriod } from '../../lib/format';
 import { OWNER_NAME } from '../../lib/consts';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
+import hill from '../../assets/covers/hill.jpg';
+import hillCutout from '../../assets/covers/hill-cutout.webp';
+import hillBlurred from '../../assets/covers/hill-blurred.jpg';
 import portraitTree from '../../assets/about/portrait-tree.jpg';
 import headshot from '../../assets/about/headshot.jpg';
 import pine from '../../assets/about/pine.jpg';
@@ -35,6 +39,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = getDictionary(lang);
 const a = t.about;
+
+/** A hill of Oxapampa. The wide window is 658 board pixels wide, the phone one 200: both centre the photo. */
+const cover: CoverPhoto = {
+  sharp: hill,
+  cutout: hillCutout,
+  blurred: hillBlurred,
+  wide: { width: 709, x: -25.5, y: -16, top: 390, sink: 0.1275 },
+  phone: { width: 425, x: -112.5, y: -62, top: 215, sink: 0.125 },
+};
+const COVER_WORD_EM: Record<Locale, number> = { en: 2.92, es: 4.2, pt: 5.05 };
 
 const site = Astro.site;
 if (!site) {
@@ -78,7 +92,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
 <Base lang={lang} seo={seo} contactOnPage navOverDark profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
-  <AboutHero lang={lang} word={t.nav.about} strings={a} />
+  <PageCover word={t.nav.about} wordEm={COVER_WORD_EM[lang]} eyebrow={a.eyebrow} headline={a.headline} sub={a.sub} photo={cover} />
 
   <section class="about-section short" aria-labelledby="short-heading">
     <div class="layout">

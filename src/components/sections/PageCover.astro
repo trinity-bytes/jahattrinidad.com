@@ -1,0 +1,174 @@
+---
+/*
+ * Cover of a page (About: Figma 2753:409 at 1440 and 2759:409 at 390). One language for About, Work and Notes:
+ * the page's name crosses a window with one of the owner's photos and goes behind its subject.
+ *
+ * Paint order, back to front: the photo blurred, the window with the photo, the word, the same window with the
+ * subject cut out. Both windows share size and position, so the subject always lands on itself.
+ *
+ * The photos are Instagram files 1440 px wide: sharp only inside the window, at half their size, and blurred
+ * when large (O4 in openspec/changes/oxapampa-direction/proposal.md). Never show one sharp at full width.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/** In board pixels, except `sink`. */
+interface Placement {
+  /** Width of the photo, and the offset of its top left corner inside the window. */
+  width: number;
+  x: number;
+  y: number;
+  /** Top of the subject, from the top of the cover. */
+  top: number;
+  /** How far the word goes down behind that point, in em of the word: a long, small word sinks less. */
+  sink: number;
+}
+export interface CoverPhoto {
+  sharp: ImageMetadata;
+  /** Same frame as `sharp`, with everything but the subject transparent. */
+  cutout: ImageMetadata;
+  blurred: ImageMetadata;
+  wide: Placement;
+  phone: Placement;
+}
+interface Props {
+  /** The display word and the page's h1. */
+  word: string;
+  /** Width of the word in em (Epilogue 600 at -0.04em), so a long one shrinks to fit. */
+  wordEm: number;
+  eyebrow: string;
+  headline: string;
+  sub: string;
+  photo: CoverPhoto;
+}
+const { word, wordEm, eyebrow, headline, sub, photo } = Astro.props;
+const { wide, phone } = photo;
+const vars = [
+  `--word-em: ${wordEm}`,
+  `--phone-w: ${phone.width}; --phone-x: ${phone.x}; --phone-y: ${phone.y}; --phone-top: ${phone.top}; --phone-sink: ${phone.sink}`,
+  `--wide-w: ${wide.width}; --wide-x: ${wide.x}; --wide-y: ${wide.y}; --wide-top: ${wide.top}; --wide-sink: ${wide.sink}`,
+].join('; ');
+const widths = [480, 720, 1080, 1440];
+const sizes = `(min-width: 48rem) ${wide.width}px, ${Math.ceil((phone.width / 390) * 100)}vw`;
+---
+<section class="cover" id="hero" data-hero data-surface="dark" aria-labelledby="cover-word" style={vars}>
+  <Picture src={photo.blurred} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[720, 1440]} sizes="100vw" alt="" loading="eager" class="backdrop" />
+  <div class="stage">
+    <div class="window" aria-hidden="true">
+      <Picture src={photo.sharp} formats={['avif', 'webp']} fallbackFormat="jpg" widths={widths} sizes={sizes} alt="" loading="eager" fetchpriority="high" class="photo" />
+    </div>
+    <h1 id="cover-word" class="word">{word}</h1>
+    <div class="window" aria-hidden="true">
+      <Picture src={photo.cutout} formats={['avif', 'webp']} fallbackFormat="webp" widths={widths} sizes={sizes} alt="" loading="eager" class="photo" />
+    </div>
+  </div>
+  <div class="intro">
+    <p class="eyebrow">{eyebrow}</p>
+    <p class="headline">{headline}</p>
+    <p class="sub">{sub}</p>
+  </div>
+</section>
+<style>
+  .cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    container-type: inline-size;
+    background: var(--green-950);
+    color: var(--color-text);
+  }
+  .backdrop { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Everything in the stage is measured in --u, one pixel of the board, so it scales as one piece. */
+  .stage {
+    --u: min(100cqw / 390, 1.4px);
+    --window-w: 200;
+    --window-h: 250;
+    --window-top: 156;
+    --word-max: 146;
+    --photo-w: var(--phone-w);
+    --photo-x: var(--phone-x);
+    --photo-y: var(--phone-y);
+    --subject-top: var(--phone-top);
+    --sink: var(--phone-sink);
+    position: relative;
+    height: calc((var(--window-top) + var(--window-h)) * var(--u));
+  }
+  .window {
+    position: absolute;
+    top: calc(var(--window-top) * var(--u));
+    left: calc(50% - var(--window-w) / 2 * var(--u));
+    width: calc(var(--window-w) * var(--u));
+    height: calc(var(--window-h) * var(--u));
+    border-radius: 0.875rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .photo {
+    position: absolute;
+    top: calc(var(--photo-y) * var(--u));
+    left: calc(var(--photo-x) * var(--u));
+    display: block;
+    width: calc(var(--photo-w) * var(--u));
+    max-width: none;
+    height: auto;
+  }
+  .word {
+    --size: min((100cqw - 2 * var(--gutter)) / var(--word-em), var(--word-max) * var(--u));
+    position: absolute;
+    left: 0;
+    /* Takes back the letter spacing after the last letter, which pushes the word off centre. */
+    right: 0.04em;
+    /* The baseline of Epilogue sits 0.7075em below the top of a 0.86 line. */
+    top: calc(var(--subject-top) * var(--u) + (var(--sink) - 0.7075) * var(--size));
+    margin: 0;
+    font: 600 var(--size) / 0.86 var(--font-display);
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--white);
+  }
+
+  .intro { display: grid; gap: var(--space-sm); max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding: 2.625rem var(--gutter) 2rem; }
+  .intro p { margin: 0; }
+  .eyebrow { font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--green-200); }
+  .headline { font: 600 1.625rem/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--color-heading); }
+
+  @media (min-width: 48rem) {
+    .stage {
+      --u: min(100cqw / 1238, 1px);
+      --window-w: 658;
+      --window-h: 420;
+      --window-top: 200;
+      --word-max: 400;
+      --photo-w: var(--wide-w);
+      --photo-x: var(--wide-x);
+      --photo-y: var(--wide-y);
+      --subject-top: var(--wide-top);
+      --sink: var(--wide-sink);
+    }
+    .window { border-radius: 1.25rem; }
+    .intro { gap: 0.875rem; padding-block: 3rem; }
+    .headline { max-width: 42.5rem; font-size: 2.125rem; }
+  }
+  @media (min-width: 64.0625rem) {
+    .intro { grid-template-columns: minmax(0, 42.5rem) minmax(0, 32.5rem); column-gap: 3.25rem; align-items: end; padding-bottom: 5.125rem; }
+    .eyebrow { grid-column: 1 / -1; }
+  }
+
+  /* On scroll the word leaves slower than the page, so it sets behind the subject. The timeline is the root's:
+     the cover clips its overflow, so a bare scroll() would pick the cover, which never scrolls.
+     Longhands: the minifier folds a timeline into the `animation` shorthand, which browsers reject. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .word {
+        animation-name: set-behind-subject;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 40rem;
+      }
+    }
+  }
+  @keyframes set-behind-subject { to { translate: 0 calc(0.3 * var(--size)); } }
+</style>
