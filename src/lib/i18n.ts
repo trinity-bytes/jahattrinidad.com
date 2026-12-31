@@ -125,21 +125,18 @@ export interface Dictionary {
     openProject: string;
     source: string;
     atAGlance: string;
-    myRole: string;
-    builtWith: string;
-    status: string;
-    contributors: string;
     problemMarker: string;
     requirements: string;
     constraint: string;
     featuresMarker: string;
-    underTheHood: string;
+    howBuilt: string;
     decisionsMarker: string;
-    choice: string;
     why: string;
     cost: string;
     mistakesMarker: string;
     growthMarker: string;
+    /** The rejected alternative under a decision, as a label: "Instead of: nearest neighbour or 2-opt". */
+    insteadOf: (rejected: string) => string;
   };
   notes: {
     headline: string;
@@ -215,13 +212,6 @@ export interface Dictionary {
     eyebrow: string;
     howMarker: string;
     decisionMarker: string;
-    /** The rejected alternative under a decision, as a label: "Instead of: nearest neighbour or 2-opt". */
-    insteadOf: (rejected: string) => string;
-  };
-  project: {
-    role: string;
-    timeframe: string;
-    stack: string;
   };
   post: {
     readingTime: (minutes: number) => string;
@@ -377,25 +367,21 @@ export const en: Dictionary = {
     scrollableTable: (title) => `${title} — scrollable table`,
     nextProjectHeading: 'Next project',
     // The project's `kind` follows it on the hero: "CASE STUDY · PERSONAL PRODUCT".
-    eyebrow: 'CASE STUDY',
+    eyebrow: 'Case study',
     openProject: 'Open the project',
     source: 'Source on GitHub',
-    atAGlance: 'AT A GLANCE',
-    myRole: 'My role',
-    builtWith: 'Built with',
-    status: 'Status',
-    contributors: 'Who adds to it',
-    problemMarker: '01 — THE PROBLEM',
+    atAGlance: 'At a glance',
+    problemMarker: 'The problem',
     requirements: 'Requirements',
     constraint: 'Constraint',
-    featuresMarker: '02 — WHAT IT DOES',
-    underTheHood: 'Under the hood',
-    decisionsMarker: '03 — DECISIONS',
-    choice: 'The choice',
+    featuresMarker: 'What it does',
+    howBuilt: 'How it was built',
+    decisionsMarker: 'Decisions',
     why: 'Why',
     cost: 'What it cost',
-    mistakesMarker: '04 — WHAT I GOT WRONG',
-    growthMarker: '05 — HOW IT GREW',
+    mistakesMarker: 'What I got wrong',
+    growthMarker: 'How it grew',
+    insteadOf: (rejected) => `Instead of: ${rejected}`,
   },
   // Notes boards 2744:259, 2767:1399 and 2767:1611, approved on 2026-12-31.
   notes: {
@@ -496,15 +482,9 @@ export const en: Dictionary = {
     copyright: (year) => `© ${year} Jahat Trinidad`,
   },
   projectPage: {
-    eyebrow: 'PROJECT',
-    howMarker: '01 — HOW IT WORKS',
-    decisionMarker: '02 — THE KEY DECISION',
-    insteadOf: (rejected) => `Instead of: ${rejected}`,
-  },
-  project: {
-    role: 'Role',
-    timeframe: 'Timeframe',
-    stack: 'Stack',
+    eyebrow: 'Project',
+    howMarker: 'How it works',
+    decisionMarker: 'The key decision',
   },
   post: {
     readingTime: (minutes) => `${minutes} min read`,

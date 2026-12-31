@@ -93,7 +93,7 @@ const projects = defineCollection({
             detail: z.string(), // technical explanation shown under the feature
             image: image().optional(),
             imageAlt: z.string().optional(),
-            imagePresentation: z.enum(['screenshot', 'phone']).optional(), // phone image is centred at its natural aspect ratio
+            imagePresentation: z.enum(['screenshot', 'phone', 'diagram']).optional(), // a diagram keeps a white panel
             terminal: z.string().optional(), // alternative to an image for agent activity
             note: z.string().optional(), // source or owner note below the terminal
           })),
@@ -118,7 +118,6 @@ const projects = defineCollection({
             choice: z.string(), // what was done
             rejected: z.string(), // what was discarded — REQUIRED, this is the forcing function (D2)
             because: z.string(), // the deciding constraint, one line
-            subtitle: z.string().optional(), // technical summary under the choice
             cost: z.string().optional(), // tradeoff shown in the case-study table
           })
         )

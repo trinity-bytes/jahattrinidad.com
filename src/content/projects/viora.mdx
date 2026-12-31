@@ -32,10 +32,10 @@ caseStudy:
     - { label: My role, value: 'Web, backend and mobile development' }
     - { label: Audience, value: 'Olive growers and cooperative managers in southern Peru' }
     - { label: Built with, value: 'Vue, Angular, Spring Boot, ASP.NET Core, PostgreSQL, Kotlin and Flutter' }
-    - { label: Status, value: 'Landing on Vercel and API on Render, both live; Android and Flutter builds shipped to testers through Firebase App Distribution.' }
+    - { label: Status, value: 'Landing and API live. Android and Flutter builds shipped to testers.' }
   problem:
     - 'The team interviewed three growers and three cooperative technical managers. Growers relied on field observation and faced unreliable connectivity; managers needed to plan collection across many plots.'
-    - 'One manager described the simple harvest projection as ‘one year yes, one year no’. The needfinding insight was that advice must arrive before the useful biological window closes—and field records must work without a signal.'
+    - 'One manager described the simple harvest projection as ‘one year yes, one year no’. Advice must arrive before the useful biological window closes, and field records must work without a signal.'
   requirements: 'Make plot and harvest records usable offline, explain seasonal guidance, and give managers a view of member plots and collection risks.'
   constraint: 'Field work cannot assume a network connection. The Android harvest flow needs to keep a settlement until it can synchronize.'
   features:
@@ -58,55 +58,48 @@ caseStudy:
       imagePresentation: phone
       imageAlt: 'Manager app showing a provisional plot dossier and PDF download'
     - title: 'One API, two apps, both offline'
-      description: 'Producers use a native Android app and managers a Flutter app. Both keep a local database, so field work survives without a signal, and both sync with one Spring Boot API.'
-      detail: 'C4 container diagram from the team report. Mapbox draws the plots, Open-Meteo feeds the weather, Mercado Pago handles subscriptions. The diagram is a teammate''s; I worked on the API, the Android offline queue and the Flutter manager views.'
+      description: 'Both apps keep a local database, so field work survives without a signal, and both sync with one Spring Boot API.'
+      detail: 'C4 container diagram from the team report: a native Android app for producers, a Flutter app for managers. Mapbox draws the plots, Open-Meteo feeds the weather, Mercado Pago handles subscriptions. The diagram is a teammate''s; I worked on the API, the Android offline queue and the Flutter manager views.'
       image: './viora/architecture.webp'
-      imagePresentation: screenshot
+      imagePresentation: diagram
       imageAlt: 'C4 container diagram: landing page, Android and Flutter apps with local databases, Spring Boot API with PostgreSQL, and external services'
     - title: 'Check the plot before saving'
-      description: 'After validation, the app compares the traced area with the declared area and asks for confirmation when they differ.'
+      description: 'The app compares the traced area with the declared area and asks for confirmation when they differ.'
       detail: 'I implemented the area comparison; the team used producer interviews and heuristic evaluation to identify the problem.'
       image: './viora/area-check.webp'
       imagePresentation: phone
       imageAlt: 'Producer app warning that the traced area differs from the declared area'
   milestones:
-    - { day: 'MAY–JUL 2026', title: 'The web platform', description: 'The first course built Viora on the web, in Angular and then Vue, with ASP.NET Core and Spring Boot backends. I worked on alerts, layout and the backend integration.' }
+    - { day: 'MAY–JUL 2026', title: 'The web platform', description: 'The first course built Viora on the web. I worked on alerts, layout and the backend integration.' }
     - { day: 'SEP 26, 2026', title: 'Landing page released', description: 'The team released the landing page during Sprint 1.' }
     - { day: 'OCT 13, 2026', title: 'Sprint 1 review', description: 'The landing page and initial API were deployed; the first Android app supported offline field records.' }
-    - { day: 'NOV 13, 2026', title: 'Sprint 2 review', description: 'The team had deployed the API on Render and distributed Android and Flutter builds through Firebase App Distribution.' }
-    - { day: 'NOV 2026', title: 'Validation in the field', description: 'Two producers tested Android; their feedback and the heuristic review informed Sprint 3.' }
-    - { day: 'NOV 19, 2026', title: 'First improvements', description: 'I implemented GPS detection, area checks, contextual explanations and critical notifications; Android 1.23.0 was released.' }
-    - { day: 'NOV 23–24, 2026', title: 'Sprint 3 improvements', description: 'Android 2.0.0 and 2.0.1 followed; the team also distributed updated Flutter builds.' }
+    - { day: 'NOV 13, 2026', title: 'Sprint 2 review', description: 'API on Render, Android and Flutter builds through Firebase App Distribution.' }
+    - { day: 'NOV 2026', title: 'Validation in the field', description: 'Two producers tested Android; their feedback informed Sprint 3.' }
+    - { day: 'NOV 23–24, 2026', title: 'Sprint 3 improvements', description: 'Android 2.0.0 and 2.0.1 followed, with updated Flutter builds.' }
   proof:
     title: '9 contexts'
-    text: 'Nine bounded contexts found through EventStorming, 37 acceptance feature files written in Sprint 1, ten ADRs in the backend, and the improvements from field validation shipped as Android 1.23.0.'
+    text: 'found through EventStorming, with 37 acceptance feature files and ten ADRs in the backend.'
 decisions:
   - choice: 'Use Spring Boot for the mobile API'
     rejected: 'ASP.NET Core for the mobile API'
-    subtitle: 'shared backend · Kotlin + Flutter'
     because: 'The team already knew Spring, and its data, security and AI libraries supported the mobile platform.'
     cost: 'The earlier ASP.NET Core backend remains a separate codebase.'
   - choice: 'Re-evaluate cooperative alerts the moment a plot changes'
     rejected: 'Only the scheduler that checked every 15 minutes'
-    subtitle: 'my ADR-009 · after-commit async events'
-    because: 'A manager needs to see fruit overload or a frost risk at once, not up to 15 minutes later. The check runs after the producer''s change is saved and off their request, so a failure never undoes a sampling or slows the app; the 15-minute sweep stays as a safety net.'
-    cost: 'An in-memory lock prevents duplicate alerts on the single instance we deploy; scaling out needs a database lock, and a forecast-only frost still waits for the sweep.'
+    because: 'A manager needs to see fruit overload or a frost risk at once, not up to 15 minutes later.'
+    cost: 'Scaling out needs a database lock, and a forecast-only frost still waits for the sweep.'
   - choice: 'One heat threshold, owned by the Telemetry context'
     rejected: 'Each client keeping its own constant'
-    subtitle: 'my ADR-006 · single source of truth'
-    because: 'The app told producers to water early at 30 °C while no alert opened until 32 °C, so the app contradicted itself and the assistant had no single value to quote. Now the app, the alert screen and the assistant read the same 32 °C and 36 °C from the backend.'
-    cost: 'No warning between 30 and 32 °C, and the values still need an agronomist to validate them for the Sevillana variety.'
+    because: 'The app told producers to water early at 30 °C while no alert opened until 32 °C, so the app contradicted itself.'
+    cost: 'No warning between 30 and 32 °C, and the values still need an agronomist to validate them.'
   - choice: 'Certify a campaign only after three consecutive settled seasons'
     rejected: 'Certify any settled campaign'
-    subtitle: 'my ADR-002 · SHA-256 sealed PDF'
-    because: 'The certified dossier carries the alternation index, which compares consecutive seasons; with fewer than three there is no index, and the sealed PDF would vouch for a number that does not exist.'
-    cost: 'A new producer waits three seasons for a certificate, and the API answers 409 until then.'
+    because: 'With fewer than three seasons there is no alternation index, and the sealed PDF would vouch for a number that does not exist.'
+    cost: 'A new producer waits three seasons for a certificate.'
 ---
 
 ### The field test changed the interface
 
 During Android validation, one producer struggled to locate a plot with GPS off. Another traced a plot much smaller than the area she had declared and asked for clearer explanations of agronomic terms and cold alerts outside the app.
 
-I added a GPS-off prompt with a manual drawing option, an area mismatch confirmation, contextual explanations, a consistent daily summary and critical system notifications. WhatsApp was requested, but these changes use Android notifications; they are not a WhatsApp integration. A teammate handled the adjustable calendar and discarded olives.
-
-The team built Viora together. My work also included web alerts and layout, parts of the API and assistant, offline harvest settlements, and manager alerts and plot dossiers in Flutter.
+I added a GPS-off prompt with a manual drawing option, an area mismatch confirmation, contextual explanations, a consistent daily summary and critical system notifications.

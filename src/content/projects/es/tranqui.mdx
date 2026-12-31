@@ -96,17 +96,14 @@ caseStudy:
 decisions:
   - choice: Reportes anónimos, identidad verificada en privado
     rejected: Mostrar quién reportó cada incidente
-    subtitle: privacidad · verificación interna
     because: El mapa necesita reportes, y la gente solo reporta si hacerlo es seguro. Cada cuenta se verifica dentro de la app, así un reporte es confiable mientras su autor queda oculto para todos los demás.
     cost: La verificación de identidad hay que construirla y protegerla; anónimo no significa que cualquiera pueda publicar.
   - choice: Validación de varias personas, sin comentarios
     rejected: Hilos de comentarios en cada reporte
-    subtitle: alcance · validación comunitaria
     because: Tranqui tiene un solo trabajo, decirte qué pasó en tu ruta. Basta con que varias personas confirmen un reporte; los comentarios convertirían una herramienta de seguridad en una red social que no necesita ser.
     cost: Un reporte no admite una conversación, así que su contexto tiene que caber en el propio reporte.
   - choice: Controles nativos del navegador
     rejected: Un menú y un acordeón hechos en JavaScript
-    subtitle: dialog + details
     because: Un dialog nativo para el menú móvil y details para las preguntas frecuentes se comportan igual en todos los navegadores, con soporte de teclado y lector de pantalla incluido.
     cost: Siguen haciendo falta estilos responsivos, pruebas y un poco de JavaScript para abrir el menú.
 ---

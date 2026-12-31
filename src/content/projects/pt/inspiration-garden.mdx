@@ -70,7 +70,7 @@ caseStudy:
           POST /api/categories   4 raízes, 9 folhas
 
         Pronto: 75 → 64 etiquetas, 190 itens organizados em Web Design, AI, Learning e Dev Resources.
-      note: 'Reconstruído a partir da sessão de organização de 15 de novembro [Proprietário: confirmar redação]'
+      note: 'Reconstruído a partir da sessão de organização de 15 de novembro'
   proof:
     title: 33 lançamentos
     text: 'Cada um executa lint, verificação de tipos, testes, migrações do D1, deploy e verificação de saúde automaticamente. Entregar pequenas mudanças custa pouco quando as verificações são automáticas.'
@@ -87,22 +87,18 @@ caseStudy:
 decisions:
   - choice: O site e seus dados ficam em um único endereço
     rejected: 'Endereço separado para a API em sua própria origem, com CORS'
-    subtitle: 'uma origem · API + aplicativo em um Worker'
     because: 'Meu login usa um cookie que o navegador envia automaticamente. Com a API em outro endereço isso deixa de funcionar: CORS se torna obrigatório e a proteção CSRF perde a verificação de mesma origem.'
     cost: 'Uma unidade de deploy: a interface e a API são sempre publicadas juntas.'
   - choice: 'Assistentes de IA são colaboradores de confiança, não convidados'
     rejected: 'Uma caixa de revisão ou fila de moderação para escritas de agentes'
-    subtitle: 'agentes escrevem diretamente · sem caixa de revisão'
     because: 'Os agentes usam a mesma API do aplicativo, com tokens de leitura ou leitura e escrita que posso revogar individualmente.'
     cost: 'Confiança em vez de moderação. Histórico de revisões, exclusão lógica e registro da origem reduzem o risco, mas no dia 53 um patch incorreto apagou as etiquetas de 58 itens.'
   - choice: Uma estrutura para cada tipo de item
     rejected: 'Uma tabela por tipo de item'
-    subtitle: modelo de dados híbrido
     because: 'Colunas principais para o que todos os itens compartilham e um campo JSON para as necessidades de cada tipo, de modo que um novo tipo não precisa de uma nova tabela.'
     cost: 'O D1 não pode impor a estrutura do JSON, então esquemas Zod compartilhados o validam no cliente e na API.'
   - choice: 'Miniaturas, nunca originais'
     rejected: 'Servir arquivos originais aos cartões'
-    subtitle: miniaturas no edge
     because: 'Os cartões baixavam os originais completos: 265 MB por sessão em um celular. Cloudflare Images cria miniaturas WebP uma vez por largura, e a mídia caiu para cerca de 1,2 MB.'
     cost: 'Uma dependência do Cloudflare Images. Se uma miniatura não puder ser criada, o cartão usa o original e tenta novamente depois.'
 ---

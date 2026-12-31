@@ -96,17 +96,14 @@ caseStudy:
 decisions:
   - choice: Relatos anônimos, identidade verificada em sigilo
     rejected: Mostrar quem relatou cada incidente
-    subtitle: privacidade · verificação interna
     because: O mapa precisa de relatos, e as pessoas só relatam se for seguro. Cada conta é verificada dentro do app, então um relato é confiável enquanto o autor fica oculto para todos os outros.
     cost: A verificação de identidade precisa ser construída e protegida; anônimo não significa que qualquer um pode publicar.
   - choice: Validação por várias pessoas, sem comentários
     rejected: Conversas de comentários em cada relato
-    subtitle: escopo · validação comunitária
     because: O Tranqui tem uma só função, dizer o que aconteceu no seu trajeto. Basta que várias pessoas confirmem um relato; comentários transformariam uma ferramenta de segurança em uma rede social que ela não precisa ser.
     cost: Um relato não comporta uma conversa, então o contexto precisa caber no próprio relato.
   - choice: Controles nativos do navegador
     rejected: Um menu e um acordeão feitos em JavaScript
-    subtitle: dialog + details
     because: Um dialog nativo para o menu móvel e details para as perguntas frequentes funcionam igual em todos os navegadores, com suporte a teclado e leitor de tela embutido.
     cost: Ainda são necessários estilos responsivos, testes e um pouco de JavaScript para abrir o menu.
 ---

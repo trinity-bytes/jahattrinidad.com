@@ -1,0 +1,47 @@
+---
+/* What was chosen, what was left out, why, and what it cost. */
+import type { CollectionEntry } from 'astro:content';
+import ProjectSection from './ProjectSection.astro';
+import type { Look } from '../work/looks';
+import type { Dictionary } from '../../../lib/i18n';
+
+interface Props {
+  marker: string;
+  heading: string;
+  look: Look;
+  decisions: CollectionEntry<'projects'>['data']['decisions'];
+  strings: Pick<Dictionary['caseStudy'], 'why' | 'cost' | 'insteadOf'>;
+}
+const { marker, heading, look, decisions, strings } = Astro.props;
+---
+<ProjectSection id="decisions" marker={marker} heading={heading} look={look}>
+  <ol data-reveal-children>
+    {decisions.map(({ choice, rejected, because, cost }) => (
+      <li>
+        <div>
+          <h3>{choice}</h3>
+          <p class="instead">{strings.insteadOf(rejected)}</p>
+        </div>
+        <div><p class="label">{strings.why}</p><p>{because}</p></div>
+        {cost && <div><p class="label">{strings.cost}</p><p>{cost}</p></div>}
+      </li>
+    ))}
+  </ol>
+</ProjectSection>
+<style>
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; gap: var(--space-lg); padding-block: 1.75rem var(--space-2xl-b); border-top: 1px solid color-mix(in srgb, var(--white) 55%, transparent); }
+  li:last-child { padding-bottom: 0; }
+  h3 { margin: 0; font: 600 1.375rem/1.27 var(--font-display); letter-spacing: -0.01em; color: var(--color-heading); }
+  p { margin: 0; font: 400 1rem/1.5 var(--font-sans); }
+  .instead { margin-top: 0.625rem; }
+  .label { margin-bottom: var(--space-xs); font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--accent-text); }
+  @media (min-width: 48rem) {
+    li { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2xl-b); }
+    li > :first-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64.0625rem) {
+    li { grid-template-columns: minmax(0, 440fr) minmax(0, 396fr) minmax(0, 396fr); column-gap: var(--space-2xl); }
+    li > :first-child { grid-column: auto; }
+  }
+</style>

@@ -258,10 +258,10 @@ const facts = [entry.data.updatedDate && `${t.post.updated} ${formatDate(entry.d
   .prose :global(strong) { font-weight: 600; }
   /* A list of sources is only links: the arrow already marks each line. */
   .prose :global(ul:has(> li > .text-link:only-child)) { display: grid; gap: var(--space-xl); padding: 0; list-style: none; }
-  /* Inline, so the arrow follows the last word of a source that wraps. */
+  /* Inline, so the arrow follows the last word of a source that wraps. It hangs in the padding of its item, which keeps it from wrapping alone. */
+  .prose :global(li:has(> .text-link:only-child)) { padding-right: 1.5rem; text-wrap: pretty; }
   .prose :global(li > .text-link) { display: inline; font-size: inherit; }
-  .prose :global(li > .text-link > .text-link-label::after) { content: '\2060'; }
-  .prose :global(li > .text-link > svg) { display: inline-block; margin-left: var(--space-2xs); vertical-align: -0.125em; }
+  .prose :global(li > .text-link > svg) { display: inline-block; margin: 0 -1.5rem 0 var(--space-2xs); vertical-align: -0.125em; }
   /* In-page jumps land below the sticky nav (69px), at the same offset as the sticky contents. */
   .prose :global(:is(h2, h3, h4)) { scroll-margin-top: 6rem; }
   /* Key phrases: the sun highlight (--color-highlight); it wraps line by line. */

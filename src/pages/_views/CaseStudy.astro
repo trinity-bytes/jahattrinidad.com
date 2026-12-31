@@ -1,13 +1,14 @@
 ---
-import Button from '../../components/ui/Button.astro';
-import BackLink from '../../components/ui/BackLink.astro';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/sections/PageHero.astro';
+import CaseStudy from '../../components/sections/project/CaseStudy.astro';
+import NextProject from '../../components/sections/project/NextProject.astro';
+import ProjectBody from '../../components/sections/project/ProjectBody.astro';
+import ProjectCover from '../../components/sections/project/ProjectCover.astro';
 import PageContact from '../../components/sections/PageContact.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
-import CaseStudy from '../../components/sections/CaseStudy.astro';
-import NextCaseStudy from '../../components/sections/NextCaseStudy.astro';
-import ProjectPage from '../../components/sections/ProjectPage.astro';
+import Reveal from '../../components/sections/Reveal.astro';
+import { plainLook, projectLooks } from '../../components/sections/work/looks';
+import { projectMeta } from '../../lib/project-meta';
 import { collectionPath, entryPath, ogImagePath, listLinks, listProjects, entrySlug, getTranslationGroup, renderEntry, type Locale, type Project } from '../../lib/content';
 import { breadcrumbNode, buildSeo, isLiveApp, jsonLdGraph, metaDescription, pageTitle, personNode, projectNode, absoluteUrl, whatItIs } from '../../lib/seo';
 import { getDictionary, localizedPath } from '../../lib/i18n';
@@ -21,7 +22,6 @@ export interface Props {
 
 const { entry, lang } = Astro.props;
 const t = getDictionary(lang);
-const newTab = t.common.newTab;
 const links = (await listLinks()).map((link) => link.data);
 
 const site = Astro.site;
@@ -89,39 +89,47 @@ const seo = buildSeo({
 
 const { Content } = await renderEntry(entry);
 const all = await listProjects({ lang });
-// Each page links to the next page of its own kind in list order, wrapping around.
-const nextCase = nextInCycle(all.filter(project => project.data.tier === 'case-study'), entry.id);
-const nextProject = nextInCycle(all.filter(project => project.data.tier === 'project' && project.data.page), entry.id);
-
 const { data } = entry;
-const eyebrow = [data.page ? t.projectPage.eyebrow : t.caseStudy.eyebrow, data.kind].filter(Boolean).join(' · ');
+const lookOf = (project: Project) => projectLooks.find((look) => look.slug === (project.data.translationKey ?? entrySlug(project)));
+const ownLook = lookOf(entry);
+const look = ownLook ?? plainLook;
+const screen = data.coverImage;
+if (!screen) throw new Error(`"${entry.id}" has a page, so it needs a coverImage.`);
+
+// Each page links to the next page of its own kind in the order of the Work page, wrapping around.
+const lookOrder = (project: Project) => projectLooks.findIndex((look) => look === lookOf(project));
+const sameKind = all
+  .filter((project) => project.data.tier === data.tier && (project.data.page || project.data.caseStudy))
+  .sort((a, b) => lookOrder(a) - lookOrder(b));
+const next = nextInCycle(sameKind, entry.id);
+const nextScreen = next?.data.coverImage;
+
+// The kind of a `tier: project` entry already says who made it ("Tool · Remake · Solo").
+const eyebrow = (data.page ? [t.projectPage.eyebrow, data.kind] : [t.caseStudy.eyebrow, projectMeta({ kind: data.kind, team: data.team }, { solo: t.work.solo, teamOf: t.common.teamOf })]).filter(Boolean).join('\u00a0· ');
+const claim = data.page ? `${data.page.headline} ${data.page.sub}` : data.heroDescription ?? data.description;
 ---
 
-<Base lang={lang} seo={seo} contactOnPage profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
-  <PageHero variant="case">
-    <BackLink href={collectionPath('projects', lang)} label={t.caseStudy.allWork} />
-    <p class="eyebrow">{eyebrow}</p>
-    <h1 class="title">{data.page?.headline ?? data.title}</h1>
-    <p class="sub">{data.page?.sub ?? data.heroDescription ?? data.description}</p>
-    {(data.demoUrl || data.repoUrl) && (
-      <div class="actions">
-        {data.demoUrl && <Button data-magnetic href={data.demoUrl} label={data.demoLabel ?? t.caseStudy.openProject} newTab={newTab} />}
-        {data.repoUrl && <Button data-magnetic href={data.repoUrl} label={t.caseStudy.source} newTab={newTab} variant="secondary" />}
-      </div>
-    )}
-  </PageHero>
-  {data.page ? <ProjectPage page={data.page} decisions={data.decisions} cover={data.coverImage} coverAlt={data.coverImageAlt} website={data.demoUrl} strings={t} /> : data.caseStudy ? <CaseStudy data={data.caseStudy} decisions={data.decisions} cover={data.coverImage} coverAlt={data.coverImageAlt} website={data.demoUrl} strings={t.caseStudy}><Content /></CaseStudy> : <div class="container">
+<Base lang={lang} seo={seo} contactOnPage navOverDark profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
   <article>
-    {entry.data.role && <p><strong>{t.project.role}:</strong> {entry.data.role}</p>}
-    {entry.data.timeframe && <p><strong>{t.project.timeframe}:</strong> {entry.data.timeframe}</p>}
-    <p>
-      <strong>{t.project.stack}:</strong> {entry.data.stack.join(', ')}
-    </p>
-    <Content />
+    <ProjectCover
+      back={{ href: collectionPath('projects', lang), label: t.caseStudy.allWork }}
+      look={look}
+      name={data.title}
+      eyebrow={eyebrow}
+      claim={claim}
+      screen={screen}
+      screenAlt={data.coverImageAlt ?? ''}
+      facts={data.page?.glance ?? data.caseStudy?.glance ?? []}
+      demo={data.demoUrl ? { href: data.demoUrl, label: data.demoLabel ?? t.caseStudy.openProject } : undefined}
+      source={data.repoUrl}
+      strings={t.caseStudy}
+      newTab={t.common.newTab}
+    />
+    {data.page && <ProjectBody page={data.page} decisions={data.decisions} look={look} strings={t} />}
+    {data.caseStudy && <CaseStudy study={data.caseStudy} decisions={data.decisions} look={look} strings={t.caseStudy}><Content /></CaseStudy>}
   </article>
-  </div>}
-  {data.page && nextProject && <NextCaseStudy kind="project" project={nextProject} href={entryPath('projects', lang, entrySlug(nextProject))} allWorkHref={collectionPath('projects', lang)} strings={t} />}
-  {data.caseStudy && nextCase && <NextCaseStudy kind="case-study" project={nextCase} href={entryPath('projects', lang, entrySlug(nextCase))} allWorkHref={collectionPath('projects', lang)} strings={t} />}
+  {next && nextScreen && <NextProject name={next.data.title} description={next.data.description} screen={nextScreen} href={entryPath('projects', lang, entrySlug(next))} look={lookOf(next)} marker={t.caseStudy.nextProjectHeading} label={t.work.seeProject} />}
   <PageContact lang={lang} links={links} />
+  <Reveal />
   <PageFooter slot="footer" lang={lang} links={links} contactOnPage />
 </Base>
