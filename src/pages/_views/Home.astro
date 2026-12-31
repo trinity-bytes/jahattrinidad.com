@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/sections/Hero.astro';
 import Values from '../../components/sections/Values.astro';
-import Work from '../../components/sections/Work.astro';
+import SelectedWork from '../../components/sections/SelectedWork.astro';
 import Experience from '../../components/sections/Experience.astro';
 import Notes from '../../components/sections/Notes.astro';
 import AboutBand from '../../components/sections/AboutBand.astro';
@@ -61,20 +61,20 @@ const notesPath = collectionPath('posts', lang);
 /** Card meta line, e.g. "University SaaS · Team of 5 · 2026". */
 function projectMeta({ data }: Project): string | undefined {
   const parts = [data.kind, data.team && t.common.teamOf(data.team.size), data.timeframe];
-  const meta = parts.filter(Boolean).join(' · ');
+  // The dot stays with the text before it when the line wraps.
+  const meta = parts.filter(Boolean).join('\u00a0· ');
   return meta || undefined;
 }
 
-// Three cards with a page, then the Garden (shown in Values), which Work.astro
-// subtracts from the "see all" count (lib/project-page.ts).
+// Three cards with a page, then the Garden, which is shown in "What you get" and left out of the "see all" count.
 const homeProjects = homeWorkProjects(featuredProjects);
+const cards = homeProjects.filter((project) => project.data.homeFeatured);
 
-const workProjects = homeProjects.map((project) => ({
+const workProjects = cards.map((project) => ({
+  slug: entrySlug(project),
   data: project.data,
   href: entryPath('projects', lang, entrySlug(project)),
   meta: projectMeta(project),
-  problem: project.data.problem,
-  whatItDoes: project.data.whatItDoes,
 }));
 
 /** Name and line of a project of the hero wall. A missing entry must stop the build, not leave a hole. */
@@ -112,20 +112,18 @@ const personSchema = jsonLdGraph([
 
 <Base lang={lang} seo={seo} jsonLd={personSchema} navOverDark profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
   <Hero strings={t.home.hero} workHref={workSection} projects={{ minka: wallProject('minka'), viora: wallProject('viora'), tranqui: wallProject('tranqui') }} />
+  <SelectedWork
+    strings={t.home.work}
+    labels={{ ...t.common, seeProject: t.work.seeProject }}
+    projects={workProjects}
+    count={allProjects.length - (homeProjects.length - cards.length)}
+    allProjectsHref={workPath}
+  />
   <Values
     copy={copy.values}
     insideCopy={t.home.inside.values}
     gardenHref={entryPath('projects', lang, 'inspiration-garden')}
     gardenImage={{ src: gardenImage.src, alt: '' }}
-  />
-  <Work
-    copy={copy.work}
-    insideCopy={t.home.inside.work}
-    headline={t.home.workHeadline}
-    labels={{ ...t.common, seeProject: t.work.seeProject }}
-    projects={workProjects}
-    count={allProjects.length}
-    allProjectsHref={workPath}
   />
   <Experience
     lang={lang}

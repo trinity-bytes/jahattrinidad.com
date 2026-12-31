@@ -1,5 +1,5 @@
 ---
-import TextLink from '../ui/TextLink.astro';
+/* Featured projects of the Work index. The Home has its own section, SelectedWork.astro. */
 import type { CollectionEntry } from 'astro:content';
 import type { Dictionary } from '../../lib/i18n';
 import ProjectCard from '../content/ProjectCard.astro';
@@ -16,40 +16,32 @@ interface WorkProject {
 }
 
 interface Props {
-  copy: Dictionary['home']['outside']['work'];
+  marker: string;
   insideCopy: Dictionary['home']['inside']['work'];
   headline: string;
   labels: Pick<Dictionary['common'], 'problem' | 'whatItDoes' | 'myPart'> & Pick<Dictionary['work'], 'seeProject'>;
   /** The first project is the wide card; the next two are paired. */
   projects: WorkProject[];
-  /** Total number of projects, computed by the page from content. */
-  count: number;
-  allProjectsHref: string;
-  index?: boolean;
 }
 
-const { copy, insideCopy, headline, labels, projects: allProjects, count, allProjectsHref, index = false } = Astro.props;
-const projects = index ? allProjects : allProjects.filter(project => project.data.homeFeatured);
-const displayedCount = index ? count : count - (allProjects.length - projects.length);
-const regular = index ? projects.filter(project => !project.mirrored) : projects;
-const [featured, ...rest] = regular;
-const pair = index ? rest.slice(0, 2) : rest;
-const remaining = index ? [...rest.slice(2), ...projects.filter(project => project.mirrored)] : [];
+const { marker, insideCopy, headline, labels, projects } = Astro.props;
+const [featured, ...rest] = projects.filter((project) => !project.mirrored);
+const pair = rest.slice(0, 2);
+const remaining = [...rest.slice(2), ...projects.filter((project) => project.mirrored)];
 ---
 
-<section id="work" class:list={['work', { index }]} aria-labelledby="work-heading">
+<section id="work" class="work index" aria-labelledby="work-heading">
   <Backgrounds variant="work" next="bg" seed={3} />
   <div class="container content">
     <header>
       <div>
         <p class="marker" data-background-text data-reveal="text">
-          <span data-show="outside">{copy.marker}</span><span data-show="inside">{insideCopy.marker}</span>
+          <span data-show="outside">{marker}</span><span data-show="inside">{insideCopy.marker}</span>
         </p>
         <h2 id="work-heading" data-background-text data-reveal="text">
           <span data-show="outside">{headline}</span><span data-show="inside">{insideCopy.headline}</span>
         </h2>
       </div>
-      {!index && <TextLink class="all" href={allProjectsHref} label={copy.seeAll(displayedCount)} data-background-text data-reveal />}
     </header>
     <div class="projects" data-reveal-children>
       {featured && <ProjectCard
@@ -61,9 +53,9 @@ const remaining = index ? [...rest.slice(2), ...projects.filter(project => proje
         labels={labels}
         insideLabels={insideCopy.rowLabels}
         featured
-        pillAction={index}
+        pillAction
       />}
-      {(pair.length > 0 || !index) && <div class="pair">
+      {pair.length > 0 && <div class="pair">
         {
           pair.map((project) => (
             <ProjectCard
@@ -74,7 +66,7 @@ const remaining = index ? [...rest.slice(2), ...projects.filter(project => proje
               whatItDoes={project.whatItDoes}
               labels={labels}
               insideLabels={insideCopy.rowLabels}
-              pillAction={index}
+              pillAction
             />
           ))
         }
@@ -123,8 +115,6 @@ const remaining = index ? [...rest.slice(2), ...projects.filter(project => proje
     letter-spacing: -0.02em;
     color: var(--color-heading);
   }
-
-  .all { flex-shrink: 0; }
 
   .projects {
     display: grid;

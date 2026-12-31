@@ -13,9 +13,12 @@ import tranquiBackdrop from '../../../assets/hero/wall/tranqui-backdrop.webp';
 
 export type WallSlug = 'minka' | 'viora' | 'tranqui';
 
-/** `screen` is 1440 x 900; `backdrop` is one of the owner's photos, already blurred. `veil` darkens it. */
-export const wallProjects: { slug: WallSlug; screen: ImageMetadata; backdrop: ImageMetadata; veil: number }[] = [
-  { slug: 'minka', screen: minka, backdrop: minkaBackdrop, veil: 0.64 },
-  { slug: 'viora', screen: viora, backdrop: vioraBackdrop, veil: 0.5 },
-  { slug: 'tranqui', screen: tranqui, backdrop: tranquiBackdrop, veil: 0.5 },
+/**
+ * `screen` is 1440 x 900; `backdrop` is one of the owner's photos, already blurred. `veil` darkens it in the hero;
+ * `cardVeil` does it at the clear edge of the opened Work card, where the photo shows through.
+ */
+export const wallProjects: { slug: WallSlug; screen: ImageMetadata; backdrop: ImageMetadata; veil: number; cardVeil: number }[] = [
+  { slug: 'minka', screen: minka, backdrop: minkaBackdrop, veil: 0.64, cardVeil: 0.55 },
+  { slug: 'viora', screen: viora, backdrop: vioraBackdrop, veil: 0.5, cardVeil: 0.1 },
+  { slug: 'tranqui', screen: tranqui, backdrop: tranquiBackdrop, veil: 0.5, cardVeil: 0.4 },
 ];

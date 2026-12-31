@@ -106,7 +106,18 @@ export interface Dictionary {
       pause: string;
       play: string;
     };
-    workHeadline: string;
+    /** Selected work: cards that open in place (Figma 2658:249). */
+    work: {
+      marker: string;
+      headline: string;
+      sub: string;
+      seeAll: (count: number) => string;
+      open: string;
+      close: string;
+      /** Heading of an opened card. */
+      opened: (project: string) => string;
+      rows: { stack: string; owned: string; decision: string };
+    };
     notesHeadline: string;
     /** Band between Experience and Notes that links to the About page (approved 2026-11-27); same copy in both views. */
     about: { marker: string; heading: string; text: string; link: string };
@@ -335,8 +346,16 @@ export const en: Dictionary = {
       pause: 'Pause the project wall',
       play: 'Play the project wall',
     },
-    // Shared across both views; board 2191:86 and approved R9.
-    workHeadline: 'Selected work',
+    work: {
+      marker: 'Selected work',
+      headline: 'Open any of them up.',
+      sub: 'The outside is what it does for people. The inside is how I built it.',
+      seeAll: (count) => `See all projects · ${count}`,
+      open: 'See technical details',
+      close: 'Hide technical details',
+      opened: (project) => `${project}, opened up`,
+      rows: { stack: 'Stack', owned: 'What I owned', decision: 'Key decision' },
+    },
     notesHeadline: 'Notes on building things',
     about: {
       marker: '05 — ABOUT',

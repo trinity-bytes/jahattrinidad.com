@@ -6,7 +6,8 @@ export const es: Dictionary = {
   nav: { home: 'Inicio', brand: 'Jahat Trinidad', brandInside: '@trinitybytes', navigation: 'Navegación principal', skipToContent: 'Ir al contenido', links: 'Enlaces', work: 'Proyectos', experience: 'Experiencia', notes: 'Notas', about: 'Sobre mí', contact: 'Contacto', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', elsewhere: 'En otros sitios', availability: 'Disponible para prácticas.', language: 'Idioma' },
   home: {
     hero: { role: 'Design Engineer · Frontend y producto', headline: ['Diseño productos y los desarrollo,', 'del boceto al código que funciona.'], promise: 'Nada se pierde entre el diseño y el código: se ve bien, funciona y llega antes.', cta: 'Ver proyectos', projectsLabel: 'Proyectos destacados', position: (current, total) => `${current} de ${total}`, show: (project) => `Mostrar ${project}`, pause: 'Pausar el muro de proyectos', play: 'Reproducir el muro de proyectos' },
-    workHeadline: 'Proyectos destacados', notesHeadline: 'Notas sobre crear cosas',
+    work: { marker: 'Proyectos destacados', headline: 'Abre el que quieras.', sub: 'Por fuera, lo que hace por las personas. Por dentro, cómo lo construí.', seeAll: (count) => `Ver todos los proyectos · ${count}`, open: 'Ver detalles técnicos', close: 'Ocultar detalles técnicos', opened: (project) => `${project} por dentro`, rows: { stack: 'Stack', owned: 'Mi aporte', decision: 'Decisión clave' } },
+    notesHeadline: 'Notas sobre crear cosas',
     about: { marker: '05 — SOBRE MÍ', heading: 'Desarmaba cosas. Ahora las construyo.', text: 'Curioso desde niño, desarmaba todo para ver cómo funcionaba por dentro. Después vinieron el diseño gráfico, la docencia y ahora Ingeniería de Software en la UPC.', link: 'Más sobre mí' },
     outside: {
 values: {

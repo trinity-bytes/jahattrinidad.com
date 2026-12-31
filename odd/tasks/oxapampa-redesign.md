@@ -29,7 +29,7 @@ Route: inline, unless noted. Method (owner, L3): every visual section is written
 - [x] T1 — Tokens in `tokens.css`; `light-dark()` stays and resolves by surface (`data-surface="dark"` sets the dark scheme) (S4)
 - [x] T2 — Shared frame: neutral nav over photos, Contact with the cloud forest, compact footer (S11, S14)
 - [x] T3 — Hero wall: tested pure math in `src/lib/`, shader and controls, HTML fallback, mobile fit (S5, S6)
-- [ ] T4 — Work cards that open in place (S7)
+- [x] T4 — Work cards that open in place (S7)
 - [ ] T5 — What you get with the recording, re-encoded to 1.5 MB or less and loaded only near the viewport (S8)
 - [ ] T6 — Experience with the diploma, About card, Notes with the external post (S9, S10, S13)
 - [ ] T7 — Remove the lens once nothing on the Home uses it: `Lens`, `lens/`, `lens-keys`, annotations, `data-show`, Inside-only strings, and the `CLAUDE.md` rules that describe them (S3)
@@ -54,3 +54,6 @@ Not blocking: the new hero portrait (task 3.1 of the direction). The current one
 - For T11: the social image alt text (`meta.ogImageAlt`) and the image still quote the old headline.
 - 2026-12-30, F1: Codex finished (Figma versions before 2438908483411159631, after 2438929031063997749). 16 primitives, two modes with 47 of 47 values, component families and six proposed brand assets (`2737:35`, `2737:44`, `2737:50`, `2737:58`, `2737:15`, `2737:18`). Not reviewed by eye yet. Contrast to solve in code: About title over the clouds (2.17 to 2.58, needs 3; T8). Copy to approve: open cards of Mink'a and Tranqui.
 - 2026-12-30, session closed by the owner after T3. **Resume at T4** (work cards that open in place). Also pending: review Codex's Figma pages by eye and show the owner the proposed copy and brand assets (F1), and `gentle-ai review assess` over the branch, not run yet. For T7: `lens/OutlinedName.astro` has no users left.
+- 2026-12-31, T4: `SelectedWork.astro` + `work/` (card, client) written new; `Work.astro` keeps only what the Work index uses. Selected work now follows the hero, as in the boards. Measured: section 1765 px against 1767 at 1440, closed cards 805 (exact), no horizontal overflow at 1440, 1100, 768 and 390 in en, es and pt. Checked in a browser: open, close, rapid clicks, focus, reduced motion, a script-free copy of the page. Types, 121 tests, build and links green. No meaningful runnable RED (visual section); no pure logic added.
+- T4, what the boards do not draw: one card open at a time (the open one takes the row, the other two share the next). All closed: three in a row from 1200 px, below that the first one takes the row. The card that was clicked stays in place on screen; focus goes to the new heading, and back to the button on close. Without JavaScript the closed cards link to their project. Viora's key decision takes the shorter text of the approved board, in three languages. The open cards of Mink'a and Tranqui use the texts the live site already had. Risk: none.
+- To correct in T5: "What you get" still has its old skin and its "02 —" marker, now below the new cards.
