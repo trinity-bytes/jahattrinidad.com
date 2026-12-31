@@ -8,6 +8,8 @@
  *   data-reveal-children   each element child behaves like data-reveal (list items, cards from components).
  *
  * Enter: plays once, when the element reaches 88% of the viewport; elements entering together stagger.
+ * The section that rises with the light (GlowTransition, desktop) waits until 80% (text) and 76% (blocks),
+ * and its blocks travel further: at 88% the light is still moving above and the enter goes unseen.
  * Reduced motion: nothing runs and everything stays visible. Only transform and opacity move.
  */
 ---
@@ -21,6 +23,9 @@
   const STAGGER = 0.08;
   /** How far a block travels, in px. */
   const TRAVEL = 40;
+  const TRAVEL_AFTER_LIGHT = 120;
+
+  const afterLight = (element: Element) => !!element.closest('[data-glow-rising]');
 
   const visible = (element: Element) => element.getClientRects().length > 0;
 
@@ -56,14 +61,18 @@
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       const items = targets(document);
       items.forEach((element) => {
-        gsap.set(element, element.dataset.reveal === 'text' ? { opacity: 0 } : { opacity: 0, y: TRAVEL });
+        gsap.set(element, element.dataset.reveal === 'text' ? { opacity: 0 } : { opacity: 0, y: afterLight(element) ? TRAVEL_AFTER_LIGHT : TRAVEL });
       });
 
-      ScrollTrigger.batch(items, {
-        start: 'top 88%',
+      const enterAt = (group: HTMLElement[], start: string) => group.length && ScrollTrigger.batch(group, {
+        start,
         once: true,
         onEnter: (batch) => batch.forEach((element, index) => enter(element as HTMLElement, index * STAGGER)),
       });
+      enterAt(items.filter((element) => !afterLight(element)), 'top 88%');
+      const lit = items.filter(afterLight);
+      enterAt(lit.filter((element) => element.dataset.reveal === 'text'), 'top 80%');
+      enterAt(lit.filter((element) => element.dataset.reveal !== 'text'), 'top 76%');
 
       return () => gsap.set(items, { clearProps: 'opacity,transform' });
     });
