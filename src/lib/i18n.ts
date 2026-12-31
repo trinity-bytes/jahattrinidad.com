@@ -242,7 +242,7 @@ export interface Dictionary {
 
 export const en: Dictionary = {
   meta: {
-    ogImageAlt: 'Jahat Trinidad on a hill at sunset, beside the line "I build products people actually use."',
+    ogImageAlt: 'Jahat Trinidad in front of a project screen, beside the line "I design products and build them, from first sketch to working code."',
     ogSignature: 'Jahat Trinidad · jahattrinidad.com',
     homeTitle: 'Jahat Trinidad · Design Engineer — Frontend and product',
     homeDescription: 'Jahat Trinidad, design engineer in Lima, Peru. I design and build web products end to end, from the first sketch to the live site. See my projects and notes.',
