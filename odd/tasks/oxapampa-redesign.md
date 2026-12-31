@@ -1,0 +1,47 @@
+# Oxapampa redesign in code
+
+Objective: ship the approved Oxapampa design on every page, in one release. Branch `feat/oxapampa-redesign` from `develop`; nothing is released before all pages speak the new language. Delivery strategy: `ask-on-risk`.
+Runner: `npm run check` (boundaries, tests, types, build, links). Baseline on 2026-12-30: green, 54 pages.
+Design records: `openspec/changes/oxapampa-direction/` (`proposal.md`, `tasks.md`, `figma-handoff.md`). Figma file `gq6glEp9QrPOnEyYG9dldh`.
+
+## Specs
+
+- **S1 — One branch, one release.** "podriamos ir trabajando en una rama a aparte antes de sacar release. osea, obviametne iremos pasando el resto de diseños al nuevo lenguaje." This closes task 4.4 of `openspec/changes/oxapampa-direction/tasks.md`: Home and About do not ship first.
+- **S2 — Boards.** Home `2658:222` (1440), `2700:310` (768), `2694:331` (390), hero fit `2694:399` (360 × 640). About `2709:15`, `2712:14`, `2712:314`. Code implements approved boards only.
+- **S3 — One Home, no lens (O8).** The lens, the `I` shortcut, the Outside / Inside pair and the footer line that mentions it are retired. Pieces open in place with a visible button.
+- **S4 — Tokens.** Names and values as in `figma-handoff.md` T1. Light ground is mist `#EFF3EE`. Each project gives its accent: Mink'a `#32C86E`, Viora `#E5BB46`, Tranqui `#5AA5FA`; coral marks Experience, lilac marks What you get, yellow is Send.
+- **S5 — Hero wall (O5, O6, O7).** Mink'a, Viora, Tranqui, with the values in "Motion values" of `proposal.md` and the prototype `design/prototypes/hero-v2.1/`. Neutral navbar. Copy: "I design products and build them, / from first sketch to working code." and "Nothing gets lost between design and code: it looks right, it works, and it ships sooner." The main button is fully visible at 360 × 640.
+- **S6 — Hero fallbacks.** The page is complete before and without WebGL2: portrait, active project, text and controls come from the HTML. Reduced motion starts paused, with a short fade and no travel. A pause button is always present (WCAG 2.2.2).
+- **S7 — Work cards.** "See technical details" / "Hide technical details"; es "Ver detalles técnicos" / "Ocultar detalles técnicos"; pt "Ver detalhes técnicos" / "Ocultar detalhes técnicos". Opened, the card shows stack, what I owned and the key decision.
+- **S8 — What you get.** The Garden recording is the background of the whole section on desktop, and a window above its proof at 768 and 390. Pause button; reduced motion shows the still frame.
+- **S9 — Notes.** Latest article as the featured card, then one list, newest first, with source, title, date and arrow. External post: "First place at Challenge for Change UPC 2026, with Willay", Dec 20, 2026, "in Spanish", https://www.linkedin.com/posts/trinitybytes_challengeforchange-upc-gestiaejndelriesgo-ugcPost-7540542465129279488-YinF/. Hand-picked content source, read through `src/lib/content.ts`; no embeds or network APIs.
+- **S10 — Experience.** Photo of the diploma in the hackathon entry, with alt text in en, es and pt. The "In how I build: …" line of each skill is always visible.
+- **S11 — Closing.** Contact over the cloud forest, with its own crop per size, and the compact footer on mist. Nothing covers the skyline of La Bella Durmiente.
+- **S12 — About v3**, with the photos and captions recorded in `proposal.md`.
+- **S13 — Photos (O4).** Sharp up to about 700 px wide; larger only blurred, darkened, with grain.
+- **S14 — Three languages.** Every string goes through the `Dictionary`, in en, es and pt. The es and pt copy of the new texts is a draft until the owner reads it.
+- **S15 — Remaining pages.** Work index, project page, case study, Notes index, post and Links are drawn in Figma and approved by the owner before their code.
+
+## Tasks
+
+Route: inline, unless noted.
+
+- [ ] T1 — Retire the lens: `Lens`, `lens/`, `lens-keys`, `data-show` pairs, annotations and Inside-only strings; the `CLAUDE.md` rules that describe them (S3)
+- [ ] T2 — Tokens in `tokens.css`; `light-dark()` stays and resolves by surface (`data-surface="dark"` sets the dark scheme) (S4)
+- [ ] T3 — Shared frame: neutral nav over photos, Contact with the cloud forest, compact footer (S11, S14)
+- [ ] T4 — Hero wall: tested pure math in `src/lib/`, shader and controls, HTML fallback, mobile fit (S5, S6)
+- [ ] T5 — Work cards that open in place (S7)
+- [ ] T6 — What you get with the recording, re-encoded to 1.5 MB or less and loaded only near the viewport (S8)
+- [ ] T7 — Experience with the diploma, About card, Notes with the external post (S9, S10, S13)
+- [ ] T8 — About page (S12, S13)
+- [ ] T9 — Figma: boards for the remaining pages at 1440, 768 and 390, using the components Codex is building; owner approval (S15). Can start once the design system is ready, in parallel with T4–T8
+- [ ] T10 — Code of the remaining pages, and the texts about the lens in `portfolio.mdx` (en, es, pt) (S15)
+- [ ] T11 — Release checks: three sizes, three languages, keyboard and screen reader names, contrast, reduced motion, loading weight against the live site, share images; mark D1, D2, D5, D11 and D18 as superseded (S1)
+- [ ] F1 — Figma: Brand and Design system pages. Route: delegated to Codex in Herdr pane `w5:p2`, agent `figma-brand`, spec `openspec/changes/oxapampa-direction/figma-handoff.md`
+
+Not blocking: the new hero portrait (task 3.1 of the direction). The current one is replaced when the owner has it.
+
+## Log
+
+- **L1 (2026-12-30), owner:** "vamos a pasar con la implementacion del diseño en codigo. podriamos ir trabajando en una rama a aparte antes de sacar release. osea, obviametne iremos pasando el resto de diseños al nuevo lenguaje. mientras tanto, delega a codex con herdr para que actualice las paginas de brand y design system en el figma"
+- 2026-12-30: branch created; records committed in `bfe3deb`, hackathon content in `9b5b0d8`. Baseline check green. F1 launched. No design or component code yet: the direction's records ask for this plan to be shown to the owner first.

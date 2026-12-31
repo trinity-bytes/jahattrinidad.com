@@ -3,10 +3,10 @@
 > Resume point (updated 2026-12-30), on the Figma page "Proposal · Oxapampa":
 >
 > 1. **The design of Home and About is approved in the three sizes.** Home: `2658:222` (1440), `2700:310` (768), `2694:331` (390). About: `2709:15` (1440), `2712:14` (768), `2712:314` (390). Superseded boards are on the page "Archive · Oxapampa (superseded)".
-> 2. **Start here:** Phase 4. First the implementation plan (4.5), shown to the owner before any change in `src/`. The plan opens with one owner decision: Work, project pages and Notes still have the previous design (4.4), so either they are designed first or Home and About ship first.
+> 2. **Start here:** the implementation plan is `odd/tasks/oxapampa-redesign.md`, on the branch `feat/oxapampa-redesign`. The owner decided on 2026-12-30 that everything ships together, once Work, the project pages and Notes also have the new design (4.4).
 > 3. Not a blocker: the new hero portrait (3.1). It replaces the current one when the owner has it.
 >
-> Nothing in `src/` has changed for this direction, except the first place in `experience.json`, which ships with the redesign (owner, 2026-12-30). It is uncommitted, like these records.
+> The Brand and Design system pages in Figma are being updated by Codex, following `figma-handoff.md`.
 
 ## Phase 1 — Direction and hero
 
@@ -43,5 +43,5 @@
 - [ ] 4.2 Figma variables for mist and the flowers, with WEB code syntax, then `tokens.css`
 - [ ] 4.3 Update `CLAUDE.md` where it describes the lens, `color-scheme` and the approved boards
 - [ ] 4.4 Extend the direction to Work, the project pages and Notes (About is done)
-- [ ] 4.5 Implementation plan for the wall: static fallback without WebGL2, loading cost, reduced motion, dictionary strings in en, es and pt
+- [x] 4.5 Implementation plan (`odd/tasks/oxapampa-redesign.md`) for the wall: static fallback without WebGL2, loading cost, reduced motion, dictionary strings in en, es and pt
 - [ ] 4.6 Code notes from the design: new hero copy in en, es, pt; "Ver/Ocultar detalles técnicos" and "Ver/Ocultar detalhes técnicos"; a content source for the LinkedIn post, read through `src/lib/content.ts`; the diploma photo in `src/content/experience/` with alt text in the three languages; whether TourBench keeps its page
