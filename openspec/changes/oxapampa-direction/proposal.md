@@ -116,7 +116,7 @@ Since 2026-12-30 the page "Proposal · Oxapampa" (`2628:14`) holds only the curr
 | Home v2 · hero + work, 1440 | `2630:207` | Hero approved, rest in progress |
 | **Home v3 · complete, 1440** | `2639:292` | Superseded by Home v4, archived |
 | **Home v4 · Hero v2.1, Garden recording, closing 7, 1440** | `2658:222` | Whole Home approved 2026-12-30 |
-| Home with the first place block, 1440 `2826:804`, 768 `2826:1335`, 390 `2826:1855` | see left | Proposed 2026-12-31 |
+| **Home with the first place block (current), 1440 / 768 / 390** | `2826:804` `2826:1335` `2826:1855` | Approved 2026-12-31. Same Home as v4 plus the block, with the Experience rows of the site |
 | **Hero v2.1 · Mink'a / Viora / Tranqui, 1440** | `2662:292` `2662:244` `2662:340` | Approved 2026-12-30 |
 | Closing 6 · drawn Contact, quiet footer, 1440 | `2654:222` | Split approved; the drawing did not convince (2026-12-30) |
 | Home v4 · 390 | `2694:331` | Approved 2026-12-30 |
