@@ -1,10 +1,9 @@
 ---
 import { navTargets } from '../../lib/nav';
-import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/sections/Hero.astro';
-import Values from '../../components/sections/Values.astro';
 import SelectedWork from '../../components/sections/SelectedWork.astro';
+import WhatYouGet from '../../components/sections/WhatYouGet.astro';
 import Experience from '../../components/sections/Experience.astro';
 import Notes from '../../components/sections/Notes.astro';
 import AboutBand from '../../components/sections/AboutBand.astro';
@@ -26,8 +25,6 @@ import {
 import { OWNER_NAME } from '../../lib/consts';
 import { buildSeo, jsonLdGraph, personNode, profilePageNode, websiteNode } from '../../lib/seo';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
-// Placeholder for the Garden screenshot until the real entry lands (task 8.1).
-import gardenPlaceholder from '../../content/projects/inspiration-garden/cover.png';
 import { profilePortraitUrl } from '../../lib/profile';
 
 interface Props {
@@ -84,8 +81,6 @@ function wallProject(slug: string) {
   return { name: entry.data.title, line: entry.data.description };
 }
 
-const gardenImage = await getImage({ src: gardenPlaceholder, width: 752 });
-
 const seo = buildSeo({
   title: t.meta.homeTitle,
   description: t.meta.homeDescription,
@@ -119,12 +114,7 @@ const personSchema = jsonLdGraph([
     count={allProjects.length - (homeProjects.length - cards.length)}
     allProjectsHref={workPath}
   />
-  <Values
-    copy={copy.values}
-    insideCopy={t.home.inside.values}
-    gardenHref={entryPath('projects', lang, 'inspiration-garden')}
-    gardenImage={{ src: gardenImage.src, alt: '' }}
-  />
+  <WhatYouGet strings={t.home.values} gardenHref={entryPath('projects', lang, 'inspiration-garden')} />
   <Experience
     lang={lang}
     marker={copy.experience.marker}

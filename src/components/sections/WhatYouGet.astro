@@ -1,0 +1,193 @@
+---
+/*
+ * What you get (Figma 2658:320 at 1440, 2700:421 at 768, 2694:537 at 390). The live Inspiration Garden moves
+ * behind the section: full bleed on desktop, a window above its own proof on smaller screens. Each value opens
+ * to say how it is done; the page arrives with the first one open, as on the boards.
+ */
+import { getImage } from 'astro:assets';
+import type { Dictionary } from '../../lib/i18n';
+import Button from '../ui/Button.astro';
+import PauseButton from '../ui/PauseButton.astro';
+import TextLink from '../ui/TextLink.astro';
+import stillWide from '../../assets/garden/still-wide.jpg';
+import stillSmall from '../../assets/garden/still-small.jpg';
+import wideAv1 from '../../assets/garden/recording-wide.av1.mp4';
+import wideH264 from '../../assets/garden/recording-wide.h264.mp4';
+import smallAv1 from '../../assets/garden/recording-small.av1.mp4';
+import smallH264 from '../../assets/garden/recording-small.h264.mp4';
+
+interface Props {
+  strings: Dictionary['home']['values'];
+  /** The Garden case study. */
+  gardenHref: string;
+}
+const { strings, gardenHref } = Astro.props;
+
+const wide = await getImage({ src: stillWide, format: 'webp', quality: 62 });
+const small = await getImage({ src: stillSmall, format: 'webp', width: 800, quality: 62 });
+const wideScreen = '(min-width: 75rem)';
+const av1 = 'video/mp4; codecs="av01.0.08M.08"';
+---
+<section class="values" data-surface="dark" aria-labelledby="values-heading">
+  <div class="container content">
+    <header>
+      <p class="marker" data-reveal="text">{strings.marker}</p>
+      <h2 id="values-heading" data-reveal="text">{strings.headline.map((phrase, i) => <>{i > 0 && ' '}<span class="phrase">{phrase}</span></>)}</h2>
+      <p class="sub" data-reveal="text">{strings.sub}</p>
+    </header>
+    <div class="columns">
+      <ul class="rows" role="list" data-rows data-reveal-children>
+        {strings.rows.map((row, i) => (
+          <li data-row data-open={i === 0 ? '' : undefined}>
+            <h3>{row.title}</h3>
+            <div class="means">
+              <p>{row.description}</p>
+              <Button class="toggle" type="button" variant="outline" label={strings.open} data-row-toggle aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`value-${i + 1}`}>
+                <span class="when-closed">{strings.open}</span><span class="when-open">{strings.close}</span><span class="visually-hidden">: {row.title}</span>
+              </Button>
+            </div>
+            <div class="panel" id={`value-${i + 1}`} data-row-panel>
+              <div class="clip">
+                <div class="practice">
+                  <div>
+                    <p class="label">{strings.open}</p>
+                    <h4>{row.practice}</h4>
+                  </div>
+                  <p>{row.detail}</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="proof">
+        <div class="recording" data-recording>
+          <picture>
+            <source media={wideScreen} srcset={wide.src} width="1440" height="1200" />
+            <img src={small.src} alt="" width="800" height="600" loading="lazy" decoding="async" />
+          </picture>
+          <video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
+          <template>
+            <source media={wideScreen} src={wideAv1} type={av1} />
+            <source media={wideScreen} src={wideH264} type="video/mp4" />
+            <source src={smallAv1} type={av1} />
+            <source src={smallH264} type="video/mp4" />
+          </template>
+          <PauseButton class="pause" pause={strings.pause} play={strings.play} data-recording-pause />
+        </div>
+        <div class="proof-body" data-reveal>
+          <p class="marker">{strings.proof}</p>
+          <h3>{strings.gardenTitle}</h3>
+          <p>{strings.gardenDescription}</p>
+          <dl>
+            {strings.facts.map((fact) => <div><dt>{fact.figure}</dt><dd>{fact.description}</dd></div>)}
+          </dl>
+          <TextLink href={gardenHref} label={strings.gardenLink} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { startRecording, startRows } from './what-you-get/client';
+
+  const rows = document.querySelector<HTMLElement>('[data-rows]');
+  if (rows) startRows(rows);
+  const recording = document.querySelector<HTMLElement>('[data-recording]');
+  if (recording) startRecording(recording);
+</script>
+<style>
+  /* The Garden's own night violet, and its lilac as the accent. */
+  .values {
+    --ground: var(--veil-garden);
+    --accent: var(--flower-lilac-light);
+    --rule: rgb(255 255 255 / 0.28);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--section-pad);
+    background: var(--ground);
+    color: var(--color-text);
+  }
+  h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
+  h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; color: var(--color-heading); }
+  h3 { font-size: 1.5rem; line-height: 1.2; }
+  .marker { font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--accent); }
+  /* A line breaks between phrases, and inside one only when it does not fit; balance would move the boards' breaks. */
+  h2 { margin-top: 0.625rem; font-size: 2.5rem; line-height: 1.1; text-wrap: wrap; }
+  .phrase { display: inline-block; }
+  .sub { max-width: 40rem; margin-top: 0.625rem; }
+
+  .rows { margin-top: 2rem; list-style: none; }
+  .rows > li { display: grid; gap: var(--space-sm); padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+  .means { display: grid; justify-items: start; gap: var(--space-lg); }
+  .rows > li:not([data-open]) .when-open, .rows > li[data-open] .when-closed { display: none; }
+
+  .panel { display: grid; grid-template-rows: 0fr; margin-top: calc(-1 * var(--space-sm)); visibility: hidden; transition: grid-template-rows 320ms var(--ease-out), visibility 0s 320ms; }
+  .rows > li[data-open] .panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 320ms var(--ease-out), visibility 0s; }
+  .clip { min-height: 0; overflow: hidden; }
+  .practice { display: grid; gap: var(--space-sm); margin-top: var(--space-xl); padding: var(--space-lg); border-radius: var(--radius-lg); background: rgb(255 255 255 / 0.1); font-size: var(--font-size-small); }
+  .label { font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--accent); }
+  h4 { margin-top: var(--space-xs); font-size: 1.375rem; line-height: 1.25; }
+
+  /* Below desktop the recording is a window that opens above the proof and closes under its first lines. */
+  .proof { --window: 24.375rem; position: relative; padding-top: 13.75rem; }
+  .recording { position: absolute; inset: 0 calc(-1 * var(--gutter)) auto; height: var(--window); }
+  .recording :is(img, video) { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; object-position: right top; }
+  .recording video { opacity: 0; transition: opacity 240ms ease; }
+  .recording video[data-started] { opacity: 1; }
+  .recording::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(var(--ground), color-mix(in srgb, var(--ground) 25%, transparent) 18%, color-mix(in srgb, var(--ground) 20%, transparent) 36%, color-mix(in srgb, var(--ground) 96%, transparent) 54%, var(--ground));
+  }
+  .recording :global(.pause) { --pause-ground: color-mix(in srgb, var(--ground) 80%, transparent); position: absolute; top: 1.5rem; right: var(--gutter); }
+  .proof-body { display: grid; justify-items: start; gap: var(--space-md); padding-bottom: 2rem; font-size: var(--font-size-small); }
+  dl { justify-self: stretch; display: grid; grid-template-columns: minmax(7rem, auto) minmax(0, 1fr); }
+  dl > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding-block: var(--space-sm); border-top: 1px solid var(--rule); }
+  dt { padding-right: var(--space-sm); font: 600 1.375rem/1.25 var(--font-display); letter-spacing: -0.02em; color: var(--accent); }
+  .proof-body :global(.text-link-label) { text-decoration-color: currentColor; }
+
+  @media (min-width: 48rem) {
+    h2 { font-size: 3rem; }
+    h3 { font-size: 1.625rem; }
+    .rows { margin-top: 3.5rem; }
+    .rows > li { grid-template-columns: minmax(0, 0.777fr) minmax(0, 1fr); column-gap: 2rem; padding-block: 2rem; }
+    .panel { grid-column: 1 / -1; }
+    .practice { grid-template-columns: minmax(0, 0.777fr) minmax(0, 1fr); column-gap: 2rem; padding: var(--space-xl) 1.75rem; }
+    .proof { --window: 32rem; padding-top: 18.75rem; }
+    .recording :global(.pause) { top: 2rem; }
+  }
+
+  @media (min-width: 75rem) {
+    h2 { max-width: min(51.25rem, 57vw); }
+    .columns { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; align-items: end; gap: var(--space-4xl); margin-top: 3.5rem; }
+    .rows { margin: 0; }
+    .rows > li, .practice { grid-template-columns: minmax(0, 0.87fr) minmax(0, 1fr); }
+    /* The section, not the proof, holds the recording now. It keeps the shape of the video and hangs from the
+       top, so opening a row makes the section longer without moving what is behind it. */
+    .proof { position: static; padding: 0; }
+    .recording { inset: 0 0 auto; height: auto; aspect-ratio: 6 / 5; }
+    .recording::after {
+      background:
+        /* Closed from the middle down, whatever the section's height: a stranger's portrait passes there. */
+        linear-gradient(transparent 42%, color-mix(in srgb, var(--ground) 90%, transparent) 57%, var(--ground)),
+        linear-gradient(90deg, color-mix(in srgb, var(--ground) 95%, transparent) 60%, color-mix(in srgb, var(--ground) 55%, transparent) 70%, color-mix(in srgb, var(--ground) 12%, transparent) 82%, color-mix(in srgb, var(--ground) 5%, transparent));
+    }
+    .recording :global(.pause) { top: 4rem; right: max(var(--gutter), (100% - var(--content-max)) / 2); }
+    .proof-body { position: relative; }
+    /* Grows with the proof, so a longer text in another language never lands on a bright screenshot. */
+    .proof-body::before { content: ''; position: absolute; inset: -14rem -100vw calc(-1 * var(--section-pad)); z-index: -1; background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 90%, transparent) 12.5rem, color-mix(in srgb, var(--ground) 96%, transparent)); }
+  }
+
+  /* Without JavaScript nothing opens or plays: every row is open and the frame is still. */
+  @media (scripting: none) {
+    .panel { grid-template-rows: 1fr; visibility: visible; }
+    .means :global(.toggle), .recording :global(.pause) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel, .rows > li[data-open] .panel, .recording video { transition: none; }
+  }
+</style>

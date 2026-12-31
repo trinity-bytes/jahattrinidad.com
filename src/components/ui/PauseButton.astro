@@ -1,0 +1,40 @@
+---
+/* Pauses and plays something that moves by itself (WCAG 2.2.2). The script beside it switches the state. */
+type Props = {
+  /** Accessible names of the two states. */
+  pause: string;
+  play: string;
+} & Omit<astroHTML.JSX.ButtonHTMLAttributes, 'type' | 'aria-label'>;
+
+const { pause, play, class: className, ...attrs } = Astro.props;
+---
+<button {...attrs} class:list={['pause-button', className]} type="button" data-pause={pause} data-play={play} aria-label={pause}>
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="stop" d="M2 1h4v14H2zM10 1h4v14h-4z" /><path class="play" d="M4 1l10 7-10 7z" /></svg>
+</button>
+
+<style>
+  .pause-button {
+    --pause-ground: transparent;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--pause-ground);
+    color: inherit;
+    cursor: pointer;
+    transition: background-color var(--dur-press) var(--ease-out), scale var(--dur-press) var(--ease-out);
+  }
+  svg { fill: currentColor; }
+  .play, .pause-button[data-paused] .stop { display: none; }
+  .pause-button[data-paused] .play { display: block; }
+  .pause-button:active { scale: 0.97; }
+  @media (hover: hover) and (pointer: fine) {
+    .pause-button:hover { background: color-mix(in srgb, currentColor 12%, var(--pause-ground)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pause-button { transition: none; }
+  }
+</style>

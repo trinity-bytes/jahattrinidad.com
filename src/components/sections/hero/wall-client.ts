@@ -7,6 +7,7 @@ import {
   WALL, colorBlend, hexChannels, mixAccent, panelAt, releaseTarget, shortestTurn, springStep, toOklch, wrap,
   type Motion, type WallGeometry,
 } from '../../../lib/wall';
+import { setPauseButton } from '../../ui/pause-button';
 import { createWallRenderer, type WallRenderer, type WallTexture } from './wall-renderer';
 
 /** Serialized by Hero.astro into `data-projects`. */
@@ -123,8 +124,7 @@ export function startWall(hero: HTMLElement): void {
 
   function setPaused(value: boolean) {
     paused = value;
-    pauseButton.toggleAttribute('data-paused', value);
-    pauseButton.setAttribute('aria-label', (value ? pauseButton.dataset.play : pauseButton.dataset.pause) ?? '');
+    setPauseButton(pauseButton, value);
   }
 
   let last = 0;

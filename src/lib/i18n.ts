@@ -19,21 +19,6 @@ interface InsideLowerCopy {
 }
 
 interface HomeLensCopy {
-  values: {
-    marker: string;
-    /** Phrases of the heading: a line breaks between them, and inside one only when it does not fit. */
-    headline: string[];
-    sub: string;
-    valueLabel: string;
-    teamLabel: string;
-    proofLabel: string;
-    /** `title` is a list of phrases, like `headline`. */
-    rows: { title: string[]; description: string }[];
-    gardenTitle: string;
-    gardenDescription: string;
-    facts: { figure: string; description: string }[];
-    gardenLink: string;
-  };
   work: {
     marker: string;
     seeAll: (count: number) => string;
@@ -118,12 +103,29 @@ export interface Dictionary {
       opened: (project: string) => string;
       rows: { stack: string; owned: string; decision: string };
     };
+    /** What you get, over the recording of the Garden (Figma 2658:320). */
+    values: {
+      marker: string;
+      /** Phrases: a line breaks between them. */
+      headline: string[];
+      sub: string;
+      /** Button of a closed row; also the label of what it opens. */
+      open: string;
+      close: string;
+      rows: { title: string; description: string; practice: string; detail: string }[];
+      proof: string;
+      gardenTitle: string;
+      gardenDescription: string;
+      facts: { figure: string; description: string }[];
+      gardenLink: string;
+      pause: string;
+      play: string;
+    };
     notesHeadline: string;
     /** Band between Experience and Notes that links to the About page (approved 2026-11-27); same copy in both views. */
     about: { marker: string; heading: string; text: string; link: string };
     outside: HomeLensCopy;
-    inside: Omit<HomeLensCopy, 'values' | 'work' | 'experience' | 'notes'> & {
-      values: HomeLensCopy['values'] & { notesLabel: string; annotations: { source: InsideNote } };
+    inside: Omit<HomeLensCopy, 'work' | 'experience' | 'notes'> & {
       work: HomeLensCopy['work'] & {
         headline: string;
         /** Labels of the Inside card rows; the row text is project content. */
@@ -356,6 +358,29 @@ export const en: Dictionary = {
       opened: (project) => `${project}, opened up`,
       rows: { stack: 'Stack', owned: 'What I owned', decision: 'Key decision' },
     },
+    values: {
+      marker: 'What you get',
+      headline: ['Faster launches.', 'Fewer handoffs.', 'Nothing rebuilt.'],
+      sub: 'What your team gets from one person who designs and builds. Each point is proven on a product I shipped.',
+      open: 'How I do it',
+      close: 'Close it',
+      rows: [
+        { title: 'Ideas into working products, fast.', description: 'I take something from a rough idea to a product people can use — without waiting on a separate designer and developer.', practice: 'A working slice in the first week.', detail: 'A deployable first version early, then small tagged releases on top of it, instead of a long build nobody sees.' },
+        { title: 'A bridge between design and engineering.', description: 'I speak both languages: designs your engineers can build, and code your designers recognize as theirs.', practice: 'Small, versioned releases.', detail: 'Interface and performance work ship as small tagged versions, many in a single day, never one big drop.' },
+        { title: 'Built to grow, not to be redone.', description: 'I plan for what comes next, so new features plug into what exists instead of starting over.', practice: 'Extend the foundation, never fork it.', detail: 'New features land on the same Worker API, so the first version is never thrown away.' },
+      ],
+      proof: 'Proof',
+      gardenTitle: 'Inspiration Garden',
+      gardenDescription: 'A tool for saving the design references, tools, libraries, articles and tutorials I find on the web. Designed, built and launched by me.',
+      facts: [
+        { figure: '7 days', description: 'first commit to first release' },
+        { figure: '1 person', description: 'product, design and code' },
+        { figure: '1 week', description: 'from launch to new features' },
+      ],
+      gardenLink: 'Read how the Garden was built',
+      pause: 'Pause the background video',
+      play: 'Play the background video',
+    },
     notesHeadline: 'Notes on building things',
     about: {
       marker: '05 — ABOUT',
@@ -365,27 +390,6 @@ export const en: Dictionary = {
     },
     // Markers and non-draft-copy text follow the Home boards 2191:86 and 2191:503.
     outside: {
-      values: {
-        marker: '02 — WHAT YOU GET',
-        headline: ['Faster launches.', 'Fewer handoffs.', 'Nothing rebuilt.'],
-        sub: 'What your team gets from one person who designs and builds. Each point is proven on a product I shipped.',
-        valueLabel: 'The value',
-        teamLabel: 'What it means for your team',
-        proofLabel: 'Proof · Inspiration Garden',
-        rows: [
-          { title: ['Ideas into working products, fast.'], description: 'I take something from a rough idea to a product people can use — without waiting on a separate designer and developer.' },
-          { title: ['A bridge between design', 'and engineering.'], description: 'I speak both languages: designs your engineers can build, and code your designers recognize as theirs.' },
-          { title: ['Built to grow,', 'not to be redone.'], description: 'I plan for what comes next, so new features plug into what exists instead of starting over.' },
-        ],
-        gardenTitle: 'Inspiration Garden',
-        gardenDescription: 'A tool for saving the design references, tools, libraries, articles and tutorials I find on the web. Designed, built and launched by me.',
-        facts: [
-          { figure: '7 days', description: 'first commit to first release' },
-          { figure: '1 person', description: 'product, design and code' },
-          { figure: '1 week', description: 'from launch to new features' },
-        ],
-        gardenLink: 'Read how the Garden was built',
-      },
       work: {
         marker: '03 — SELECTED WORK',
         seeAll: (count) => `See all projects · ${count}`,
@@ -400,32 +404,6 @@ export const en: Dictionary = {
       },
     },
     inside: {
-      values: {
-        marker: '02 — WHAT YOU GET · HOW IT WAS BUILT',
-        headline: ['How each promise', 'was built.'],
-        sub: 'Every number below comes from the Garden’s repository: its releases and the services it runs on.',
-        valueLabel: 'The practice',
-        teamLabel: 'How I work',
-        proofLabel: 'How the proof was built · Inspiration Garden',
-        rows: [
-          { title: ['A working slice in the first week.'], description: 'A deployable first version early, then small tagged releases on top of it, instead of a long build nobody sees.' },
-          { title: ['Small, versioned releases.'], description: 'Interface and performance work ship as small tagged versions, many in a single day, never one big drop.' },
-          { title: ['Extend the foundation,', 'never fork it.'], description: 'New features land on the same Worker API, so the first version is never thrown away.' },
-        ],
-        gardenTitle: 'Inspiration Garden',
-        // Approved copy: docs/draft-copy.md, "Values proof".
-        gardenDescription: 'A pnpm monorepo: a Cloudflare Worker API and a static front end. 33 releases so far, from v0.1.0 to v1.2.1.',
-        facts: [
-          { figure: '7 days', description: 'to v0.1.0, tagged on day 7' },
-          { figure: '10 releases', description: 'tagged on Oct 29' },
-          { figure: '1 week', description: 'to tags + search, same API' },
-        ],
-        gardenLink: 'Read the Garden’s build log',
-        notesLabel: 'Values notes',
-        annotations: {
-          source: { title: '[source · git tags]', note: 'counted from the repo, not estimated' },
-        },
-      },
       work: {
         marker: '03 — SELECTED WORK · HOW IT’S MADE',
         headline: 'How each one is made',
