@@ -90,8 +90,15 @@ const skills = entries
   }
   @media (min-width: 64.0625rem) {
     .columns { grid-template-columns: 26.25rem minmax(0, 1fr); gap: var(--space-4xl); }
-    /* Shorter than the list beside it, so it keeps the reader company. */
-    .side { position: sticky; top: 7.5rem; }
+    /* It stays while the list beside it scrolls. `align-self` gives it its own height: stretched to the row it
+       would have no room to stick. */
+    .side { align-self: start; position: sticky; top: 7.5rem; }
     .sub { max-width: 22.5rem; }
+  }
+  /* Short windows (small laptops): tighter, so all of it fits under the nav while it stays. */
+  @media (min-width: 64.0625rem) and (max-height: 52rem) {
+    .side { top: 5.75rem; gap: var(--space-xl); }
+    h2 { font-size: 2.5rem; }
+    .skill { padding-block: var(--space-sm); }
   }
 </style>
