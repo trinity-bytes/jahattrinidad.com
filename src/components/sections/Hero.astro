@@ -89,9 +89,10 @@ const [first] = wall;
 </section>
 <script>
   import { startWall } from './hero/wall-client';
+  import { playHomeIntro } from './hero/intro-client';
 
   const hero = document.querySelector<HTMLElement>('[data-hero][data-projects]');
-  if (hero) startWall(hero);
+  if (hero) void playHomeIntro(hero, startWall(hero));
 </script>
 <style>
   /* Accent and ground belong to the active project; the client mixes them while the wall turns. */

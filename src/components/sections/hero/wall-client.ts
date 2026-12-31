@@ -28,7 +28,8 @@ const find = <T extends Element>(root: ParentNode, selector: string): T => {
   return element;
 };
 
-export function startWall(hero: HTMLElement): void {
+/** Settles when the wall, or the still screen in its place, can be seen. */
+export function startWall(hero: HTMLElement): Promise<void> {
   const canvas = find<HTMLCanvasElement>(hero, '[data-wall-canvas]');
   const stage = find<HTMLElement>(hero, '[data-wall-stage]');
   const portrait = find<HTMLElement>(hero, '[data-wall-portrait]');
@@ -223,5 +224,5 @@ export function startWall(hero: HTMLElement): void {
   canvas.addEventListener('webglcontextrestored', () => { useWall(false).catch(useStill); });
 
   setPaused(paused);
-  useWall(true).catch(useStill);
+  return useWall(true).catch(useStill);
 }

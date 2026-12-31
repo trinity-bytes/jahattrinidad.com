@@ -12,6 +12,7 @@ import { collectionPath } from '../lib/paths';
 import type { SeoResult } from '../lib/seo';
 import { localeRedirectScript } from '../lib/locale-redirect';
 import { pageTransitionScript } from '../lib/page-transition';
+import { homeIntroScript } from '../lib/home-intro';
 
 export interface Props {
   lang: Locale;
@@ -24,11 +25,13 @@ export interface Props {
   contactOnPage?: boolean;
   /** The page opens with a dark photo, so the nav floats over it in white. */
   navOverDark?: boolean;
+  /** The Home: a fresh load opens in a circle (lib/home-intro.ts). */
+  homeIntro?: boolean;
   /** The Home's schema.org graph; every other page carries its own in `seo.jsonLd`. */
   jsonLd?: string;
 }
 
-const { lang, seo, nav = true, profileLinks = [], contactOnPage = false, navOverDark = false, jsonLd } = Astro.props;
+const { lang, seo, nav = true, profileLinks = [], contactOnPage = false, navOverDark = false, homeIntro = false, jsonLd } = Astro.props;
 const t = getDictionary(lang);
 const structuredData = jsonLd ?? seo.jsonLd;
 
@@ -62,6 +65,7 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
     <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <script is:inline set:html={localeScript} />
     <script is:inline set:html={pageTransitionScript()} />
+    {homeIntro && <script is:inline set:html={homeIntroScript()} />}
     <meta name="google" content="notranslate" />
     <Font cssVariable="--font-epilogue" />
     <Font cssVariable="--font-hanken" />
@@ -136,4 +140,7 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
   :root[data-page-reveal]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
   /* Going back, the page being left closes into the link over the page it returns to. */
   :root[data-page-reveal='shrink']::view-transition-old(root) { z-index: 1; }
+  /* The Home before its load intro: covered with the page's own ground, not hidden, so everything under it
+     loads and paints as usual. */
+  :root[data-home-intro] body::before { content: ''; position: fixed; inset: 0; z-index: 100; background: var(--color-bg); }
 </style>

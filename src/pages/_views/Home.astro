@@ -100,7 +100,7 @@ const personSchema = jsonLdGraph([
 ]);
 ---
 
-<Base lang={lang} seo={seo} jsonLd={personSchema} navOverDark profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
+<Base lang={lang} seo={seo} jsonLd={personSchema} navOverDark homeIntro profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
   <Hero strings={t.home.hero} workHref={workSection} projects={{ minka: wallProject('minka'), viora: wallProject('viora'), tranqui: wallProject('tranqui') }} />
   <GlowTransition direction="rise" />
   <SelectedWork
