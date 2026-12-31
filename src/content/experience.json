@@ -134,7 +134,6 @@
     "organisation": "Coverage fixture",
     "start": "2026",
     "description": "Sets the optional experience fields that no real entry uses. Never listed.",
-    "tools": ["Fixture"],
     "order": 999
   },
   {

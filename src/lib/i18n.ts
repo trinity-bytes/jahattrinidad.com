@@ -7,13 +7,6 @@ import type { ChatCopy } from './chat/script';
 import { es } from './dictionaries/es';
 import { pt } from './dictionaries/pt';
 
-interface HomeLensCopy {
-  work: {
-    marker: string;
-    seeAll: (count: number) => string;
-  };
-}
-
 export interface Dictionary {
   meta: {
     /** Alt text of the site-wide social preview image (og:image:alt). */
@@ -42,7 +35,6 @@ export interface Dictionary {
   nav: {
     home: string;
     brand: string;
-    brandInside: string;
     navigation: string;
     skipToContent: string;
     links: string;
@@ -107,14 +99,6 @@ export interface Dictionary {
     experience: { marker: string; headline: string; sub: string };
     /** Card that links to the About page (Figma 2658:505). */
     about: { marker: string; heading: string; text: string; link: string; photosAlt: string };
-    outside: HomeLensCopy;
-    inside: Omit<HomeLensCopy, 'work'> & {
-      work: HomeLensCopy['work'] & {
-        headline: string;
-        /** Labels of the Inside card rows; the row text is project content. */
-        rowLabels: { stack: string; owned: string; decision: string };
-      };
-    };
   };
   work: {
     eyebrow: string;
@@ -212,13 +196,6 @@ export interface Dictionary {
     languagesLabel: string;
     languages: { name: string; level: string }[];
   };
-  lens: {
-    lookInside: string;
-    backOutside: string;
-    escapeKey: string;
-    insideAnnouncement: string;
-    outsideAnnouncement: string;
-  };
   contact: {
     marker: string;
     headline: string;
@@ -301,7 +278,6 @@ export const en: Dictionary = {
   nav: {
     home: 'Home',
     brand: 'Jahat Trinidad',
-    brandInside: '@trinitybytes',
     navigation: 'Main navigation',
     skipToContent: 'Skip to content',
     links: 'Links',
@@ -383,20 +359,6 @@ export const en: Dictionary = {
       photosAlt: 'Two photos that join into one: hands forming a heart around a waterfall in the forest.',
     },
     // Markers and non-draft-copy text follow the Home boards 2191:86 and 2191:503.
-    outside: {
-      work: {
-        marker: '03 — SELECTED WORK',
-        seeAll: (count) => `See all projects · ${count}`,
-      },
-    },
-    inside: {
-      work: {
-        marker: '03 — SELECTED WORK · HOW IT’S MADE',
-        headline: 'How each one is made',
-        seeAll: (count) => `See all projects · ${count}`,
-        rowLabels: { stack: 'Stack', owned: 'What I owned', decision: 'Key decision' },
-      },
-    },
   },
   // Work board 2239:17 (hero copy is the board's approved draft).
   work: {
@@ -517,14 +479,6 @@ export const en: Dictionary = {
       { name: 'English', level: 'Advanced · EF SET C2' },
       { name: 'Portuguese', level: 'Basic · A2' },
     ],
-  },
-  // Pointer hint: lens component 2168:10. Remaining text: implementation design §2.
-  lens: {
-    lookInside: 'Look inside',
-    backOutside: 'Back outside',
-    escapeKey: 'Esc',
-    insideAnnouncement: 'Inside view: how each part is built',
-    outsideAnnouncement: 'Outside view',
   },
   // Closing 7 (Figma 2685:310), approved 2026-12-30.
   contact: {

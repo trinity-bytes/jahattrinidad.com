@@ -84,11 +84,14 @@ This function only resolves against the `color-scheme` set on the element,
 so deleting that declaration silently breaks every color token — no build
 error, no lint warning, just colors that stop switching.
 
-The lens is the only source of truth for the scheme, not the OS: `:root`
-sets `color-scheme: light` (Outside) and `:root[data-lens="inside"]` sets
-`color-scheme: dark` (Inside). Do not reintroduce `light dark` or a
-`[data-theme]` hook. If you ever touch `:root` in `tokens.css`, confirm both
-declarations survive.
+The page is light and only some surfaces are dark (hero, Contact, the forest
+card, code blocks); the OS setting plays no part. `:root` sets
+`color-scheme: light` and `[data-surface="dark"]` sets `color-scheme: dark`
+for everything inside it. Do not reintroduce `light dark`, a `[data-theme]`
+hook, or the retired Outside / Inside lens (O8 in
+`openspec/changes/oxapampa-direction/proposal.md`): technical details open in
+place with a visible button. If you ever touch `:root` in `tokens.css`,
+confirm both declarations survive.
 
 ## `lang` is a required parameter in `src/lib/content.ts`
 
@@ -140,19 +143,26 @@ is content, and the `lang` field on the entry already carries it.
 
 ## Visual design lives in Figma
 
-The visual design is in progress and is recorded in
-`openspec/changes/portfolio-visual-design/`. Read it before any design,
-brand, copy, image or UI task:
+The current direction is **Oxapampa**: the owner's own photos of the cloud
+forest and a Home that opens with a wall of finished work. Read
+`openspec/changes/oxapampa-direction/proposal.md` (decisions O1 onwards) before
+any design, brand, copy, image or UI task; the code plan and its state are in
+`odd/tasks/oxapampa-redesign.md`. The approved boards of Home and About are on
+the Figma page "Proposal · Oxapampa" (`2628:14`). The other pages still follow
+the earlier boards described below until they are redrawn.
+
+The earlier visual design is recorded in
+`openspec/changes/portfolio-visual-design/`; where both speak, Oxapampa wins:
 
 - `proposal.md` — decisions with the rejected alternatives, and the open
   questions. Start here.
-- `design.md` — palette, type, the Outside/Inside model, the hero layer
-  composition, and the Figma node map.
+- `design.md` — palette, type, the retired Outside/Inside model, the hero
+  layer composition, and the Figma node map.
 - `assets.md` — hero image files and the prompts that generated them.
 - `tasks.md` — what is done and what is next.
 
-The approved design is now the three `Proposed · …` pages (Home, Work &
-projects, Notes & links), approved by the owner on 2026-11-25 and built
+For the pages Oxapampa has not redrawn, the approved design is the
+`Proposed · …` pages (Work & projects, Notes & links), approved by the owner on 2026-11-25 and built
 from the components on the `Design system` page. `Proposed · About` (boards
 1440 and 390, no tablet or Inside) was approved on 2026-11-27; its plan is
 in `openspec/changes/discoverability/tasks.md`. The old v3.5 boards

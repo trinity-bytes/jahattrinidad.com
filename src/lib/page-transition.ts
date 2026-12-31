@@ -6,8 +6,7 @@
  *
  * Uses cross-document View Transitions (`@view-transition { navigation: auto }` in Base.astro), so
  * there is no client router: every page is still a plain document load. The new page opens in a
- * circle that grows from the point where the visitor clicked the link, with the lens switch's curve
- * (Lens.astro), so both reveals speak the same language. Going back plays it in reverse: the page
+ * circle that grows from the point where the visitor clicked the link. Going back plays it in reverse: the page
  * being left shrinks into the link that had led away from the previous one (owner: "considera poner
  * transiciones al volver a una pagina anterior"); going forward again grows from that link. A browser
  * without cross-document View Transitions, or reduced motion, just navigates; a navigation with no

@@ -39,9 +39,9 @@ const outside = [
   { label: labels.whatItDoes, value: data.whatItDoes },
 ].filter(({ value }) => value);
 const inside = [
-  { label: strings.rows.stack, value: data.insideStack ?? data.stack.join(', ') },
+  { label: strings.rows.stack, value: data.stackSummary ?? data.stack.join(', ') },
   { label: strings.rows.owned, value: data.myPart },
-  { label: strings.rows.decision, value: data.insideDecision },
+  { label: strings.rows.decision, value: data.keyDecision },
 ].filter(({ value }) => value);
 const insideId = `work-${slug}-inside`;
 ---

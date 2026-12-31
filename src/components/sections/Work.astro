@@ -17,14 +17,13 @@ interface WorkProject {
 
 interface Props {
   marker: string;
-  insideCopy: Dictionary['home']['inside']['work'];
   headline: string;
   labels: Pick<Dictionary['common'], 'problem' | 'whatItDoes' | 'myPart'> & Pick<Dictionary['work'], 'seeProject'>;
   /** The first project is the wide card; the next two are paired. */
   projects: WorkProject[];
 }
 
-const { marker, insideCopy, headline, labels, projects } = Astro.props;
+const { marker, headline, labels, projects } = Astro.props;
 const [featured, ...rest] = projects.filter((project) => !project.mirrored);
 const pair = rest.slice(0, 2);
 const remaining = [...rest.slice(2), ...projects.filter((project) => project.mirrored)];
@@ -35,12 +34,8 @@ const remaining = [...rest.slice(2), ...projects.filter((project) => project.mir
   <div class="container content">
     <header>
       <div>
-        <p class="marker" data-background-text data-reveal="text">
-          <span data-show="outside">{marker}</span><span data-show="inside">{insideCopy.marker}</span>
-        </p>
-        <h2 id="work-heading" data-background-text data-reveal="text">
-          <span data-show="outside">{headline}</span><span data-show="inside">{insideCopy.headline}</span>
-        </h2>
+        <p class="marker" data-background-text data-reveal="text">{marker}</p>
+        <h2 id="work-heading" data-background-text data-reveal="text">{headline}</h2>
       </div>
     </header>
     <div class="projects" data-reveal-children>
@@ -51,7 +46,6 @@ const remaining = [...rest.slice(2), ...projects.filter((project) => project.mir
         problem={featured.problem}
         whatItDoes={featured.whatItDoes}
         labels={labels}
-        insideLabels={insideCopy.rowLabels}
         featured
         pillAction
       />}
@@ -65,13 +59,12 @@ const remaining = [...rest.slice(2), ...projects.filter((project) => project.mir
               problem={project.problem}
               whatItDoes={project.whatItDoes}
               labels={labels}
-              insideLabels={insideCopy.rowLabels}
               pillAction
             />
           ))
         }
       </div>}
-      {remaining.map((project) => <ProjectCard project={project.data} href={project.href} meta={project.meta} problem={project.problem} whatItDoes={project.whatItDoes} labels={labels} insideLabels={insideCopy.rowLabels} featured mirrored pillAction />)}
+      {remaining.map((project) => <ProjectCard project={project.data} href={project.href} meta={project.meta} problem={project.problem} whatItDoes={project.whatItDoes} labels={labels} featured mirrored pillAction />)}
     </div>
   </div>
 </section>

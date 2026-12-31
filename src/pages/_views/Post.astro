@@ -216,7 +216,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
       const code = pre.querySelector('code');
       if (!code) continue;
       const wrapper = document.createElement('div'); wrapper.className = 'code-block';
-      // The block stays dark in the Outside lens, so focus rings inside it are the light green.
+      // The block is dark on a light page, so focus rings inside it are the light green.
       wrapper.dataset.surface = 'dark';
       const bar = document.createElement('div'); bar.className = 'code-bar';
       const label = document.createElement('span'); label.textContent = pre.dataset.title || prose.dataset.code || '';
@@ -267,7 +267,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
   .prose :global(h4) { font-size: var(--font-size-h4); line-height: 1.2; }
   /* In-page jumps land below the sticky nav (69px), at the same offset as the sticky contents. */
   .prose :global(:is(h2, h3, h4)) { scroll-margin-top: 6rem; }
-  /* Key phrases: the sun highlight (--color-highlight); it follows the lens and wraps line by line. */
+  /* Key phrases: the sun highlight (--color-highlight); it wraps line by line. */
   .prose :global(mark) { padding: 0.05em 0.2em; border-radius: var(--radius-sm); background: var(--color-highlight); color: var(--color-highlight-text); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .prose :global(:not(pre) > code) { color: var(--color-text-muted); font: 400 var(--font-size-caption)/1.6 var(--font-mono), monospace; }
 

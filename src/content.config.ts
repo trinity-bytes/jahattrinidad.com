@@ -31,8 +31,8 @@ const projects = defineCollection({
       kind: z.string().optional(), // card meta, e.g. 'University SaaS'
       problem: z.string().optional(), // one line for the card's "The problem"
       whatItDoes: z.string().optional(), // one line for the card's "What it does"
-      insideStack: z.string().optional(), // Inside card "Stack" line; falls back to `stack` joined
-      insideDecision: z.string().optional(), // Inside card "Key decision" line
+      stackSummary: z.string().optional(), // "Stack" row of the Home card; falls back to `stack` joined
+      keyDecision: z.string().optional(), // "Key decision" row of the Home card
       role: z.string().optional(),
       timeframe: z.string().optional(),
       constraints: z.array(z.string()).default([]), // short records; narrative in the body
@@ -200,7 +200,6 @@ const experience = defineCollection({
       end: z.string().optional(), // absent means "now"
       description: z.string(),
       tags: z.array(z.string()).default([]), // visible Outside tags
-      tools: z.array(z.string()).default([]), // Inside tags
       // The "what carries over to your team" item this role produced, if any.
       // `practice` completes "In how I build: …".
       carriesOver: z
