@@ -1,4 +1,4 @@
-/** Notes on the Home: the latest article is featured, and everything else is one list with the posts on other sites. */
+/** Notes, on the Home and on their page: the latest article is featured, and everything else is one list with the posts on other sites. */
 import type { ImageMetadata } from 'astro';
 import type { Locale } from './content';
 
@@ -13,6 +13,8 @@ export interface PublishedArticle {
   readingTime: number;
   href: string;
   cover?: ImageMetadata;
+  /** Small photo beside the title in the Notes list; the cover when the article has no other. */
+  thumb?: ImageMetadata;
 }
 export interface PublishedElsewhere {
   kind: 'external';
@@ -21,6 +23,7 @@ export interface PublishedElsewhere {
   url: string;
   date: Date;
   contentLang: Locale;
+  thumb?: ImageMetadata;
 }
 export interface Published {
   latest: PublishedArticle | undefined;
@@ -34,8 +37,8 @@ interface Dated {
 export function latestAndRest<A extends Dated, E extends Dated>(
   articles: A[],
   external: E[],
-  /** How many entries the list shows, without the featured one. */
-  limit: number
+  /** How many entries the list shows, without the featured one. All of them when left out. */
+  limit?: number
 ): { latest: A | undefined; rest: (A | E)[] } {
   const newestFirst = (a: Dated, b: Dated) => b.date.getTime() - a.date.getTime();
   const [latest, ...older] = [...articles].sort(newestFirst);

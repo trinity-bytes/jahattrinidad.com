@@ -150,16 +150,16 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     type: z.enum(['essay', 'tutorial']),
     canonicalUrl: z.url().optional(), // cross-post → suppresses alternates (D10)
-    // The post hero's own cover (Figma 2618:1890); without one the hero keeps the generic mist and hill.
-    cover: image().optional(),
+    cover: image().optional(), // beside the title of the post, and on its card when it is the latest
+    thumb: image().optional(), // 3:2 photo in the Notes list; falls back to the cover
     // NO readingTime — derived in lib/content.ts (D6)
   }),
 });
 
-// Posts published on other sites, picked by hand: the Home lists them beside the articles. No embeds, no network APIs.
+// Posts published on other sites, picked by hand: Notes lists them beside the articles. No embeds, no network APIs.
 const externalPosts = defineCollection({
   loader: file('src/content/external-posts.json'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     id: z.string(),
     source: z.enum(['linkedin']),
     url: z.url(),
@@ -167,6 +167,7 @@ const externalPosts = defineCollection({
     /** Language of the post itself. The title is ours, in the three locales. */
     contentLang: z.enum(LOCALES),
     title: z.object({ en: z.string(), es: z.string(), pt: z.string() }),
+    thumb: image().optional(), // 3:2 photo in the Notes list
   }),
 });
 

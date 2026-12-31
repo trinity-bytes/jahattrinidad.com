@@ -146,14 +146,11 @@ export interface Dictionary {
     sub: string;
     eyebrow: string;
     allNotes: string;
-    writingMarker: string;
     writingHeading: string;
     essay: string;
     tutorial: string;
-    elsewhereLatest: string;
     allWriting: string;
     rssFeed: string;
-    latest: string;
   };
   experience: {
     carriesOver: string;
@@ -400,17 +397,14 @@ export const en: Dictionary = {
     mistakesMarker: '04 — WHAT I GOT WRONG',
     growthMarker: '05 — HOW IT GREW',
   },
-  // Notes index board 2301:86; intro and sub are approved draft copy.
+  // Notes boards 2744:259, 2767:1399 and 2767:1611, approved on 2026-12-31.
   notes: {
     eyebrow: 'Notes · writing and elsewhere',
-    writingMarker: '01 — WRITING',
     writingHeading: 'Essays and tutorials',
     essay: 'Essay',
     tutorial: 'Tutorial',
-    elsewhereLatest: 'Elsewhere · Latest posts',
     allWriting: 'All writing',
     rssFeed: 'RSS feed',
-    latest: 'Latest',
     headline: 'What I learn while building, written down so it sticks.',
     sub: 'Essays on how I decide, and tutorials you can follow step by step.',
     allNotes: 'All notes',

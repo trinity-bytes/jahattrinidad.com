@@ -112,8 +112,8 @@ export async function listNotes(o: ListOptions): Promise<PostListItem[]> {
   return limited.map((entry) => ({ entry, readingTime: getReadingTime(entry) }));
 }
 
-/** The Home's Notes: the latest article, then up to `limit` other articles and posts on other sites, newest first. */
-export async function listPublished({ lang, limit }: { lang: Locale; limit: number }): Promise<Published> {
+/** The latest article, then up to `limit` other articles and posts on other sites, newest first (all without a limit). */
+export async function listPublished({ lang, limit }: { lang: Locale; limit?: number }): Promise<Published> {
   const articles = (await listNotes({ lang })).map(({ entry, readingTime }): PublishedArticle => ({
     kind: 'article',
     title: entry.data.title,
@@ -124,6 +124,7 @@ export async function listPublished({ lang, limit }: { lang: Locale; limit: numb
     readingTime,
     href: entryPath('posts', entry.data.lang, entrySlug(entry)),
     cover: entry.data.cover,
+    thumb: entry.data.thumb ?? entry.data.cover,
   }));
   const external = (await getCollection('externalPosts')).map(({ data }): PublishedElsewhere => ({
     kind: 'external',
@@ -132,6 +133,7 @@ export async function listPublished({ lang, limit }: { lang: Locale; limit: numb
     url: data.url,
     date: data.publishDate,
     contentLang: data.contentLang,
+    thumb: data.thumb,
   }));
   return latestAndRest(articles, external, limit);
 }

@@ -31,3 +31,8 @@ test('without articles there is no featured card and the list keeps the external
   assert.equal(latest, undefined);
   assert.deepEqual(titles(rest), ['award']);
 });
+
+test('the Notes page asks for no limit and gets the whole list', () => {
+  const many = ['01', '02', '03', '04', '05', '06', '07'].map((month) => article(month, `2026-${month}-01`));
+  assert.deepEqual(titles(latestAndRest(many, []).rest), ['06', '05', '04', '03', '02', '01']);
+});
