@@ -17,7 +17,7 @@ Check: screenshots of the nodes against the captures of the built site, `figma/b
 
 ## Tasks
 
-- [ ] T1 — Order of the file: pages renamed and sorted, approved sections renamed, share cards moved to Brand, discarded pieces archived (S4, S9). Route: parent
+- [x] T1 — Order of the file: pages renamed and sorted, approved sections renamed, share cards moved to Brand, discarded pieces archived (S4, S9). Route: parent
 - [ ] T2 — Design system and Brand pages (S2 to S9). Route: Codex in Herdr, reason: independent unit, asked for by the owner (S1)
 - [ ] T3 — Boards of Home, the hero states and About. Route: delegated, independent unit
 - [ ] T4 — Boards of Work and the project pages. Route: delegated, independent unit
@@ -54,3 +54,4 @@ When a board is correct, its name is `<Page> · <width> · approved 2026-12-31`,
 
 - **L1 (2026-12-31), owner:** "en realidad seria para actualizar todo el figma de una vez. apoyate de un subagente codex con herdr para que te ayude, y usa los subagentes que necesites"
 - 2026-12-31: state found. Variables match `tokens.css` (exception: `color/footer`, mist in Figma for the footer and ground in the code, which uses it only behind code blocks). The Oxapampa components cover only Home and About. The brand section holds share cards that the approved ones replace. Boards were never brought back in line with the code after T4 to T11.
+- 2026-12-31, T1 done: pages renamed and sorted, share cards `2779:832` on Brand, archive section `2785:832` with five discarded pieces. File version before the first write: `2439166602355378138`. T2 launched with Codex (Herdr agent `figma-sync`); T3, T4 and T5 with one subagent each.

@@ -149,8 +149,9 @@ forest and a Home that opens with a wall of finished work. Read
 any design, brand, copy, image or UI task; the code plan and its state are in
 `odd/tasks/oxapampa-redesign.md`. The approved boards of every page (Home,
 About, Work, project pages, Notes, articles and Links, at 1440, 768 and 390)
-are on the Figma page "Proposal · Oxapampa" (`2628:14`); their node ids are in
-the Figma map of `proposal.md`.
+are on the Figma page "Pages · Oxapampa" (`2628:14`); their node ids are in
+the Figma map of `proposal.md`. Components are on "Design system"
+(`2501:136`), share cards and banners on "Brand" (`2005:130`).
 
 The earlier visual design is recorded in
 `openspec/changes/portfolio-visual-design/`; where both speak, Oxapampa wins:
@@ -162,8 +163,9 @@ The earlier visual design is recorded in
 - `assets.md` — hero image files and the prompts that generated them.
 - `tasks.md` — what is done and what is next.
 
-The `Proposed · …` pages in Figma (Work & projects, Notes & links, About) are
-the design Oxapampa replaced: history, not a source for code. The boards
+The `Before Oxapampa · …` pages in Figma (Home, Work & projects, Notes &
+links, About; older records call them `Proposed · …`) are the design Oxapampa
+replaced: history, not a source for code. The boards
 before them (v3.5, Archive, `As built · …`) were deleted on 2026-11-27 and
 survive only in the file's version history, so node ids under `design.md` §6,
 in the audit reports and in the archived openspec records may point at nodes

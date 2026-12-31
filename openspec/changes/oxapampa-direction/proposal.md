@@ -2,7 +2,7 @@
 
 > Phase: design in Figma plus a standalone motion prototype. **No site code is authorized by this change yet.**
 > Session: 2026-12-28 / 29. Last updated: 2026-12-29.
-> Figma: file `gq6glEp9QrPOnEyYG9dldh`, page "Proposal · Oxapampa" `2628:14`.
+> Figma: file `gq6glEp9QrPOnEyYG9dldh`, page "Pages · Oxapampa" `2628:14` (called "Proposal · Oxapampa" until 2026-12-31).
 > Engram project `jahattrinidad.com`, topics `brand/spark-direction`, `brand/oxapampa-proposal`, `brand/hero-v2-navbar`, `brand/hero-v2-prototype`.
 
 Moves the brand from the generated golden-hour landscapes to the owner's own photos of Oxapampa, and turns the hero into a wall of finished work. How each idea appeared, and why the others died, is in `process.md`. What is left is in `tasks.md`.
@@ -105,6 +105,8 @@ The owner suggested merging both states and dropping the lens as the main way in
 - Cost: the full technical version of each section goes away. That depth moves to the case studies.
 
 ## Figma map
+
+Since 2026-12-31 the file is in this order: Brand `2005:130`, Design system `2501:136`, "Pages · Oxapampa" `2628:14`, a divider, the previous design in four pages "Before Oxapampa · Home / Work & projects / Notes & links / About" (they were called `Proposed · …`), and "Archive · Oxapampa (superseded)" `2702:510`. The approved share cards moved to Brand with the same node ids. What was not chosen on 2026-12-31 is in the archive, section `2785:832`: the About heroes `2750:472` and `2752:409`, the article card `2779:854`, and the two Open Graph drafts `2737:35` and `2737:44`. The update of the boards, components and brand pieces to the built site is tracked in `odd/tasks/figma-oxapampa-sync.md`. The paragraph below describes the file as it was on 2026-12-30.
 
 Since 2026-12-30 the page "Proposal · Oxapampa" (`2628:14`) holds only the current design, in four sections: Home, Home hero, About and Palette. The 18 superseded boards moved to the page "Archive · Oxapampa (superseded)" (`2702:510`) with the same node ids; nothing was deleted. Archived: `2628:15` `2628:125` `2630:63` `2630:111` `2630:159` `2630:207` `2633:156` `2639:292` `2641:534` `2643:594` `2649:222` `2649:271` `2649:382` `2649:439` `2653:222` `2654:222` `2674:310` `2679:310`.
 
