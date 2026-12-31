@@ -86,7 +86,7 @@ export const pt: Dictionary = {
     ],
     quote: 'O trabalho com marcas me ensinou sistemas; ensinar me ensinou a explicar; e gerenciar comunidades me ensinou a ouvir usuários. Uso os três sempre que crio.',
     workMarker: '03 — COMO TRABALHO',
-    workHeading: 'Passos curtos, publicados cedo e por escrito.',
+    workHeading: 'Avanço aos poucos, publico cedo e anoto o porquê.',
     principles: [
       { title: 'Design e código nas mesmas mãos', text: 'Projeto uma funcionalidade e a desenvolvo eu mesmo, assim nada se perde na passagem entre um e outro.' },
       { title: 'Algo funcionando, cedo', text: 'Primeiro coloco diante das pessoas uma versão simples que funcione, depois refino o que elas realmente usam.' },

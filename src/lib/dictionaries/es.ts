@@ -86,7 +86,7 @@ export const es: Dictionary = {
     ],
     quote: 'El trabajo de marca me enseñó sistemas; la docencia, a explicar; y gestionar comunidades, a escuchar a los usuarios. Uso las tres cosas cada vez que creo algo.',
     workMarker: '03 — CÓMO TRABAJO',
-    workHeading: 'Pasos cortos, publicados pronto y por escrito.',
+    workHeading: 'Avanzo de a poco, publico pronto y anoto el porqué.',
     principles: [
       { title: 'Diseño y código en las mismas manos', text: 'Diseño una funcionalidad y la desarrollo yo mismo, así nada se pierde en el traspaso entre una cosa y la otra.' },
       { title: 'Algo que funcione, pronto', text: 'Primero pongo frente a las personas una versión simple que funcione, y luego pulo lo que de verdad usan.' },
