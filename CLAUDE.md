@@ -147,9 +147,10 @@ The current direction is **Oxapampa**: the owner's own photos of the cloud
 forest and a Home that opens with a wall of finished work. Read
 `openspec/changes/oxapampa-direction/proposal.md` (decisions O1 onwards) before
 any design, brand, copy, image or UI task; the code plan and its state are in
-`odd/tasks/oxapampa-redesign.md`. The approved boards of Home and About are on
-the Figma page "Proposal · Oxapampa" (`2628:14`). The other pages still follow
-the earlier boards described below until they are redrawn.
+`odd/tasks/oxapampa-redesign.md`. The approved boards of every page (Home,
+About, Work, project pages, Notes, articles and Links, at 1440, 768 and 390)
+are on the Figma page "Proposal · Oxapampa" (`2628:14`); their node ids are in
+the Figma map of `proposal.md`.
 
 The earlier visual design is recorded in
 `openspec/changes/portfolio-visual-design/`; where both speak, Oxapampa wins:
@@ -161,20 +162,14 @@ The earlier visual design is recorded in
 - `assets.md` — hero image files and the prompts that generated them.
 - `tasks.md` — what is done and what is next.
 
-For the pages Oxapampa has not redrawn, the approved design is the
-`Proposed · …` pages (Work & projects, Notes & links), approved by the owner on 2026-11-25 and built
-from the components on the `Design system` page. `Proposed · About` (boards
-1440 and 390, no tablet or Inside) was approved on 2026-11-27; its plan is
-in `openspec/changes/discoverability/tasks.md`. The old v3.5 boards
-(pages Portfolio, Case study, Work, Writing) and the Archive page were
-deleted that day; they survive only in the file's version history
-("Before removing deprecated pages"), so node ids under `design.md` §6
-and the archived openspec records may point at nodes that no longer
-exist. The `As built · …` pages (the site at commit `5a0977a`) were
-deleted by the owner the same day; the audit reports still cite their
-node ids as evidence. Read the **design audit**
+The `Proposed · …` pages in Figma (Work & projects, Notes & links, About) are
+the design Oxapampa replaced: history, not a source for code. The boards
+before them (v3.5, Archive, `As built · …`) were deleted on 2026-11-27 and
+survive only in the file's version history, so node ids under `design.md` §6,
+in the audit reports and in the archived openspec records may point at nodes
+that no longer exist. Read the **design audit**
 (`openspec/changes/design-audit/`, start with `proposal.md`) before any
-audit, UI review, Figma sync or code task that implements the design.
+audit, UI review or Figma sync.
 
 Three rules follow from it, and they are the ones a session without
 context gets wrong:
@@ -186,9 +181,8 @@ Plex Mono) and, since 2026-11-26, the tokens of the Figma variables
 added in Figma first, with its WEB code syntax `var(--name)` matching the
 CSS name.
 
-**Code implements approved boards only.** The Proposed boards are approved,
-so the code phase is open: its plan and resume point are in
-`openspec/changes/design-audit/tasks.md`, "Phase 4 — Code". A design
+**Code implements approved boards only.** The Oxapampa boards are approved
+and in code; the resume point is `odd/tasks/oxapampa-redesign.md`. A design
 change that no approved board shows is proposed in the Figma file
 (`gq6glEp9QrPOnEyYG9dldh`) first, beside the current board, never over it,
 and waits for the owner's approval before any CSS or component code.

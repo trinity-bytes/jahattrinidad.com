@@ -31,7 +31,7 @@ The owner, verbatim: "no me termina de convencer" (yellow and warm tones); the i
 
 The owner's place, in the owner's photos: cloud forest, mist, cool light. The mist keeps the page light without making it warm.
 
-- **Would supersede** D1 (golden hour) and D5 (generated hero images) of `portfolio-visual-design` once the new Home is approved.
+- **Supersedes** D1 (golden hour) and D5 (generated hero images) of `portfolio-visual-design`.
 - **Rejected:** generated minimalist landscapes; a landscape as the subject of the hero (O5).
 
 ### O2 — "The forest stays. The flower changes." — Accepted

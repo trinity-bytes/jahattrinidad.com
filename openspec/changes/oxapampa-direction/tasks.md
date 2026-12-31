@@ -39,9 +39,9 @@
 
 ## Phase 4 — Hand-off (open since 2026-12-30)
 
-- [ ] 4.1 Mark the superseded decisions in `portfolio-visual-design/proposal.md` (D1, D2, D5, D11, D18)
+- [x] 4.1 Mark the superseded decisions in `portfolio-visual-design/proposal.md` (D1, D2, D5, D11, D18)
 - [ ] 4.2 Figma variables for mist and the flowers, with WEB code syntax, then `tokens.css`
-- [ ] 4.3 Update `CLAUDE.md` where it describes the lens, `color-scheme` and the approved boards
-- [ ] 4.4 Extend the direction to Work, the project pages and Notes (About is done)
+- [x] 4.3 Update `CLAUDE.md` where it describes the lens, `color-scheme` and the approved boards
+- [x] 4.4 Extend the direction to Work, the project pages and Notes (About is done). Drawn, approved and in code on 2026-12-31
 - [x] 4.5 Implementation plan (`odd/tasks/oxapampa-redesign.md`) for the wall: static fallback without WebGL2, loading cost, reduced motion, dictionary strings in en, es and pt
 - [ ] 4.6 Code notes from the design: new hero copy in en, es, pt; "Ver/Ocultar detalles técnicos" and "Ver/Ocultar detalhes técnicos"; a content source for the LinkedIn post, read through `src/lib/content.ts`; the diploma photo in `src/content/experience/` with alt text in the three languages; whether TourBench keeps its page
