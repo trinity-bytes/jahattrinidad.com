@@ -26,7 +26,7 @@ export const pt: Dictionary = {
   // "Por que eu construo": traduzido do relato do próprio Jahat (2026-11-27).
   about: {
     eyebrow: 'Sobre mim · quem sou',
-    headline: 'Sou Jahat, design engineer em\u00a0Lima, Peru.',
+    headline: 'Sou Jahat, design engineer de\u00a0Oxapampa, agora em\u00a0Lima, Peru.',
     sub: 'Projeto e desenvolvo produtos web de ponta a ponta, do primeiro esboço ao site publicado.',
     shortMarker: '01 — A VERSÃO CURTA',
     shortHeading: 'Projeto produtos e depois os construo.',
@@ -38,6 +38,13 @@ export const pt: Dictionary = {
       { label: 'Desenhando desde', value: '2019, como designer gráfico' },
       { label: 'Construo com', value: 'TypeScript, Vue, React e Astro' },
     ],
+    photos: {
+      pine: { alt: 'Agulhas de pinheiro longas e verdes que se abrem a partir da ponta de um galho.', caption: 'Macro de um galho de pinheiro.\nAs fotos desta história são minhas.' },
+      parrot: { alt: 'Um papagaio de cabeça azul, com uma mancha vermelha acima do bico, olhando para a câmera.', caption: 'Um papagaio, de perto.' },
+      bionutricel: { alt: 'Capa do guia de marca da Bionutricel, em espanhol: desenho de um agricultor sorridente que segura um pote, com plantas de quinoa atrás.', caption: 'Guia de marca da Bionutricel, 2026. Continuo criando para eles.' },
+      town: { alt: 'Os telhados vermelhos e verdes de Oxapampa, com montanhas de floresta e nuvens baixas atrás.', caption: 'Oxapampa, vista do morro.' },
+      choir: { alt: 'Jahat Trinidad canta um solo ao microfone, de braços abertos, com o coro atrás.', caption: 'Um solo com o Coral Polifônico da UPC.' },
+    },
     storyMarker: '02 — COMO CHEGUEI AQUI',
     storyHeading: 'Eu desmontava coisas. Agora eu as construo.',
     storyNote: 'Os cargos por trás desta história, com datas e detalhes, estão na minha experiência.',
@@ -50,8 +57,8 @@ export const pt: Dictionary = {
     ],
     pathLabel: 'O caminho até aqui',
     path: [
-      { years: '2019–2022', text: 'Comecei no design gráfico. Na Bionutricel construí uma marca a partir da pesquisa de mercado e depois suas redes sociais e materiais impressos. Em 2022 também redesenhei a identidade da Alto Huallaga Radio & TV.' },
-      { years: '2022–2023', text: 'Na Prefeitura de Oxapampa monitorei mais de 30 câmeras, escrevi os relatórios diários de incidentes e cuidei das redes sociais do escritório de segurança como community manager.' },
+      { years: '2019–2022', text: 'Comecei no design gráfico. Na Bionutricel construí uma marca a partir da pesquisa de mercado e depois suas redes sociais e materiais impressos. Em 2022 também redesenhei a identidade da Alto Huallaga Radio & TV.', photo: 'bionutricel' },
+      { years: '2022–2023', text: 'Na Prefeitura de Oxapampa monitorei mais de 30 câmeras, escrevi os relatórios diários de incidentes e cuidei das redes sociais do escritório de segurança como community manager.', photo: 'town' },
       { years: '2023', text: 'Dei aulas em uma escola de ensino médio em Madre de Dios. Criei um curso que apresentou aos alunos o desenvolvimento web e a criação de conteúdo, ensinei programação com VS Code e edição com Photoshop e OpenShot, e coordenei as atividades musicais da escola.' },
       { years: '2024–atual', text: 'Comecei Engenharia de Software na UPC, em Lima. Desde então projeto e desenvolvo produtos web de ponta a ponta. O Inspiration Garden é um que fiz sozinho: produto, design e código.' },
     ],

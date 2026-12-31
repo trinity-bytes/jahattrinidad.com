@@ -177,6 +177,8 @@ export interface Dictionary {
     intro: string;
     portraitAlt: string;
     facts: { label: string; value: string }[];
+    /** The owner's photos and one design piece. A caption only names what it shows (owner, 2026-12-30). */
+    photos: Record<'pine' | 'parrot' | 'bionutricel' | 'town' | 'choir', { alt: string; caption: string }>;
     storyMarker: string;
     storyHeading: string;
     storyNote: string;
@@ -185,7 +187,7 @@ export interface Dictionary {
     /** The owner's own account of why he builds (2026-11-27). */
     why: { label: string; text: string }[];
     pathLabel: string;
-    path: { years: string; text: string }[];
+    path: { years: string; text: string; photo?: 'bionutricel' | 'town' }[];
     quote: string;
     workMarker: string;
     workHeading: string;
@@ -433,7 +435,7 @@ export const en: Dictionary = {
   // About page (Figma page "Proposed · About", approved 2026-11-27).
   about: {
     eyebrow: 'About · who I am',
-    headline: 'I’m Jahat, a design engineer in\u00a0Lima, Peru.',
+    headline: 'I’m Jahat, a design engineer from\u00a0Oxapampa, now in\u00a0Lima, Peru.',
     sub: 'I design and build web products end to end, from the first sketch to the live site.',
     shortMarker: '01 — THE SHORT VERSION',
     shortHeading: 'I design products, then I build them.',
@@ -445,6 +447,13 @@ export const en: Dictionary = {
       { label: 'Designing since', value: '2019, as a graphic designer' },
       { label: 'Building with', value: 'TypeScript, Vue, React and Astro' },
     ],
+    photos: {
+      pine: { alt: 'Long green pine needles spreading out from the tip of a branch.', caption: 'Macro of a pine branch.\nI took the photos in this story.' },
+      parrot: { alt: 'A parrot with a blue head and a red patch above its beak, looking at the camera.', caption: 'A parrot, up close.' },
+      bionutricel: { alt: 'Cover of the Bionutricel brand guide, in Spanish: a drawing of a smiling farmer who holds a jar, with quinoa plants behind.', caption: 'Bionutricel’s brand guide, 2026. I still design for them.' },
+      town: { alt: 'The red and green roofs of Oxapampa, with forested mountains and low clouds behind.', caption: 'Oxapampa, from the hill.' },
+      choir: { alt: 'Jahat Trinidad singing a solo at a microphone, arms open, with the choir behind.', caption: 'A solo with the UPC Polyphonic Choir.' },
+    },
     storyMarker: '02 — HOW I GOT HERE',
     storyHeading: 'I took things apart. Now I build them.',
     storyNote: 'The roles behind this story, with dates and details, are in my experience.',
@@ -457,8 +466,8 @@ export const en: Dictionary = {
     ],
     pathLabel: 'The path so far',
     path: [
-      { years: '2019–2022', text: 'I started in graphic design. At Bionutricel I built a brand from market research up, then its social media and print materials. In 2022 I also redesigned the identity of Alto Huallaga Radio & TV.' },
-      { years: '2022–2023', text: 'At the Municipality of Oxapampa I monitored more than 30 cameras, wrote the daily incident reports and ran the security office’s social media as its community manager.' },
+      { years: '2019–2022', text: 'I started in graphic design. At Bionutricel I built a brand from market research up, then its social media and print materials. In 2022 I also redesigned the identity of Alto Huallaga Radio & TV.', photo: 'bionutricel' },
+      { years: '2022–2023', text: 'At the Municipality of Oxapampa I monitored more than 30 cameras, wrote the daily incident reports and ran the security office’s social media as its community manager.', photo: 'town' },
       { years: '2023', text: 'I taught at a secondary school in Madre de Dios. I designed a course that introduced students to web development and content creation, taught programming with VS Code and editing with Photoshop and OpenShot, and coordinated the school’s music activities.' },
       { years: '2024–now', text: 'I started Software Engineering at UPC, in Lima. Since then I design and build web products end to end. Inspiration Garden is one I made on my own: product, design and code.' },
     ],

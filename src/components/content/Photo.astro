@@ -1,0 +1,25 @@
+---
+/* A photo with its caption (Figma 2709:85). The caller sets the shape with --ratio. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** A line break in the text is kept. */
+  caption: string;
+  widths: number[];
+  sizes: string;
+  class?: string;
+}
+const { src, alt, caption, widths, sizes, class: className } = Astro.props;
+---
+<figure class:list={['photo', className]} data-reveal>
+  <Image src={src} alt={alt} widths={widths} sizes={sizes} loading="lazy" />
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+  .photo { display: grid; gap: var(--space-sm); margin: 0; }
+  .photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; object-position: var(--focus, center); border-radius: var(--radius-xl); }
+  figcaption { font: var(--type-meta); letter-spacing: 0.02em; color: var(--color-text-muted); white-space: pre-line; }
+</style>

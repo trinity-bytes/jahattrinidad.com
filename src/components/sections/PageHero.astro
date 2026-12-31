@@ -1,6 +1,6 @@
 ---
 /*
- * Hero of the four non-Home pages (Work index 2239:18, case study 2298:3, Notes index 2304:2,
+ * Hero of the Work, project, Notes and post pages (Work index 2239:18, case study 2298:3, Notes index 2304:2,
  * post 2303:3). Same layers as the Home hero (sky + far hills, display word, near hill) without
  * the portrait, and without the Inside state: these pages render Outside only (D21).
  *
@@ -23,21 +23,16 @@
  * scroll-driven animation where supported (the browser moves the layers with the scroll itself, so
  * phones never wait on a main-thread write per scroll tick); elsewhere the script writes the offset
  * to --parallax. Reduced motion: none.
- *
- * About (Figma "Proposed · About", boards 2596:13 and 2600:285, approved 2026-11-27): its own cover,
- * an afternoon meadow at a forest edge, full-bleed like the case study, with a cream scrim under the
- * nav and the intro instead of a near hill. The word behaves like Notes.
  */
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import workSky from '../../assets/covers/work-terraces.png';
 import notesSky from '../../assets/covers/notes-mist.png';
 import studyDesk from '../../assets/covers/study-desk.png';
-import aboutMeadow from '../../assets/covers/about-meadow.png';
 import hill from '../../assets/hero/near-hill.png';
 
 interface Props {
-  variant: 'work' | 'case' | 'notes' | 'post' | 'about';
+  variant: 'work' | 'case' | 'notes' | 'post';
   /** Display word drawn between the sky and the near hill (Work and Notes). It is the page's h1. */
   word?: string;
   /** A post's own cover (posts `cover`): full-bleed under a cream scrim, in place of the mist and the hill. */
@@ -45,7 +40,7 @@ interface Props {
 }
 const { variant, word, cover } = Astro.props;
 const hasCover = variant === 'post' && Boolean(cover);
-const sky = (hasCover && cover) || { work: workSky, notes: notesSky, post: notesSky, case: studyDesk, about: aboutMeadow }[variant];
+const sky = (hasCover && cover) || { work: workSky, notes: notesSky, post: notesSky, case: studyDesk }[variant];
 const isCase = variant === 'case';
 // Notes has no near hill (owner, 2026-11-26): the grass hill is not reused on that cover.
 const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
@@ -62,7 +57,6 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
     loading="eager"
     fetchpriority="high"
   />
-  {variant === 'about' && <div class="scrim-top" aria-hidden="true" />}
   {word && <h1 id="hero-word" class="word">{word}</h1>}
   {(isCase || hasCover) && <div class="scrim" aria-hidden="true" />}
   {hasHill && (
@@ -174,21 +168,7 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
      500 at -0.04em sets "Notes" about 2.8 em wide) and sinks only a little under the bottom edge,
      so it stays legible on a phone. */
   .hero.notes { --word-size: calc((100cqw - 2 * var(--edge)) / 2.8); }
-  .notes .word, .about .word { top: auto; right: var(--edge); bottom: calc(var(--word-size) * -0.13); }
-  /* About: "About" sets about 2.85 em wide in the same face. */
-  .hero.about { --word-size: calc((100cqw - 2 * var(--edge)) / 2.85); }
-  .about .sky { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* Scrim under the nav and the intro (Figma 2604:565, 2604:566): the trees reach the top right. */
-  .scrim-top {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 340px;
-    pointer-events: none;
-    background: linear-gradient(to bottom,
-      color-mix(in srgb, var(--cream) 92%, transparent) 0%,
-      color-mix(in srgb, var(--cream) 60%, transparent) 55%,
-      transparent 100%);
-  }
+  .notes .word { top: auto; right: var(--edge); bottom: calc(var(--word-size) * -0.13); }
   .post {
     --sky-top: -114px;
     --hill-top: 349.223px;
@@ -240,7 +220,6 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
           transparent 100%);
     }
     .post { --intro-top: 136px; height: 560px; }
-    .scrim-top { height: 300px; }
   }
 
   @media (min-width: 64.0625rem) {
@@ -288,10 +267,8 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
           color-mix(in srgb, var(--cream) 86%, transparent) 36%,
           transparent 62%);
     }
-    .hero.notes, .hero.about { --word-size: 300px; }
-    .notes .word, .about .word { top: 437px; bottom: auto; }
-    .hero.about { height: 745px; }
-    .scrim-top { height: 240px; }
+    .hero.notes { --word-size: 300px; }
+    .notes .word { top: 437px; bottom: auto; }
     .case .intro { max-width: 660px; }
     .post .intro { max-width: 980px; }
     .post { --intro-top: 180px; height: 560px; }
@@ -319,15 +296,12 @@ const hasHill = variant === 'work' || (variant === 'post' && !hasCover);
 
   /* Notes index and post (boards 2520:151, 2522:1212, 2522:2234): the intro starts at the section
      padding, labels are muted and the sub takes the title colour for contrast (NL-05, NL-10). */
-  .hero.notes, .hero.post, .hero.about { --intro-top: var(--section-pad); }
-  :is(.notes, .about) .intro { gap: var(--space-xl); }
-  :is(.notes, .about) .intro :global(.eyebrow) { color: var(--color-text-muted); }
-  :is(.notes, .about) .intro :global(.headline) { font-size: var(--font-size-h3); line-height: 1.15; }
-  /* About: the boards' measures (500 and 520 px) break "… design engineer / in Lima, Peru.". */
-  .about .intro :global(.headline) { max-width: 31.25rem; text-wrap: pretty; }
-  .hero:is(.notes, .post, .about) .intro :global(.sub) { max-width: 35.625rem; color: var(--color-heading); font-size: var(--font-size-body); line-height: 1.5; }
+  .hero.notes, .hero.post { --intro-top: var(--section-pad); }
+  .notes .intro { gap: var(--space-xl); }
+  .notes .intro :global(.eyebrow) { color: var(--color-text-muted); }
+  .notes .intro :global(.headline) { font-size: var(--font-size-h3); line-height: 1.15; }
+  .hero:is(.notes, .post) .intro :global(.sub) { max-width: 35.625rem; color: var(--color-heading); font-size: var(--font-size-body); line-height: 1.5; }
   .hero.post .intro :global(.sub) { max-width: 44.375rem; }
-  .hero.about .intro :global(.sub) { max-width: 32.5rem; text-wrap: pretty; }
   .post .intro { gap: var(--space-md); }
   .hero.post .intro :global(.title) { max-width: 53.125rem; font: 600 var(--font-size-h1) / 1.05 var(--font-display), sans-serif; letter-spacing: -0.02em; color: var(--color-heading); }
   /* Proposal 2615:1863 (approved 2026-12-02): the back link is navigation, on its own row; the meta line is the title's eyebrow. */
