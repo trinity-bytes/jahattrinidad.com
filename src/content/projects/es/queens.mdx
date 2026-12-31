@@ -41,7 +41,7 @@ decisions:
   - choice: "Cerrar la escritura directa y recalcular cada puntuación en el servidor"
     rejected: "Dejar que el navegador escriba en la tabla de clasificación con su clave pública"
     because: "Con la seguridad por filas desactivada, cualquiera con esa clave podía reescribir o borrar todas las puntuaciones."
-    cost: "La validación agrega reglas en el servidor y no puede hacer completamente confiable a un cliente anónimo."
+    cost: "La validación agrega reglas en el servidor y no garantiza que los datos de un jugador anónimo sean confiables."
   - choice: "Puntuar cada tablero según su dificultad"
     rejected: "Mantener la puntuación anterior, que premiaba la velocidad"
     because: "Resolver a toda prisa y sin errores un tablero trivial daba unas 16 veces más puntos que resolver con calma uno brutal, así que convenía regenerar hasta que saliera uno fácil."

@@ -27,7 +27,7 @@ caseStudy:
     growth: De un proyecto en equipo a una app nativa.
   glance:
     - { label: Origen, value: 'Proyecto en equipo para un curso de la UPC' }
-    - { label: Mi parte, value: 'Rediseño de la página, diseño y desarrollo Android' }
+    - { label: Mi aporte, value: 'Rediseño de la página, diseño y desarrollo Android' }
     - { label: Tecnologías, value: 'Astro, Kotlin, Compose, Hilt, Ktor, Room y DataStore' }
     - { label: Estado, value: 'Prototipo Android con datos locales simulados; intercambio y chat pendientes' }
   problem:
@@ -72,13 +72,13 @@ decisions:
     cost: 'El prototipo web anterior se retiró; la versión nativa solo funciona en Android.'
   - choice: Priorizar el tema claro
     rejected: 'Mantener también un tema oscuro'
-    because: 'El plan de la app registra que se descartó el tema oscuro porque su costo superaba su valor.'
+    because: 'Mantener un segundo tema costaba más de lo que aportaba.'
     cost: 'Actualmente la app no ofrece tema oscuro.'
 ---
 
 ### Restaurar la navegación
 
-La pila de navegación no sobrevivía a la muerte del proceso. Corregí su restauración antes de cerrar la fase de bienvenida.
+Si Android cerraba la app en segundo plano, al volver se perdía la pantalla en la que estabas. Lo corregí antes de cerrar la fase de bienvenida.
 
 ### Un prototipo no es un mercado
 
