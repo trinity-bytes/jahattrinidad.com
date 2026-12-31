@@ -36,7 +36,7 @@ I design products and build them, from first sketch to working code.
 
 ## By the numbers
 
-**54 pages built** · **3 locales** · **123 tests** · **8 runtime dependencies**  
+**54 pages built** · **3 locales** · **126 tests** · **8 runtime dependencies**  
 Measured from the local production build, Node test run, and `package.json`.
 
 ## Run locally
