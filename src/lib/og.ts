@@ -1,7 +1,7 @@
 /**
- * Build-time renderer of the social previews (Figma section "Share cards · proposals" `2779:832`): one card per
+ * Build-time renderer of the social previews (Figma section "Share cards" `2779:832`): one card per
  * article (`2782:832`) and one per project (`2779:841` with its own color, `2779:848` without). The card of every
- * other page is a static export of `2779:833` in `public/og/default.jpg`.
+ * other page is a static export of `2822:17` in `public/og/default.jpg`.
  *
  * satori lays the text out as SVG paths and sharp composites it with the photos.
  *

@@ -132,7 +132,7 @@ Since 2026-12-30 the page "Proposal · Oxapampa" (`2628:14`) holds only the curr
 | Notes: 1440 `2744:259`, 768 `2767:1399`, 390 `2767:1611` | see left | Accepted 2026-12-31 |
 | Article: 1440 `2769:1602`, 768 `2769:1763`, 390 `2769:1920` | see left | Accepted 2026-12-31 |
 | Links: 1440 `2769:2102`, 768 `2769:2161`, 390 `2769:2220` | see left | Accepted 2026-12-31 |
-| Share cards, 1200 × 630: Home and pages `2779:833`, project with a flower `2779:841`, without a flower `2779:848`, article `2782:832` | see left | Accepted 2026-12-31; the article card with its cover inside a frame, `2779:854`, was not chosen |
+| Share cards, 1200 × 630: Home and pages `2822:17` (since 2026-12-31; before, `2779:833`), project with a flower `2779:841`, without a flower `2779:848`, article `2782:832` | see left | Accepted 2026-12-31; the article card with its cover inside a frame, `2779:854`, was not chosen |
 | About hero with the hill at full width, daylight `2750:472` and backlit `2752:409` | see left | Rejected 2026-12-31: they broke O4 |
 | About v2 · valley hero, 1440 | `2686:317` | Superseded by v3, archived |
 | About v3 · 1440, 768, 390 | `2709:15` `2712:14` `2712:314` | Approved 2026-12-30 |
