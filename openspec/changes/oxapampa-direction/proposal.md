@@ -65,6 +65,7 @@ The best files are 1440 px wide and Instagram-compressed. Owner: "incluso en una
 - Sharp only up to about 700 px wide on screen, half the file width.
 - Large only as atmosphere: blurred, darkened, with a little grain. Macros work best.
 - No full-screen landscapes.
+- **Confirmed 2026-12-31, with no exceptions for one-file photos.** Owner, on the hill at full width, even backlit: "no se ve nitido, osea, se ve de baja calidad. es por la compresion que tiene, por eso teniamos la regla de usar tamaños pequeños para las fotos sin desenfoque". Grading does not rescue a compressed photo; only size or blur does.
 
 ### O5 — The hero shows the work, with the owner at the center — Accepted (desktop)
 
@@ -121,8 +122,8 @@ Since 2026-12-30 the page "Proposal · Oxapampa" (`2628:14`) holds only the curr
 | About v2 · 768 | `2699:598` | Superseded by v3, archived |
 | Hero fit test · 360 × 640 | `2694:399` | Drawn 2026-12-30 |
 | Work index `2743:7377`, project page (Viora) `2745:315`, Notes index `2744:259`, 1440 | see left | Proposed 2026-12-30 |
-| About hero with the backlit forest hill `2752:409`, 1440 | see left | Proposed 2026-12-31, recommended; replaces the valley photo if approved |
-| About hero with the forest hill in daylight `2750:472`, 1440 | see left | Proposed 2026-12-30; its trees look soft on screens wider than 1440 px |
+| About hero, sharp window over the blurred photo `2753:409`, 1440 | see left | Proposed 2026-12-31; replaces the large valley photo if approved |
+| About hero with the hill at full width, daylight `2750:472` and backlit `2752:409` | see left | Rejected 2026-12-31: they broke O4 |
 | About v2 · valley hero, 1440 | `2686:317` | Superseded by v3, archived |
 | About v3 · 1440, 768, 390 | `2709:15` `2712:14` `2712:314` | Approved 2026-12-30 |
 | Closing 6b · same, large name in pale green `#C7D9C9`, 1440 | `2674:310` | Comparison only; superseded by closing 7 |
