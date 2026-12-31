@@ -37,7 +37,7 @@ Design system (`2501:136`), section "Oxapampa · components" (`2730:1234`). The 
 Brand (`2005:130`), section "Oxapampa · brand" (`2737:14`):
 
 1. Foundations v2 (`2739:14`): replace what is no longer true and add what the design gained: one language for covers (the word crosses a sharp window of about 700 px over the same photo blurred, behind its subject); the look of each project, with the Garden; the lighter accent for small text over a photo (62% accent, 38% white); how a photo melts into the green in an article's share card. In the contrast table, the pairs under "Below threshold" that the code already solves are corrected: the About word is 3.12 at its worst, small accent text over a photo 4.76 or more, texts of the share cards 6.37 or more.
-2. GitHub preview (`2737:50`), LinkedIn banner (`2737:15`), X banner (`2737:18`) and Figma thumbnail (`2737:58`): bring them to the language of the approved share cards (section "Share cards", `2779:832`). They stay marked "Proposed": the owner has not approved them. Keep sizes and safe areas.
+2. GitHub preview (`2737:50`), LinkedIn banner (`2737:15`), X banner (`2737:18`) and Figma thumbnail (`2737:58`): bring them to the language of the approved share cards (section "Share cards", `2779:832`). Approved by the owner on 2026-12-31 (L8). Keep sizes and safe areas.
 3. The favicon does not change.
 
 ### T3 to T5 in detail
@@ -74,3 +74,5 @@ When a board is correct, its name is `<Page> · <width> · approved 2026-12-31`,
 - 2026-12-31: in the LinkedIn and X banners Inspiration Garden is on the left, at full tone, and Viora sits under the headline. GitHub and the thumbnail have no Viora, so they keep the Garden there. "Shade under the text" went to 62% in the four. Contrast at the worst point behind the headline (HTML mock): green 3.6:1 on GitHub and the thumbnail, 4:1 on the banners; white 6.3:1 or more. Still "Proposed".
 - **L7 (2026-12-31), owner:** "usa la regla de los tercios para ubicar mi foto en el plano. en las imagenes esas"
 - 2026-12-31: in the four brand assets the axis of the face is on the right vertical third and the eyes on the upper horizontal third. The portrait grew to a width of 500 (GitHub), 750 (thumbnail), 400 (LinkedIn) and 390 (X). In the image, the face axis is at 51.4% of the width and the eyes at 12.4% of the height. The wall did not change: Tranqui is now behind the portrait and Mink'a is in full view. Swapping those two was tried in a mock and dropped, because the light screen competes with the headline. Still "Proposed".
+- **L8 (2026-12-31), owner:** "ahora si. aprobados"
+- 2026-12-31: the four brand assets (`2737:15`, `2737:18`, `2737:50`, `2737:58`) are **approved** and no longer carry the "Proposed" mark. Not exported or uploaded to LinkedIn, X or GitHub, and not set as the file thumbnail: that is the owner's step.
