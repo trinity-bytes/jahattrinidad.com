@@ -1,24 +1,24 @@
 ---
 title: Portfolio
-description: "Um portfólio, duas visões do mesmo trabalho: Outside conta a história e Inside mostra como ele é feito, em três idiomas."
+description: "Este site. Eu o desenhei, escrevi e construí, em três idiomas."
 lang: pt
 translationKey: portfolio
 tier: project
 publishDate: 2026-02-21
 kind: Portfólio · Individual
 team: { size: 1, solo: true }
-coverImage: "../portfolio/cover.png"
-coverImageAlt: "Página inicial do portfólio com um retrato e uma paisagem ilustrada"
+coverImage: "../portfolio/cover.jpg"
+coverImageAlt: "Página inicial deste site: meu retrato diante de um mural de projetos prontos, sobre uma floresta desfocada"
 stack: [Astro, TypeScript, GSAP]
 repoUrl: "https://github.com/trinity-bytes/jahattrinidad.com"
 stackSummary: "Astro, TypeScript e GSAP, compilados como site estático."
 keyDecision: "Todo o acesso ao conteúdo passa por um módulo, verificado a cada compilação, para que uma futura troca de fonte tenha um único ponto de adaptação."
 page:
-  headline: "Um portfólio, duas formas de ver o trabalho."
-  sub: "Outside conta a história; Inside revela as decisões técnicas por trás dela."
+  headline: "Um portfólio que começa pelo trabalho pronto."
+  sub: "Eu o desenhei, escrevi e construí, em três idiomas, com minhas próprias fotos da floresta nublada."
   glance:
     - { label: "Problema", value: "Apresentar design e engenharia em um portfólio" }
-    - { label: "Interface", value: "Lente Outside e Inside na Home" }
+    - { label: "Interface", value: "Um mural de projetos reais, que também se lê sem WebGL" }
     - { label: "Idiomas", value: "Inglês, espanhol e português brasileiro" }
     - { label: "Tecnologia", value: "Astro, TypeScript, GSAP e Cloudflare" }
     - { label: "Minha parte", value: "Design e desenvolvimento por conta própria" }
@@ -29,10 +29,10 @@ page:
         text: "As coleções passam por src/lib/content.ts. Uma verificação rejeita importações diretas da API de conteúdo em outros arquivos e deixa um ponto de mudança para uma fonte futura."
         formula: "content → src/lib/content.ts → views"
       - title: "Idiomas explícitos"
-        text: "As views compartilhadas usam rotas localizadas e dicionários tipados. O acesso ao conteúdo exige um idioma em vez de assumir um silenciosamente; as notas continuam apenas em inglês por enquanto."
+        text: "As views compartilhadas usam rotas localizadas e dicionários tipados. O acesso ao conteúdo exige um idioma em vez de assumir um silenciosamente; uma nota sem tradução aparece em inglês, com o idioma declarado na página."
         formula: "en / es / pt"
-      - title: "Duas lentes, saída estática"
-        text: "A lente da Home muda a apresentação de Outside para Inside. O Astro gera arquivos estáticos que a Cloudflare serve sem um adaptador de servidor Astro."
+      - title: "Movimento em cima, base estática"
+        text: "O GSAP move as páginas e fica parado para quem pede menos movimento. O Astro gera arquivos estáticos que a Cloudflare serve sem um adaptador de servidor."
   decisionHeadline: "Um único ponto de acesso ao conteúdo."
 decisions:
   - choice: "Centralizar o acesso ao conteúdo em um módulo"
