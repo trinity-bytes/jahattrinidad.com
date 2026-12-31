@@ -1,0 +1,176 @@
+---
+/**
+ * GlowTransition: the light between a dark scene and a light section (Home and About, desktop only).
+ *
+ * What moves is a surface with a curved edge, and the glow is the low sun on that edge:
+ *
+ *   rise     placed before a section: its surface climbs over the bottom of the previous one and its curve
+ *            flattens as it goes (hero -> Selected work).
+ *   descend  placed before a section: the previous section's surface hangs over this one, content included,
+ *            and pulls back up, uncovering it from the bottom of the viewport to the top (Notes -> Contact).
+ *
+ * The shape is one elliptical radial gradient (surface, lit rim, transparent) that only moves with transform.
+ * No pin: the page scrolls at its own pace. Reduced motion, small screens and no JS render nothing, and the
+ * sections meet at their normal edge.
+ */
+interface Props {
+  direction: 'rise' | 'descend';
+  /** The ground of the section that moves: the next one (rise) or the previous one (descend). */
+  ground?: 'bg' | 'surface';
+}
+
+const { direction, ground = 'bg' } = Astro.props;
+---
+
+<div class="glow-transition" data-glow-transition={direction} style={`--body: var(--color-${ground})`} aria-hidden="true">
+  <div class="glow-shape"></div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /** How far below the seam the leaving surface hangs when its edge enters the viewport, in viewports. */
+  const HANG = 0.4;
+  /** Where the surface ends in the shape: the body fills 75% of the ellipse, so 87.5% of the way down. */
+  const EDGE = 0.875;
+
+  function sibling(element: Element, step: 'nextElementSibling' | 'previousElementSibling'): HTMLElement | null {
+    let found = element[step];
+    while (found && found.tagName !== 'SECTION') found = found[step];
+    return found instanceof HTMLElement ? found : null;
+  }
+
+  const pageTop = (element: HTMLElement) => element.getBoundingClientRect().top + scrollY;
+
+  function rise(shape: HTMLElement, section: HTMLElement, previous: HTMLElement) {
+    // What the surface hides must not take clicks through it (see the styles).
+    const foot = previous.querySelector('.foot');
+    const sync = () => {
+      const { top, height } = shape.getBoundingClientRect();
+      previous.toggleAttribute('data-glow-covered', !!foot && top + height * (1 - EDGE) < foot.getBoundingClientRect().top);
+    };
+    // From the section's top entering the viewport to it reaching 30% of it. In a window taller than the hero
+    // the section already shows at the top of the page: the range starts at 0 and keeps its length.
+    const start = () => Math.max(0, pageTop(section) - innerHeight);
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      onUpdate: sync,
+      // No lag of its own: Lenis already eases the scroll, and a late rim would show the hero's straight edge.
+      scrollTrigger: {
+        trigger: section,
+        start,
+        end: () => Math.max(start() + innerHeight * 0.7, pageTop(section) - innerHeight * 0.3),
+        scrub: true,
+      },
+    })
+      .fromTo(shape, { yPercent: 0, scaleX: 0.75 }, { yPercent: -42, scaleX: 3, duration: 1 })
+      // Nothing over the hero at rest; fully in within the first 10px or so.
+      .fromTo(shape, { opacity: 0 }, { opacity: 1, duration: 0.015 }, 0);
+    // The keyboard can still go back to them: the page returns to where they show.
+    const onFocus = () => { if ('glowCovered' in previous.dataset) scrollTo({ top: pageTop(previous), behavior: 'instant' }); };
+    previous.addEventListener('focusin', onFocus);
+    return () => {
+      previous.removeEventListener('focusin', onFocus);
+      delete previous.dataset.glowCovered;
+    };
+  }
+
+  function descend(shape: HTMLElement, section: HTMLElement, layer: HTMLElement) {
+    /** yPercent that puts the edge `offset` px below the seam. */
+    const yFor = (offset: number) => ((offset - layer.offsetHeight - shape.offsetHeight * EDGE) / shape.offsetHeight) * 100;
+    // In a window taller than Contact and the footer the seam never reaches the top: the end is the last scroll there is.
+    const end = () => Math.min(pageTop(section), ScrollTrigger.maxScroll(window));
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      // The edge is at the bottom of the viewport at the start and at its top, on the seam, at the end.
+      scrollTrigger: {
+        trigger: section,
+        start: () => end() - innerHeight * (1 - HANG),
+        end,
+        scrub: 0.3,
+        invalidateOnRefresh: true,
+      },
+    }).fromTo(shape,
+      { yPercent: () => yFor(innerHeight * HANG), scaleX: 0.8 },
+      { yPercent: () => yFor(0), scaleX: 1.6, duration: 1 });
+  }
+
+  // The 64.0625rem breakpoint of the styles. Leaving the range (a rotation, a resize) puts everything back.
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (min-width: 64.0625rem)', () => {
+    const undo = [...document.querySelectorAll<HTMLElement>('[data-glow-transition]')].map((layer) => {
+      const shape = layer.querySelector<HTMLElement>('.glow-shape');
+      const section = sibling(layer, 'nextElementSibling');
+      const previous = sibling(layer, 'previousElementSibling');
+      if (!shape || !section || !previous) return () => {};
+      const home = document.createComment('glow');
+      layer.before(home);
+      const rising = layer.dataset.glowTransition === 'rise';
+      const [host, mark] = rising ? [section, 'glowRising'] as const : [previous, 'glowLeaving'] as const;
+      host.prepend(layer);
+      host.dataset[mark] = '';
+      if (!rising) section.dataset.glowArriving = '';
+      layer.dataset.ready = '';
+      const release = rising ? rise(shape, section, previous) : descend(shape, section, layer);
+      return () => {
+        release?.();
+        home.replaceWith(layer);
+        delete layer.dataset.ready;
+        delete host.dataset[mark];
+        delete section.dataset.glowArriving;
+      };
+    });
+    return () => undo.forEach((restore) => restore());
+  });
+</script>
+
+<style>
+  .glow-transition {
+    /* Low sun on the edge of the surface: pale along the whole arc, warmer at its crest. */
+    --apricot: #fac869;
+    --ember: #f4a95e;
+    --hot-y: 7%;
+    display: none;
+    position: absolute;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .glow-transition[data-ready] { display: block; }
+  /* 200px of it lie inside its own section, where the plain surface dissolves. */
+  .glow-transition[data-glow-transition='rise'] { bottom: calc(100% - 200px); mask-image: linear-gradient(#000 calc(100% - 200px), transparent); }
+  /* The rim rests just over the seam, so the first pixel of scroll already moves light over the hero's edge. */
+  .glow-transition[data-glow-transition='rise'] .glow-shape { top: calc(100% - 300px); }
+  .glow-transition[data-glow-transition='descend'] { --hot-y: 93%; top: 100%; }
+  .glow-shape {
+    position: absolute;
+    top: 100%;
+    left: -70%;
+    width: 240%;
+    height: 200%;
+    background:
+      radial-gradient(ellipse 26% 6% at 50% var(--hot-y),
+        color-mix(in srgb, var(--ember) 90%, transparent),
+        color-mix(in srgb, var(--apricot) 55%, transparent) 45%,
+        transparent),
+      radial-gradient(ellipse 50% 50%,
+        var(--body) 75%,
+        color-mix(in srgb, var(--body), var(--sun-soft)) 78.5%,
+        var(--sun-soft) 82%,
+        color-mix(in srgb, var(--sun) 85%, transparent) 87%,
+        color-mix(in srgb, var(--sun) 35%, transparent) 93.5%,
+        transparent);
+  }
+  :global([data-glow-rising]) { position: relative; }
+  :global([data-glow-rising] > .container) { position: relative; z-index: 1; }
+  :global([data-glow-covered] .foot :is(a, button)) { pointer-events: none !important; }
+  /* The leaving section paints over the next one, content included. */
+  :global([data-glow-leaving]) { position: relative; z-index: 2; }
+  /* The light comes to rest on the top of the section it uncovered: its copy starts below it. */
+  :global(section.contact[data-glow-arriving]) { padding-top: calc(5rem + 18vh); }
+</style>

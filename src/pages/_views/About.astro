@@ -7,6 +7,7 @@
 import { getImage, Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageCover, { type CoverPhoto } from '../../components/sections/PageCover.astro';
+import GlowTransition from '../../components/sections/GlowTransition.astro';
 import PageContact from '../../components/sections/PageContact.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
 import Reveal from '../../components/sections/Reveal.astro';
@@ -220,6 +221,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
     </div>
   </section>
 
+  <GlowTransition direction="descend" ground="surface" />
   <PageContact lang={lang} links={links} />
   <Reveal />
   <PageFooter slot="footer" lang={lang} links={links} contactOnPage />

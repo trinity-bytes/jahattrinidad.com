@@ -9,6 +9,7 @@ import LatestNotes from '../../components/sections/LatestNotes.astro';
 import AboutCard from '../../components/sections/AboutCard.astro';
 import PageContact from '../../components/sections/PageContact.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
+import GlowTransition from '../../components/sections/GlowTransition.astro';
 import Reveal from '../../components/sections/Reveal.astro';
 import {
   collectionPath,
@@ -98,6 +99,7 @@ const personSchema = jsonLdGraph([
 
 <Base lang={lang} seo={seo} jsonLd={personSchema} navOverDark profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
   <Hero strings={t.home.hero} workHref={workSection} projects={{ minka: wallProject('minka'), viora: wallProject('viora'), tranqui: wallProject('tranqui') }} />
+  <GlowTransition direction="rise" />
   <SelectedWork
     strings={t.home.work}
     labels={{ ...t.common, seeProject: t.work.seeProject }}
@@ -115,6 +117,7 @@ const personSchema = jsonLdGraph([
     published={published}
     allWritingHref={notesPath}
   />
+  <GlowTransition direction="descend" />
   <PageContact lang={lang} links={links.map((link) => link.data)} />
   <Reveal />
   <PageFooter slot="footer" lang={lang} links={links.map((link) => link.data)} isHome />
