@@ -126,7 +126,12 @@ export async function listPublished({ lang, limit }: { lang: Locale; limit?: num
     cover: entry.data.cover,
     thumb: entry.data.thumb ?? entry.data.cover,
   }));
-  const external = (await getCollection('externalPosts')).map(({ data }): PublishedElsewhere => ({
+  const external = (await getCollection('externalPosts')).map((entry) => publishedElsewhere(entry, lang));
+  return latestAndRest(articles, external, limit);
+}
+
+function publishedElsewhere({ data }: CollectionEntry<'externalPosts'>, lang: Locale): PublishedElsewhere {
+  return {
     kind: 'external',
     title: data.title[lang],
     source: data.source,
@@ -134,8 +139,14 @@ export async function listPublished({ lang, limit }: { lang: Locale; limit?: num
     date: data.publishDate,
     contentLang: data.contentLang,
     thumb: data.thumb,
-  }));
-  return latestAndRest(articles, external, limit);
+  };
+}
+
+/** One post on another site, by id. A missing one must stop the build, not leave a dead link. */
+export async function getExternalPost(id: string, lang: Locale): Promise<PublishedElsewhere> {
+  const entry = await getEntry('externalPosts', id);
+  if (!entry) throw new Error(`There is no external post "${id}"`);
+  return publishedElsewhere(entry, lang);
 }
 
 /** No `lang` parameter — the `links` collection is language-agnostic (D5 exception). */

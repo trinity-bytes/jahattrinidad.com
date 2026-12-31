@@ -146,20 +146,6 @@
     "order": 8
   },
   {
-    "id": "hackathon-challenge-for-change",
-    "lang": "en",
-    "group": "beyond-class",
-    "role": "Hackathon, first place",
-    "organisation": "Challenge for Change, UPC",
-    "start": "2026-11",
-    "end": "2026-11",
-    "description": "Our team of six won with Willay, a proposed early-warning system for mudslides in East Lima. I worked on the alert protocol and the WhatsApp and SMS bot for neighbours.",
-    "tags": ["Innovation"],
-    "image": "./experience/hackathon-diploma.jpg",
-    "imageAlt": "Diploma in Spanish from UPC, held in one hand: “Primer Puesto”, first place, Challenge for Change UPC 2026.",
-    "order": 9
-  },
-  {
     "id": "software-engineering-upc",
     "lang": "en",
     "group": "education",
@@ -283,20 +269,6 @@
     "order": 8
   },
   {
-    "id": "hackathon-challenge-for-change-es",
-    "lang": "es",
-    "group": "beyond-class",
-    "role": "Hackathon, primer lugar",
-    "organisation": "Challenge for Change, UPC",
-    "start": "2026-11",
-    "end": "2026-11",
-    "description": "Ganamos, en un equipo de seis, con Willay: una propuesta de alerta temprana ante huaicos en Lima Este. Trabajé en el protocolo de alertas y en el bot de WhatsApp y SMS para los vecinos.",
-    "tags": ["Innovación"],
-    "image": "./experience/hackathon-diploma.jpg",
-    "imageAlt": "Diploma de la UPC sostenido con una mano: “Primer Puesto”, Challenge for Change UPC 2026.",
-    "order": 9
-  },
-  {
     "id": "software-engineering-upc-es",
     "lang": "es",
     "group": "education",
@@ -408,20 +380,6 @@
     "image": "./experience/upc-choir.jpg",
     "imageAlt": "Jahat canta um solo de braços abertos diante do coro da UPC em uma apresentação ao ar livre.",
     "order": 8
-  },
-  {
-    "id": "hackathon-challenge-for-change-pt",
-    "lang": "pt",
-    "group": "beyond-class",
-    "role": "Hackathon, primeiro lugar",
-    "organisation": "Challenge for Change, UPC",
-    "start": "2026-11",
-    "end": "2026-11",
-    "description": "Vencemos, em uma equipe de seis, com o Willay: uma proposta de alerta precoce para deslizamentos de lama no leste de Lima. Trabalhei no protocolo de alertas e no bot de WhatsApp e SMS para os moradores.",
-    "tags": ["Inovação"],
-    "image": "./experience/hackathon-diploma.jpg",
-    "imageAlt": "Diploma da UPC em espanhol, segurado com uma mão: “Primer Puesto”, primeiro lugar, Challenge for Change UPC 2026.",
-    "order": 9
   },
   {
     "id": "software-engineering-upc-pt",

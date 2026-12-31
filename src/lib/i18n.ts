@@ -96,6 +96,26 @@ export interface Dictionary {
     };
     /** Notes: articles of this site and posts on other sites (Figma 2723:15). */
     notes: { marker: string; headline: string; latest: string; also: string; inLanguage: Record<Locale, string> };
+    /** The university award, between What you get and Experience (Figma 2826:1286). */
+    firstPlace: {
+      marker: string;
+      headline: string;
+      problem: string;
+      proposal: string;
+      place: string;
+      link: string;
+      photoAlt: string;
+      part: {
+        marker: string;
+        /** Phrases: a line breaks between them. */
+        headline: string[];
+        text: string;
+        /** From calm to danger: green, yellow, orange, red. */
+        levels: Record<'green' | 'yellow' | 'orange' | 'red', { name: string; when: string; who: string }>;
+        builtLabel: string;
+        built: string;
+      };
+    };
     experience: { marker: string; headline: string; sub: string };
     /** Card that links to the About page (Figma 2658:505). */
     about: { marker: string; heading: string; text: string; link: string; photosAlt: string };
@@ -321,6 +341,28 @@ export const en: Dictionary = {
       gardenLink: 'Read how the Garden was built',
       pause: 'Pause the background video',
       play: 'Play the background video',
+    },
+    firstPlace: {
+      marker: 'Challenge for Change · UPC 2026',
+      headline: 'First place for a warning that comes in time',
+      problem: 'When it rains hard in the hills east of Lima, mud and rocks rush down the ravines onto the homes below. In 2024, Peru’s Ombudsman found that 20 of the 21 priority ravines had no early warning system.',
+      proposal: 'Willay, “to give notice” in Quechua, is our answer: sensors in the ravine, a siren, and a plan for what to do next. Six of us, from civil engineering and computing, designed it, built a prototype and won the first edition.',
+      place: 'UPC, Lima',
+      link: 'Read the post',
+      photoAlt: 'Diploma in Spanish from UPC, held in one hand: “Primer Puesto”, first place, Challenge for Change UPC 2026.',
+      part: {
+        marker: 'My part',
+        headline: ['Who does what', 'as the danger grows'],
+        text: 'Once a sensor detects a mudslide, people have only minutes. So the plan starts earlier, with the rain, and gives each person a task at each of four levels. Each of us led one part of Willay. Mine was this plan, and the engine that reads the rain and the sensors to set the level.',
+        levels: {
+          green: { name: 'Green · Watch', when: 'No heavy rain in the forecast', who: 'Neighbour committees check the escape routes.' },
+          yellow: { name: 'Yellow · Preparation', when: 'Heavy rain is forecast', who: 'The municipality opens the shelters. The water company gets ready.' },
+          orange: { name: 'Orange · Alert', when: 'Heavy rain on soaked ground', who: 'Neighbours leave their homes before the mud comes down. The national alert reaches their phones.' },
+          red: { name: 'Red · Response', when: 'The sensors detect the mudslide', who: 'The siren sounds in seconds, even without internet. The water company shuts its intake, to keep mud out of Lima’s water.' },
+        },
+        builtLabel: 'What else I built',
+        built: 'The escape routes, the screens for the emergency services, and a bot that warns neighbours and lets them answer “I’m safe”. It is a prototype: we tested it on a replay of the 2023 floods, with simulated data and messages.',
+      },
     },
     experience: {
       marker: 'Experience',

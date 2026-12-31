@@ -1,0 +1,129 @@
+---
+/*
+ * First place at Challenge for Change (Figma 2826:1286 at 1440, 2826:1806 at 768, 2826:2327 at 390): the problem,
+ * the team's answer and the diploma, then the owner's part as a scale of four levels. The scale runs left to right
+ * on desktop and top to bottom on smaller screens.
+ */
+import { Image } from 'astro:assets';
+import TextLink from '../ui/TextLink.astro';
+import { formatDate } from '../../lib/format';
+import type { Dictionary, Locale } from '../../lib/i18n';
+import type { PublishedElsewhere } from '../../lib/published';
+import diploma from '../../content/experience/hackathon-diploma.jpg';
+
+interface Props {
+  lang: Locale;
+  strings: Dictionary['home']['firstPlace'];
+  /** From getExternalPost(). */
+  post: PublishedElsewhere;
+  labels: Pick<Dictionary['home']['notes'], 'inLanguage'> & Pick<Dictionary['common'], 'newTab'>;
+}
+const { lang, strings, post, labels } = Astro.props;
+const { part } = strings;
+
+/** The date on the diploma. */
+const awarded = new Date('2026-11-27');
+const link = post.contentLang === lang ? strings.link : `${strings.link} ${labels.inLanguage[post.contentLang]}`;
+const levels = (['green', 'yellow', 'orange', 'red'] as const).map((level) => ({ level, ...part.levels[level] }));
+---
+<section id="first-place" class="first-place" aria-labelledby="first-place-heading">
+  <div class="container">
+    <div class="columns">
+      <div class="story">
+        <header>
+          <p class="marker" data-reveal="text">{strings.marker}</p>
+          <h2 id="first-place-heading" data-reveal="text">{strings.headline}</h2>
+        </header>
+        <div class="copy" data-reveal>
+          <p>{strings.problem}</p>
+          <p>{strings.proposal}</p>
+        </div>
+        <div class="caption" data-reveal>
+          <p class="date">{strings.place} · <time datetime="2026-11-27">{formatDate(awarded, lang)}</time></p>
+          <TextLink destination="external" href={post.url} hreflang={post.contentLang} label={link} newTab={labels.newTab} />
+        </div>
+      </div>
+      <div class="diploma" data-reveal>
+        <Image src={diploma} alt={strings.photoAlt} width={1456} height={910} widths={[480, 728, 1000, 1456]} sizes="(min-width: 90rem) 728px, (min-width: 64.0625rem) 52vw, 100vw" />
+      </div>
+    </div>
+    <div class="part" data-surface="dark" data-reveal>
+      <div class="intro">
+        <div>
+          <p class="marker">{part.marker}</p>
+          <h3>{part.headline.map((phrase, i) => <>{i > 0 && ' '}<span class="phrase">{phrase}</span></>)}</h3>
+        </div>
+        <p>{part.text}</p>
+      </div>
+      <ol role="list">
+        {levels.map(({ level, name, when, who }) => (
+          <li data-level={level}>
+            <div class="level">
+              <p class="name">{name}</p>
+              <h4>{when}</h4>
+              <p class="who">{who}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="built">
+        <h4>{part.builtLabel}</h4>
+        <p>{part.built}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .first-place { padding-block: var(--section-pad); background: var(--color-surface); }
+  h2, h3, h4, p, ol { margin: 0; padding: 0; }
+  h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; color: var(--color-heading); }
+  .marker { font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  h2 { margin-top: var(--space-sm); font-size: var(--font-size-h2); line-height: 1.1; }
+  h3 { margin-top: var(--space-sm); font-size: var(--font-size-h3); line-height: 1.15; }
+  h4 { font-size: var(--font-size-h5); line-height: 1.25; }
+  .phrase { display: inline-block; }
+
+  .columns { display: grid; gap: var(--space-2xl); }
+  .story { display: grid; gap: var(--space-2xl-b); }
+  .copy { display: grid; gap: var(--space-md); }
+  .caption { display: grid; justify-items: start; gap: var(--space-xs); }
+  .date { font: var(--type-meta); letter-spacing: 0.02em; color: var(--color-text-muted); }
+  .diploma { overflow: hidden; aspect-ratio: 8 / 5; border-radius: var(--radius-lg); }
+  .diploma :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .part { display: grid; gap: var(--space-2xl); margin-top: var(--space-2xl); padding: var(--space-xl); border-radius: var(--radius-2xl); background: var(--color-bg); color: var(--color-text); }
+  .intro { display: grid; gap: var(--space-md); }
+
+  /* The four levels are one gauge: each one paints its stretch, and only the two ends are round. */
+  ol { list-style: none; }
+  li { --gauge: 0.75rem; display: grid; grid-template-columns: var(--gauge) minmax(0, 1fr); column-gap: var(--space-lg); }
+  li::before { content: ''; background: var(--level); }
+  li:first-child::before { border-radius: var(--radius-full) var(--radius-full) 0 0; }
+  li:last-child::before { border-radius: 0 0 var(--radius-full) var(--radius-full); }
+  [data-level='green'] { --level: var(--project-minka); }
+  [data-level='yellow'] { --level: var(--flower-yellow); }
+  [data-level='orange'] { --level: var(--flower-orange); }
+  [data-level='red'] { --level: var(--flower-coral); }
+  .level { display: grid; align-content: start; gap: var(--space-xs); padding-block: var(--space-lg); }
+  .name { font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--level); }
+  .who { font-size: var(--font-size-small); line-height: 1.5; }
+
+  .built { display: grid; gap: var(--space-xs); padding-top: var(--space-2xl); border-top: 1px solid var(--color-border); }
+
+  @media (min-width: 48rem) {
+    .diploma { border-radius: var(--radius-2xl); }
+    .part { padding: var(--space-2xl); }
+    li { column-gap: var(--space-2xl-b); }
+  }
+  @media (min-width: 64.0625rem) {
+    .columns { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--space-4xl); }
+    .part { margin-top: var(--space-4xl); }
+    .intro, .built { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4xl); }
+    .intro { align-items: end; }
+    ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    li { grid-template: var(--gauge) auto / minmax(0, 1fr); row-gap: var(--space-lg); }
+    li:first-child::before { border-radius: var(--radius-full) 0 0 var(--radius-full); }
+    li:last-child::before { border-radius: 0 var(--radius-full) var(--radius-full) 0; }
+    .level { padding: 0 var(--space-xl) 0 0; }
+  }
+</style>
