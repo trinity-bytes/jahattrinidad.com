@@ -15,7 +15,6 @@
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { SplitText } from 'gsap/SplitText';
-  import { REVEAL_SETTLED } from './reveal/events';
 
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -23,7 +22,6 @@
   /** How far a block travels, in px. */
   const TRAVEL = 40;
 
-  const settled = () => window.dispatchEvent(new Event(REVEAL_SETTLED));
   const visible = (element: Element) => element.getClientRects().length > 0;
 
   /** Every reveal target in `scope`, in document order, leaving out the hero. */
@@ -34,7 +32,7 @@
 
   function enter(element: HTMLElement, delay: number) {
     if (element.dataset.reveal !== 'text') {
-      gsap.to(element, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay, clearProps: 'opacity,transform', onComplete: settled });
+      gsap.to(element, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay, clearProps: 'opacity,transform' });
       return;
     }
     gsap.set(element, { clearProps: 'opacity' });
@@ -49,7 +47,7 @@
         stagger: STAGGER,
         delay,
         // Back to the authored DOM: the chat swaps its text later.
-        onComplete: () => { split.revert(); settled(); },
+        onComplete: () => split.revert(),
       }),
     });
   }

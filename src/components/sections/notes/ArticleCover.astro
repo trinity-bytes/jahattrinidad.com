@@ -39,6 +39,7 @@ const { back, title, description, cover } = Astro.props;
   .cover { display: block; width: 100%; height: auto; margin-top: 1.75rem; aspect-ratio: 350 / 231; border-radius: 0.875rem; object-fit: cover; }
   /* The image itself is the grid item. */
   .layout > :global(picture) { display: contents; }
+  .layout > :global(picture > source) { display: none; }
   /* The last 40% of the cover hangs over the page. */
   .has-cover .backdrop { --hang: calc((100cqw - 2 * var(--gutter)) * 0.264); }
   .has-cover .layout { padding-bottom: 0; }

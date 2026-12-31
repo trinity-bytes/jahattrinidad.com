@@ -52,7 +52,7 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown) =>
   props: { style, children },
 });
 
-/** Cream from the left, as `.has-cover .scrim` in PageHero.astro, so the title reads over any cover. */
+/** Cream from the left, so the title reads over any cover. */
 const SCRIM = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}">
   <defs><linearGradient id="s" x1="0" x2="1" y1="0" y2="0">
     <stop offset="0" stop-color="${CREAM}" stop-opacity="0.94"/>

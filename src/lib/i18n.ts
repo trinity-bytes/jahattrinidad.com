@@ -231,7 +231,6 @@ export interface Dictionary {
     elsewhere: string;
   };
   common: {
-    readMore: string;
     problem: string;
     myPart: string;
     whatItDoes: string;
@@ -506,7 +505,6 @@ export const en: Dictionary = {
     elsewhere: 'Elsewhere',
   },
   common: {
-    readMore: 'Read more',
     problem: 'The problem',
     myPart: 'My part',
     whatItDoes: 'What it does',
