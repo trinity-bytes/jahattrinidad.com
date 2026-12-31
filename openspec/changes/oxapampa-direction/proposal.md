@@ -124,6 +124,12 @@ Since 2026-12-30 the page "Proposal · Oxapampa" (`2628:14`) holds only the curr
 | Work index `2743:7377`, project page (Viora) `2745:315`, Notes index `2744:259`, 1440 | see left | Proposed 2026-12-30 |
 | About cover, sharp window over the blurred photo `2753:409`, 1440 | see left | Accepted 2026-12-31, with the window centred; replaces the large valley photo |
 | Covers at 390: About `2759:409`, Work `2759:436`, Notes `2759:464`; the covers of Work and Notes at 1440 share the template | see left | Accepted 2026-12-31, with the window centred |
+| Work: 1440 `2743:7377`, 768 `2764:409`, 390 `2764:916` | see left | Proposed 2026-12-31 (its cover is accepted) |
+| Project page with a flower, Viora: 1440 `2745:315`, 768 `2767:507`, 390 `2767:955` | see left | Proposed 2026-12-31 |
+| Project page without a flower, ASM8: 1440 `2769:619`, 768 `2769:948`, 390 `2769:1277` | see left | Proposed 2026-12-31 |
+| Notes: 1440 `2744:259`, 768 `2767:1399`, 390 `2767:1611` | see left | Proposed 2026-12-31 (its cover is accepted) |
+| Article: 1440 `2769:1602`, 768 `2769:1763`, 390 `2769:1920` | see left | Proposed 2026-12-31 |
+| Links: 1440 `2769:2102`, 768 `2769:2161`, 390 `2769:2220` | see left | Proposed 2026-12-31 |
 | About hero with the hill at full width, daylight `2750:472` and backlit `2752:409` | see left | Rejected 2026-12-31: they broke O4 |
 | About v2 · valley hero, 1440 | `2686:317` | Superseded by v3, archived |
 | About v3 · 1440, 768, 390 | `2709:15` `2712:14` `2712:314` | Approved 2026-12-30 |
