@@ -75,14 +75,16 @@ const av1 = 'video/mp4; codecs="av01.0.09M.08"';
           </template>
           <PauseButton class="pause" pause={strings.pause} play={strings.play} data-recording-pause />
         </div>
-        <div class="proof-body" data-reveal>
-          <p class="marker">{strings.proof}</p>
-          <h3>{strings.gardenTitle}</h3>
-          <p>{strings.gardenDescription}</p>
-          <dl>
-            {strings.facts.map((fact) => <div><dt>{fact.figure}</dt><dd>{fact.description}</dd></div>)}
-          </dl>
-          <TextLink href={gardenHref} label={strings.gardenLink} />
+        <div class="proof-shade">
+          <div class="proof-body" data-reveal>
+            <p class="marker">{strings.proof}</p>
+            <h3>{strings.gardenTitle}</h3>
+            <p>{strings.gardenDescription}</p>
+            <dl>
+              {strings.facts.map((fact) => <div><dt>{fact.figure}</dt><dd>{fact.description}</dd></div>)}
+            </dl>
+            <TextLink href={gardenHref} label={strings.gardenLink} />
+          </div>
         </div>
       </div>
     </div>
@@ -177,9 +179,9 @@ const av1 = 'video/mp4; codecs="av01.0.09M.08"';
         linear-gradient(90deg, color-mix(in srgb, var(--ground) 95%, transparent) 60%, color-mix(in srgb, var(--ground) 55%, transparent) 70%, color-mix(in srgb, var(--ground) 12%, transparent) 82%, color-mix(in srgb, var(--ground) 5%, transparent));
     }
     .recording :global(.pause) { top: 4rem; right: max(var(--gutter), (100% - var(--content-max)) / 2); }
-    .proof-body { position: relative; }
-    /* Grows with the proof, so a longer text in another language never lands on a bright screenshot. */
-    .proof-body::before { content: ''; position: absolute; inset: -14rem -100vw calc(-1 * var(--section-pad)); z-index: -1; background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 90%, transparent) 12.5rem, color-mix(in srgb, var(--ground) 96%, transparent)); }
+    /* Keep the full-width shade outside the reveal's stacking context so it stays behind the rows. */
+    .proof-shade { position: relative; }
+    .proof-shade::before { content: ''; position: absolute; inset: -14rem -100vw calc(-1 * var(--section-pad)); z-index: -1; background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 90%, transparent) 12.5rem, color-mix(in srgb, var(--ground) 96%, transparent)); }
   }
 
   /* Without JavaScript nothing opens or plays: every row is open and the frame is still. */
