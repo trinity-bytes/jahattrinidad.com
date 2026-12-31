@@ -66,7 +66,17 @@ On the red state the fixed green button clashed. The owner reasons from how colo
 
 Built as a prototype because stills cannot show rhythm. Dragging makes background and accent follow the hand, and that is where the spark finally appeared: play, inside a sober system. **Verdict:** "me encanta".
 
+## 9. The closing: each thing where it contributes
+
+1. The daylight town photo at full width fell first: colors not in harmony, and an Instagram file does not hold at that size. The owner corrected an over-reading of that "no": it was about that photo in that use, not about landscapes.
+2. Four footers were drawn from references in the owner's Inspiration Garden. The illustration worked, but as the background of the call to action. The photo cards convinced most, and still read as a photographer's portfolio: "la narrativa ahí no cuadra".
+3. A single photo with a reason ("The same hills, for real") was worse: a forced excuse and a redundancy with the drawing above. "¿Qué aporta? Nada."
+4. What settled it was to stop asking the footer to tell a story. One strong moment in the closing, a quiet footer, and the photos in About. **Verdict on the split:** "cada cosa en donde aporta y no forzar narrativas".
+
 ## How the owner decides (useful next time)
+
+- Asks of every image what it adds. A clever link between two elements does not justify showing the same thing twice.
+- A "no" covers that piece in that use. Do not widen it.
 
 - Decides by seeing. Draw it, put it beside the current version, then ask.
 - Offers ideas loosely ("solo son ideas") that often hold the solution. Develop them before proposing others.
