@@ -121,7 +121,8 @@ Since 2026-12-30 the page "Proposal · Oxapampa" (`2628:14`) holds only the curr
 | About v2 · 768 | `2699:598` | Superseded by v3, archived |
 | Hero fit test · 360 × 640 | `2694:399` | Drawn 2026-12-30 |
 | Work index `2743:7377`, project page (Viora) `2745:315`, Notes index `2744:259`, 1440 | see left | Proposed 2026-12-30 |
-| About hero with the forest hill `2750:472`, 1440 | see left | Proposed 2026-12-30, replaces the valley photo if approved |
+| About hero with the backlit forest hill `2752:409`, 1440 | see left | Proposed 2026-12-31, recommended; replaces the valley photo if approved |
+| About hero with the forest hill in daylight `2750:472`, 1440 | see left | Proposed 2026-12-30; its trees look soft on screens wider than 1440 px |
 | About v2 · valley hero, 1440 | `2686:317` | Superseded by v3, archived |
 | About v3 · 1440, 768, 390 | `2709:15` `2712:14` `2712:314` | Approved 2026-12-30 |
 | Closing 6b · same, large name in pale green `#C7D9C9`, 1440 | `2674:310` | Comparison only; superseded by closing 7 |
