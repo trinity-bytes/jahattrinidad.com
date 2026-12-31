@@ -32,8 +32,8 @@ Route: inline, unless noted. Method (owner, L3): every visual section is written
 - [x] T4 — Work cards that open in place (S7). Commit `fcdd94e`
 - [x] T5 — What you get with the recording, re-encoded to 1.5 MB or less and loaded only near the viewport (S8). Commit `f571b58`
 - [x] T6 — Experience with the diploma, About card, Notes with the external post (S9, S10, S13). Commit `69a69d1`
-- [x] T7 — Remove the lens once nothing on the Home uses it: `Lens`, `lens/`, `lens-keys`, annotations, `data-show`, Inside-only strings, and the `CLAUDE.md` rules that describe them (S3)
-- [x] T8 — About page (S12, S13)
+- [x] T7 — Remove the lens once nothing on the Home uses it: `Lens`, `lens/`, `lens-keys`, annotations, `data-show`, Inside-only strings, and the `CLAUDE.md` rules that describe them (S3). Commit `8b6bc67`
+- [x] T8 — About page (S12, S13). Commit `473a174`
 - [ ] T9 — Figma: boards for the remaining pages at 1440, 768 and 390, using the components Codex is building; owner approval (S15). Can start once the design system is ready, in parallel with T3–T8
 - [ ] T10 — Code of the remaining pages, removal of the old covers and page hero, and the texts about the lens in `portfolio.mdx` (en, es, pt) (S15)
 - [ ] T11 — Release checks: three sizes, three languages, keyboard and screen reader names, contrast, reduced motion, loading weight against the live site, share images; mark D1, D2, D5, D11 and D18 as superseded; rewrite the README, which still describes the lens, with new screenshots (S1)
