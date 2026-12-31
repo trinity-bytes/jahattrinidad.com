@@ -1,0 +1,56 @@
+# Figma in step with the Oxapampa code
+
+Objective: every current page of the Figma file shows the site as it is built on `feat/oxapampa-redesign`, and the previous design is kept apart. File `gq6glEp9QrPOnEyYG9dldh`. Records commit on the same branch; no source code changes.
+Check: screenshots of the nodes against the captures of the built site, `figma/built/<page>-<width>.png` in the session scratch folder given in each prompt.
+
+## Specs
+
+- **S1 — Everything at once, with helpers.** "en realidad seria para actualizar todo el figma de una vez. apoyate de un subagente codex con herdr para que te ayude, y usa los subagentes que necesites"
+- **S2 — What wins.** Where a board and the code differ, the code is right: the owner approved the boards and the differences are recorded in `odd/tasks/oxapampa-redesign.md` (Log, T3 to T11). Texts come from the code, in English: `src/lib/i18n.ts` and `src/content/`. No invented copy, figures or claims.
+- **S3 — One surface per writer.** Each writer changes only the nodes named in its task. Only T2 changes variables, styles and components. Nobody edits the repository or runs git, except the parent.
+- **S4 — Nothing is deleted.** What is no longer current moves to an archive page or is marked in its name; a named version of the file is saved before and after. A layer inside a current board that the code no longer has may be removed from that board: the saved version keeps it.
+- **S5 — Editable and bound.** Real text, auto layout, components, and fills, text and spacing bound to the existing variables and text styles. Never paste a capture of the built site into the file, not even as a hidden layer.
+- **S6 — Known problem.** Overrides on instances cloned from another page do not show in the owner's Figma, even when the screenshots look right. Create instances from the local component, and use component properties, modes and variables instead of loose overrides.
+- **S7 — Modes.** A new board or component frame sets the Color collection to "Oxapampa light" (`2730:0`), and its dark surfaces to "Oxapampa dark" (`2730:1`); otherwise it turns cream. Set the Breakpoint mode of its width.
+- **S8 — Photos (O4).** The owner's photos are sharp only up to about 700 px wide; larger, only blurred, darkened and with grain. No generated images.
+- **S9 — English.** Everything written in the file is in English, in sentence case, without the words "proposed" or "proposal" on what is approved.
+
+## Tasks
+
+- [ ] T1 — Order of the file: pages renamed and sorted, approved sections renamed, share cards moved to Brand, discarded pieces archived (S4, S9). Route: parent
+- [ ] T2 — Design system and Brand pages (S2 to S9). Route: Codex in Herdr, reason: independent unit, asked for by the owner (S1)
+- [ ] T3 — Boards of Home, the hero states and About. Route: delegated, independent unit
+- [ ] T4 — Boards of Work and the project pages. Route: delegated, independent unit
+- [ ] T5 — Boards of Notes, the article, Links and the covers. Route: delegated, independent unit
+- [ ] T6 — Seam check over the whole file, records and `CLAUDE.md` with the new page names. Route: parent
+
+### T2 in detail
+
+Design system (`2501:136`), section "Oxapampa · components" (`2730:1234`). The section holds each component set on the left and a reading view on the right (`2736:1263`); keep that structure.
+
+1. Correct what exists against the code: the open cards of Mink'a and Tranqui still say "Proposed copy" (their texts are `stackSummary`, `myPart` and `keyDecision` in `src/content/projects/minka.mdx` and `tranqui.mdx`); the project card also needs Inspiration Garden, closed and open, on the violet flower (`work/looks.ts`); the published row needs the version with a photo that the Notes page uses; the nav needs the state over a light page (glass bar, `Nav.astro`) with About in it.
+2. Add the components that Work, the project pages, Notes, the article and Links brought, each at 1440, 768 and 390 when it changes with the width:
+   page cover (`PageCover.astro`: About, Work, Notes); project cover with its screen (`project/ProjectCover.astro`, `ProjectStage.astro`), with the looks of Mink'a, Viora, Tranqui, the Garden and the plain green one; project facts; decision (`project/Decisions.astro`); feature with its button (`project/Features.astro`); next project (`project/NextProject.astro`), with a look and plain; project row (`work/MoreProjects.astro`); experiment row (`work/Experiments.astro`); article cover (`notes/ArticleCover.astro`), with and without photo; table of contents (`notes/ArticleContents.astro`), list and closed fold; code block (its ground is `neutral/ground`: do not change `color/footer`, which the footer uses as mist); link card of the Links page (`_views/Links.astro`).
+3. Interactive ones carry default, hover, pressed and focus. Tap areas of 44 px or more at 768 and 390.
+4. Components that only the previous design uses say "Deprecated after the Oxapampa release" in their description.
+
+Brand (`2005:130`), section "Oxapampa · brand" (`2737:14`):
+
+1. Foundations v2 (`2739:14`): replace what is no longer true and add what the design gained: one language for covers (the word crosses a sharp window of about 700 px over the same photo blurred, behind its subject); the look of each project, with the Garden; the lighter accent for small text over a photo (62% accent, 38% white); how a photo melts into the green in an article's share card. In the contrast table, the pairs under "Below threshold" that the code already solves are corrected: the About word is 3.12 at its worst, small accent text over a photo 4.76 or more, texts of the share cards 6.37 or more.
+2. GitHub preview (`2737:50`), LinkedIn banner (`2737:15`), X banner (`2737:18`) and Figma thumbnail (`2737:58`): bring them to the language of the approved share cards (section "Share cards", `2779:832`). They stay marked "Proposed": the owner has not approved them. Keep sizes and safe areas.
+3. The favicon does not change.
+
+### T3 to T5 in detail
+
+For each board: compare it with the capture of its page and width, list the differences, and correct the board. Then compare again. Differences already known are in the Log of `odd/tasks/oxapampa-redesign.md`. Among them:
+
+- T3: the About cover is the sharp window over the blurred hill (accepted boards `2753:409` and `2759:409`), not the large photo of `2709:15`, `2712:14` and `2712:314`; the open cards of the Home; the Notes list of the Home; the fit test `2694:399`.
+- T4: the featured cards of Work follow the order Mink'a, Viora, Tranqui, Garden, and the Garden stands on the violet flower with a "Key decision" line; the texts of the Portfolio row; small accent text over a photo is lighter; the decisions of a project page have no technical line under them. The texts of the Viora page come from its content entry.
+- T5: dates in sentence case; photos in the rows; the author card is gone; the article shows its whole structure (contents list, headings, sources, "Keep reading", Contact), with its text complete; Links with its networks as words; the covers of 1440 and 390 in the section "Covers" match the ones on their boards.
+
+When a board is correct, its name is `<Page> · <width> · approved 2026-12-31`, or keeps 2026-12-30 for Home and About. Its section already has its final name (T1).
+
+## Log
+
+- **L1 (2026-12-31), owner:** "en realidad seria para actualizar todo el figma de una vez. apoyate de un subagente codex con herdr para que te ayude, y usa los subagentes que necesites"
+- 2026-12-31: state found. Variables match `tokens.css` (exception: `color/footer`, mist in Figma for the footer and ground in the code, which uses it only behind code blocks). The Oxapampa components cover only Home and About. The brand section holds share cards that the approved ones replace. Boards were never brought back in line with the code after T4 to T11.
