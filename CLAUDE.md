@@ -14,8 +14,8 @@ enforces this mechanically on every `npm run check` and fails the build on
 a violation.
 
 If you need data from a collection, call one of the exported functions in
-`src/lib/content.ts` (`listProjects`, `listPosts`, `listNotes`, `listLinks`, `getProject`,
-`getPost`, `projectRoutes`, `postRoutes`, `getTranslationGroup`,
+`src/lib/content.ts` (`listProjects`, `listPosts`, `listNotes`, `listPublished`, `listLinks`,
+`getProject`, `getPost`, `projectRoutes`, `postRoutes`, `getTranslationGroup`,
 `getReadingTime`, `renderEntry`). If the function you need does not exist
 yet, add it there — do not reach around it.
 

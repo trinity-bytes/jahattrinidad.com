@@ -132,7 +132,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
         <div class="article-end">
           {(entry.data.updatedDate || entry.data.tags.length > 0) && <p class="updated">{entry.data.updatedDate && <span>{t.post.updated} {formatDate(entry.data.updatedDate, lang)}</span>}{entry.data.updatedDate && entry.data.tags.length > 0 && <span aria-hidden="true"> · </span>}{entry.data.tags.join(' · ')}</p>}
           <div class="author"><Image class="avatar" src={profile} alt="" width={112} height={112} densities={[1, 2]} loading="lazy" /><div><p class="author-name">{t.post.author}</p><p class="author-role">{t.post.authorRole}</p><Button href={`${localizedPath(lang, '/')}#contact`} label={t.post.write} icon="arrow-right" /></div></div>
-          {morePosts.length > 0 && <div class="more"><h2>{t.post.keepReading}</h2><ul>{morePosts.map(({ entry: post, readingTime }) => <li><PostRow detailed href={entryPath('posts', post.data.lang, entrySlug(post))} title={post.data.title} type={post.data.type} typeLabel={t.notes[post.data.type]} meta={`${formatDate(post.data.publishDate, lang)} · ${t.post.readingTime(readingTime)}`} /></li>)}</ul></div>}
+          {morePosts.length > 0 && <div class="more"><h2>{t.post.keepReading}</h2><ul>{morePosts.map(({ entry: post, readingTime }) => <li><PostRow href={entryPath('posts', post.data.lang, entrySlug(post))} title={post.data.title} typeLabel={t.notes[post.data.type]} meta={`${formatDate(post.data.publishDate, lang)} · ${t.post.readingTime(readingTime)}`} /></li>)}</ul></div>}
         </div>
       </article>
     </div>

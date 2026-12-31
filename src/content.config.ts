@@ -160,6 +160,20 @@ const posts = defineCollection({
   }),
 });
 
+// Posts published on other sites, picked by hand: the Home lists them beside the articles. No embeds, no network APIs.
+const externalPosts = defineCollection({
+  loader: file('src/content/external-posts.json'),
+  schema: z.object({
+    id: z.string(),
+    source: z.enum(['linkedin']),
+    url: z.url(),
+    publishDate: z.coerce.date(),
+    /** Language of the post itself. The title is ours, in the three locales. */
+    contentLang: z.enum(LOCALES),
+    title: z.object({ en: z.string(), es: z.string(), pt: z.string() }),
+  }),
+});
+
 const links = defineCollection({
   loader: file('src/content/links.json'),
   schema: z.object({
@@ -188,16 +202,14 @@ const experience = defineCollection({
       tags: z.array(z.string()).default([]), // visible Outside tags
       tools: z.array(z.string()).default([]), // Inside tags
       // The "what carries over to your team" item this role produced, if any.
-      // `insideTitle` is the Inside lens's own line ("What carries into how I build").
+      // `practice` completes "In how I build: …".
       carriesOver: z
-        .object({ title: z.string(), insideTitle: z.string().optional(), from: z.string(), order: z.number().int() })
+        .object({ title: z.string(), practice: z.string(), from: z.string(), order: z.number().int() })
         .optional(),
-      // Inside annotation on one of this role's tags: `tag` names the chip it points at.
-      toolNote: z.object({ tag: z.string(), title: z.string(), note: z.string() }).optional(),
       image: image().optional(),
       imageAlt: z.string().optional(),
       order: z.number().int(),
     }),
 });
 
-export const collections = { projects, posts, links, experience };
+export const collections = { projects, posts, externalPosts, links, experience };

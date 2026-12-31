@@ -9,8 +9,7 @@
     "end": "2023-12",
     "description": "Designed a course that introduced students to web development and content creation tools.",
     "tags": ["Teaching", "Web development"],
-    "carriesOver": { "title": "Explaining hard things simply", "insideTitle": "Writing docs a beginner can follow", "from": "from teaching a secondary school course, 2023", "order": 1 },
-    "toolNote": { "tag": "Web development", "title": "[method · course design]", "note": "web basics for secondary students" },
+    "carriesOver": { "title": "Explaining hard things simply", "practice": "Docs a beginner can follow.", "from": "From teaching a secondary school course, 2023", "order": 1 },
     "order": 1
   },
   {
@@ -23,7 +22,7 @@
     "end": "2023",
     "description": "Monitored 30+ cameras and ran the office’s social media, giving the patrol team’s work visibility.",
     "tags": ["Community management", "Reporting"],
-    "carriesOver": { "title": "Listening to real users", "insideTitle": "Turning user feedback into reports", "from": "from running a municipality’s community channels, 2022–2023", "order": 3 },
+    "carriesOver": { "title": "Listening to real users", "practice": "User feedback turned into reports.", "from": "From running a municipality’s community channels, 2022–2023", "order": 3 },
     "order": 2
   },
   {
@@ -36,7 +35,7 @@
     "end": "2022",
     "description": "Built the brand from market research up, then its social media and print materials.",
     "tags": ["Branding", "Graphic design"],
-    "carriesOver": { "title": "Brand and visual design", "insideTitle": "Visual systems, from research up", "from": "from three years as a graphic designer, 2019–2022", "order": 2 },
+    "carriesOver": { "title": "Brand and visual design", "practice": "Visual systems, built from research up.", "from": "From three years as a graphic designer, 2019–2022", "order": 2 },
     "order": 3
   },
   {
@@ -49,7 +48,6 @@
     "end": "2022",
     "description": "Redesigned the brand identity across TV broadcast and social media.",
     "tags": ["Brand identity", "vMix"],
-    "toolNote": { "tag": "vMix", "title": "[tool · vMix]", "note": "live video production for broadcast" },
     "order": 4
   },
   {
@@ -73,7 +71,7 @@
     "start": "2024",
     "description": "Performing for big audiences turned stage nerves into confidence, and keeps me growing beyond tech.",
     "tags": ["Stage presence", "Interpersonal skills"],
-    "carriesOver": { "title": "Presenting with confidence", "insideTitle": "Demoing work in front of a crowd", "from": "from singing on stage with the UPC choir, 2024–now", "order": 4 },
+    "carriesOver": { "title": "Presenting with confidence", "practice": "Demos in front of a crowd.", "from": "From singing on stage with the UPC choir, 2024–now", "order": 4 },
     "image": "./experience/upc-choir.jpg",
     "imageAlt": "Jahat singing a solo with arms open in front of the UPC choir at an outdoor performance.",
     "order": 6
@@ -88,6 +86,8 @@
     "end": "2026",
     "description": "Our team of six won with Willay, a proposed early-warning system for mudslides in East Lima. I worked on the alert protocol and the WhatsApp and SMS bot for neighbours.",
     "tags": ["Innovation"],
+    "image": "./experience/hackathon-diploma.jpg",
+    "imageAlt": "Diploma in Spanish from UPC, held in one hand: “Primer Puesto”, first place, Challenge for Change UPC 2026.",
     "order": 7
   },
   {
@@ -147,8 +147,7 @@
     "end": "2023-12",
     "description": "Diseñé un curso que introdujo a estudiantes al desarrollo web y a herramientas de creación de contenido.",
     "tags": ["Enseñanza", "Desarrollo web"],
-    "carriesOver": {"title": "Explicar lo difícil con sencillez", "insideTitle": "Escribir documentación que un principiante pueda seguir", "from": "de enseñar un curso de secundaria, 2023", "order": 1},
-    "toolNote": {"tag": "Desarrollo web", "title": "[método · diseño de cursos]", "note": "fundamentos web para estudiantes de secundaria"},
+    "carriesOver": {"title": "Explicar lo difícil con sencillez", "practice": "Documentación que un principiante puede seguir.", "from": "De enseñar un curso de secundaria, 2023", "order": 1},
     "order": 1
   },
   {
@@ -161,7 +160,7 @@
     "end": "2023",
     "description": "Monitoreé más de 30 cámaras y gestioné las redes sociales de la oficina, dando visibilidad al trabajo del equipo de patrullaje.",
     "tags": ["Gestión de comunidad", "Informes"],
-    "carriesOver": {"title": "Escuchar a usuarios reales", "insideTitle": "Convertir comentarios de usuarios en informes", "from": "de gestionar los canales comunitarios de una municipalidad, 2022–2023", "order": 3},
+    "carriesOver": {"title": "Escuchar a usuarios reales", "practice": "Comentarios de usuarios convertidos en informes.", "from": "De gestionar los canales comunitarios de una municipalidad, 2022–2023", "order": 3},
     "order": 2
   },
   {
@@ -174,7 +173,7 @@
     "end": "2022",
     "description": "Construí la marca desde la investigación de mercado y después sus redes sociales y materiales impresos.",
     "tags": ["Branding", "Diseño gráfico"],
-    "carriesOver": {"title": "Marca y diseño visual", "insideTitle": "Sistemas visuales desde la investigación", "from": "de tres años como diseñador gráfico, 2019–2022", "order": 2},
+    "carriesOver": {"title": "Marca y diseño visual", "practice": "Sistemas visuales construidos desde la investigación.", "from": "De tres años como diseñador gráfico, 2019–2022", "order": 2},
     "order": 3
   },
   {
@@ -187,7 +186,6 @@
     "end": "2022",
     "description": "Rediseñé la identidad de marca para la transmisión televisiva y las redes sociales.",
     "tags": ["Identidad de marca", "vMix"],
-    "toolNote": {"tag": "vMix", "title": "[herramienta · vMix]", "note": "producción de video en vivo para televisión"},
     "order": 4
   },
   {
@@ -211,7 +209,7 @@
     "start": "2024",
     "description": "Presentarme ante grandes públicos convirtió los nervios en confianza y me ayuda a seguir creciendo más allá de la tecnología.",
     "tags": ["Presencia escénica", "Habilidades interpersonales"],
-    "carriesOver": {"title": "Presentar con confianza", "insideTitle": "Mostrar el trabajo ante un público", "from": "de cantar en el escenario con el coro de la UPC, 2024–actualidad", "order": 4},
+    "carriesOver": {"title": "Presentar con confianza", "practice": "Demos frente a un público.", "from": "De cantar en el escenario con el coro de la UPC, 2024–actualidad", "order": 4},
     "image": "./experience/upc-choir.jpg",
     "imageAlt": "Jahat canta un solo con los brazos abiertos frente al coro de la UPC en una presentación al aire libre.",
     "order": 6
@@ -226,6 +224,8 @@
     "end": "2026",
     "description": "Ganamos, en un equipo de seis, con Willay: una propuesta de alerta temprana ante huaicos en Lima Este. Trabajé en el protocolo de alertas y en el bot de WhatsApp y SMS para los vecinos.",
     "tags": ["Innovación"],
+    "image": "./experience/hackathon-diploma.jpg",
+    "imageAlt": "Diploma de la UPC sostenido con una mano: “Primer Puesto”, Challenge for Change UPC 2026.",
     "order": 7
   },
   {
@@ -274,8 +274,7 @@
     "end": "2023-12",
     "description": "Criei um curso que apresentou aos alunos o desenvolvimento web e ferramentas de criação de conteúdo.",
     "tags": ["Ensino", "Desenvolvimento web"],
-    "carriesOver": {"title": "Explicar o difícil de forma simples", "insideTitle": "Escrever documentação que iniciantes possam seguir", "from": "de lecionar um curso no ensino médio, 2023", "order": 1},
-    "toolNote": {"tag": "Desenvolvimento web", "title": "[método · criação de cursos]", "note": "fundamentos web para estudantes do ensino médio"},
+    "carriesOver": {"title": "Explicar o difícil de forma simples", "practice": "Documentação que um iniciante consegue seguir.", "from": "De lecionar um curso no ensino médio, 2023", "order": 1},
     "order": 1
   },
   {
@@ -288,7 +287,7 @@
     "end": "2023",
     "description": "Monitorei mais de 30 câmeras e cuidei das redes sociais do escritório, dando visibilidade ao trabalho da equipe de patrulha.",
     "tags": ["Gestão de comunidade", "Relatórios"],
-    "carriesOver": {"title": "Ouvir usuários reais", "insideTitle": "Transformar feedback de usuários em relatórios", "from": "da gestão dos canais comunitários de uma prefeitura, 2022–2023", "order": 3},
+    "carriesOver": {"title": "Ouvir usuários reais", "practice": "Comentários de usuários transformados em relatórios.", "from": "Da gestão dos canais comunitários de uma prefeitura, 2022–2023", "order": 3},
     "order": 2
   },
   {
@@ -301,7 +300,7 @@
     "end": "2022",
     "description": "Construí a marca a partir de pesquisa de mercado e depois suas redes sociais e materiais impressos.",
     "tags": ["Branding", "Design gráfico"],
-    "carriesOver": {"title": "Marca e design visual", "insideTitle": "Sistemas visuais desde a pesquisa", "from": "de três anos como designer gráfico, 2019–2022", "order": 2},
+    "carriesOver": {"title": "Marca e design visual", "practice": "Sistemas visuais construídos a partir da pesquisa.", "from": "De três anos como designer gráfico, 2019–2022", "order": 2},
     "order": 3
   },
   {
@@ -314,7 +313,6 @@
     "end": "2022",
     "description": "Redesenhei a identidade da marca para a transmissão de TV e as redes sociais.",
     "tags": ["Identidade de marca", "vMix"],
-    "toolNote": {"tag": "vMix", "title": "[ferramenta · vMix]", "note": "produção de vídeo ao vivo para transmissão"},
     "order": 4
   },
   {
@@ -338,7 +336,7 @@
     "start": "2024",
     "description": "Cantar para grandes públicos transformou o nervosismo em confiança e me ajuda a crescer além da tecnologia.",
     "tags": ["Presença de palco", "Habilidades interpessoais"],
-    "carriesOver": {"title": "Apresentar com confiança", "insideTitle": "Mostrar o trabalho diante de um público", "from": "de cantar no palco com o coro da UPC, 2024–atualidade", "order": 4},
+    "carriesOver": {"title": "Apresentar com confiança", "practice": "Demos diante de um público.", "from": "De cantar no palco com o coro da UPC, 2024–atualidade", "order": 4},
     "image": "./experience/upc-choir.jpg",
     "imageAlt": "Jahat canta um solo de braços abertos diante do coro da UPC em uma apresentação ao ar livre.",
     "order": 6
@@ -353,6 +351,8 @@
     "end": "2026",
     "description": "Vencemos, em uma equipe de seis, com o Willay: uma proposta de alerta precoce para deslizamentos de lama no leste de Lima. Trabalhei no protocolo de alertas e no bot de WhatsApp e SMS para os moradores.",
     "tags": ["Inovação"],
+    "image": "./experience/hackathon-diploma.jpg",
+    "imageAlt": "Diploma da UPC em espanhol, segurado com uma mão: “Primer Puesto”, primeiro lugar, Challenge for Change UPC 2026.",
     "order": 7
   },
   {

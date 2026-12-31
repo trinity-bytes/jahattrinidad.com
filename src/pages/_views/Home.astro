@@ -5,8 +5,8 @@ import Hero from '../../components/sections/Hero.astro';
 import SelectedWork from '../../components/sections/SelectedWork.astro';
 import WhatYouGet from '../../components/sections/WhatYouGet.astro';
 import Experience from '../../components/sections/Experience.astro';
-import Notes from '../../components/sections/Notes.astro';
-import AboutBand from '../../components/sections/AboutBand.astro';
+import LatestNotes from '../../components/sections/LatestNotes.astro';
+import AboutCard from '../../components/sections/AboutCard.astro';
 import PageContact from '../../components/sections/PageContact.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
 import Reveal from '../../components/sections/Reveal.astro';
@@ -17,12 +17,11 @@ import {
   listExperience,
   listLinks,
   homeWorkProjects,
-  listNotes,
   listProjects,
+  listPublished,
   type Locale,
   type Project,
 } from '../../lib/content';
-import { OWNER_NAME } from '../../lib/consts';
 import { buildSeo, jsonLdGraph, personNode, profilePageNode, websiteNode } from '../../lib/seo';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
 import { profilePortraitUrl } from '../../lib/profile';
@@ -33,7 +32,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDictionary(lang);
-const copy = t.home.outside;
 
 const site = Astro.site;
 if (!site) {
@@ -42,10 +40,10 @@ if (!site) {
   );
 }
 
-const [allProjects, featuredProjects, posts, experience, links] = await Promise.all([
+const [allProjects, featuredProjects, published, experience, links] = await Promise.all([
   listProjects({ lang }),
   listProjects({ lang, featuredOnly: true }),
-  listNotes({ lang, order: 'newest', limit: 3 }),
+  listPublished({ lang, limit: 4 }),
   listExperience(lang),
   listLinks(),
 ]);
@@ -115,30 +113,13 @@ const personSchema = jsonLdGraph([
     allProjectsHref={workPath}
   />
   <WhatYouGet strings={t.home.values} gardenHref={entryPath('projects', lang, 'inspiration-garden')} />
-  <Experience
+  <Experience lang={lang} strings={t.home.experience} labels={t.experience} entries={experience} />
+  <AboutCard strings={t.home.about} href={localizedPath(lang, '/about/')} />
+  <LatestNotes
     lang={lang}
-    marker={copy.experience.marker}
-    headline={copy.experience.headline}
-    sub={copy.experience.sub}
-    strings={t.experience}
-    inside={t.home.inside.experience}
-    entries={experience}
-  />
-  <AboutBand
-    marker={t.home.about.marker}
-    heading={t.home.about.heading}
-    text={t.home.about.text}
-    linkLabel={t.home.about.link}
-    href={localizedPath(lang, '/about/')}
-    name={OWNER_NAME}
-  />
-  <Notes
-    lang={lang}
-    marker={copy.notes.marker}
-    headline={t.home.notesHeadline}
-    strings={t.notes}
-    inside={t.home.inside.notes}
-    posts={posts.map((item) => ({ ...item, href: entryPath('posts', item.entry.data.lang, entrySlug(item.entry)) }))}
+    strings={t.home.notes}
+    labels={{ ...t.notes, ...t.common, readingTime: t.post.readingTime }}
+    published={published}
     allWritingHref={notesPath}
   />
   <PageContact lang={lang} links={links.map((link) => link.data)} />

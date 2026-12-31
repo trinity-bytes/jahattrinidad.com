@@ -7,29 +7,10 @@ import type { ChatCopy } from './chat/script';
 import { es } from './dictionaries/es';
 import { pt } from './dictionaries/pt';
 
-interface InsideNote {
-  title: string;
-  note: string;
-}
-
-/** Inside-only copy of the lower sections: what differs from HomeLensCopy, plus their annotations. */
-interface InsideLowerCopy {
-  experience: { carriesOver: string; notesLabel: string };
-  notes: { notesLabel: string; annotations: Record<'feed' | 'collection' | 'callSite', InsideNote> };
-}
-
 interface HomeLensCopy {
   work: {
     marker: string;
     seeAll: (count: number) => string;
-  };
-  experience: {
-    marker: string;
-    headline: string;
-    sub: string;
-  };
-  notes: {
-    marker: string;
   };
 }
 
@@ -121,18 +102,18 @@ export interface Dictionary {
       pause: string;
       play: string;
     };
-    notesHeadline: string;
-    /** Band between Experience and Notes that links to the About page (approved 2026-11-27); same copy in both views. */
-    about: { marker: string; heading: string; text: string; link: string };
+    /** Notes: articles of this site and posts on other sites (Figma 2723:15). */
+    notes: { marker: string; headline: string; latest: string; also: string; inLanguage: Record<Locale, string> };
+    experience: { marker: string; headline: string; sub: string };
+    /** Card that links to the About page (Figma 2658:505). */
+    about: { marker: string; heading: string; text: string; link: string; photosAlt: string };
     outside: HomeLensCopy;
-    inside: Omit<HomeLensCopy, 'work' | 'experience' | 'notes'> & {
+    inside: Omit<HomeLensCopy, 'work'> & {
       work: HomeLensCopy['work'] & {
         headline: string;
         /** Labels of the Inside card rows; the row text is project content. */
         rowLabels: { stack: string; owned: string; decision: string };
       };
-      experience: HomeLensCopy['experience'] & InsideLowerCopy['experience'];
-      notes: HomeLensCopy['notes'] & InsideLowerCopy['notes'];
     };
   };
   work: {
@@ -190,7 +171,6 @@ export interface Dictionary {
     writingHeading: string;
     essay: string;
     tutorial: string;
-    writingLatest: string;
     elsewhereLatest: string;
     allWriting: string;
     rssFeed: string;
@@ -198,6 +178,8 @@ export interface Dictionary {
   };
   experience: {
     carriesOver: string;
+    /** Line under a skill: how it shows in the work. */
+    inPractice: (what: string) => string;
     now: string;
     groups: Record<'work' | 'volunteering' | 'beyond-class' | 'education', string>;
   };
@@ -381,26 +363,30 @@ export const en: Dictionary = {
       pause: 'Pause the background video',
       play: 'Play the background video',
     },
-    notesHeadline: 'Notes on building things',
+    experience: {
+      marker: 'Experience',
+      headline: 'Where I’ve already shown up',
+      sub: 'Work, volunteering and what I do beyond class — and what each one left behind.',
+    },
+    notes: {
+      marker: 'Notes',
+      headline: 'Notes on building things',
+      latest: 'Latest article',
+      also: 'Also published',
+      inLanguage: { en: 'in English', es: 'in Spanish', pt: 'in Portuguese' },
+    },
     about: {
-      marker: '05 — ABOUT',
+      marker: 'About',
       heading: 'I took things apart. Now I build them.',
       text: 'Curious since I was a kid, I took apart everything to see how it worked inside. Then came graphic design, teaching, and now Software Engineering at UPC.',
       link: 'More about me',
+      photosAlt: 'Two photos that join into one: hands forming a heart around a waterfall in the forest.',
     },
     // Markers and non-draft-copy text follow the Home boards 2191:86 and 2191:503.
     outside: {
       work: {
         marker: '03 — SELECTED WORK',
         seeAll: (count) => `See all projects · ${count}`,
-      },
-      experience: {
-        marker: '04 — EXPERIENCE',
-        headline: 'Where I’ve already shown up',
-        sub: 'Work, volunteering and what I do beyond class — and what each one left behind.',
-      },
-      notes: {
-        marker: '06 — NOTES',
       },
     },
     inside: {
@@ -409,23 +395,6 @@ export const en: Dictionary = {
         headline: 'How each one is made',
         seeAll: (count) => `See all projects · ${count}`,
         rowLabels: { stack: 'Stack', owned: 'What I owned', decision: 'Key decision' },
-      },
-      experience: {
-        marker: '04 — EXPERIENCE · WHAT IT TRAINED',
-        headline: 'What each job left in my toolkit',
-        sub: 'Brand work taught me systems, teaching taught me to explain, and running community channels taught me to listen to users. I use all three every time I build.',
-        carriesOver: 'What carries into how I build',
-        notesLabel: 'Experience tool notes',
-      },
-      notes: {
-        marker: '06 — NOTES · HOW A POST GETS PUBLISHED',
-        notesLabel: 'Notes pipeline notes',
-        // Facts: src/pages/rss.xml.ts, the posts collection in src/content.config.ts, listPosts in src/lib/content.ts.
-        annotations: {
-          feed: { title: '[feed · /rss.xml]', note: '@astrojs/rss · generated at build' },
-          collection: { title: '[MDX · content collection]', note: 'src/content/posts/*.mdx, glob loader' },
-          callSite: { title: '[one call site · both rows]', note: 'src/lib/content.ts · boundary-checked' },
-        },
       },
     },
   },
@@ -484,7 +453,6 @@ export const en: Dictionary = {
     writingHeading: 'Essays and tutorials',
     essay: 'Essay',
     tutorial: 'Tutorial',
-    writingLatest: 'Writing · Latest',
     elsewhereLatest: 'Elsewhere · Latest posts',
     allWriting: 'All writing',
     rssFeed: 'RSS feed',
@@ -496,6 +464,7 @@ export const en: Dictionary = {
   // Experience board 2191:236; the "carries over" label is the approved D14 copy.
   experience: {
     carriesOver: 'What carries over to your team',
+    inPractice: (what) => `In how I build: ${what}`,
     now: 'now',
     groups: { work: 'Work', volunteering: 'Volunteering', 'beyond-class': 'Beyond class', education: 'Education' },
   },
