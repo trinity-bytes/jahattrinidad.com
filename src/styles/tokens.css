@@ -27,50 +27,66 @@
     --ground-name: #0f1f0c;
     --white: #ffffff;
     --dusk-sun: #3a4117;
+    /* Oxapampa (openspec/changes/oxapampa-direction): the forest stays, the flower changes. */
+    --mist: #eff3ee;
+    --cloud: #bec5c4;
+    --hairline-cool: #c9d3c9;
+    --flower-yellow: #e5bb46;
+    --flower-coral: #f1524a;
+    --flower-coral-light: #f28272;
+    --flower-violet: #694ac2;
+    --flower-lilac: #ac77d6;
+    --flower-lilac-light: #bd90e0;
+    /* Each project gives its accent, and the darkest tone of its screenshot as the veil over its photo. */
+    --project-minka: #32c86e;
+    --project-viora: var(--flower-yellow);
+    --project-tranqui: #5aa5fa;
+    --veil-minka: var(--green-950);
+    --veil-viora: #1a1208;
+    --veil-tranqui: #081629;
+    --veil-garden: #120e24;
     /* Historical Inspiration Garden UI, shown only in the case study's era comparison. */
     --garden-era-sky-start: #e9e3f3;
     --garden-era-light: #f6f3fa;
     --garden-era-dark: #1c1830;
     --garden-era-ink: #2a2140;
 
-    --color-bg: light-dark(var(--cream), var(--green-950));
-    --color-surface: light-dark(var(--sand), var(--green-900));
-    --color-card: light-dark(var(--card), var(--green-900));
-    --color-card-alt: light-dark(var(--card), var(--green-950));
-    /* The summary card inside the chat card: white on cream, one step darker than the card Inside. */
-    --color-card-raised: light-dark(var(--white), var(--green-950));
+    --color-bg: light-dark(var(--mist), var(--green-950));
+    --color-surface: light-dark(var(--white), var(--green-900));
+    --color-card: light-dark(var(--white), var(--green-900));
+    --color-card-alt: light-dark(var(--mist), var(--green-950));
+    /* The summary card inside the chat card. */
+    --color-card-raised: light-dark(var(--white), var(--green-900));
     --color-heading: light-dark(var(--green-950), var(--white));
-    --color-text: light-dark(var(--green-950), var(--green-200));
-    --color-text-muted: light-dark(var(--green-700), var(--green-300));
-    --color-border: light-dark(var(--hairline-warm), var(--green-700));
-    --color-tag-border: light-dark(var(--green-500), var(--green-700));
-    /* Experience chips: Inside they turn sun yellow (Home Inside board 2191:503). */
-    --color-chip-border: light-dark(var(--green-500), color-mix(in srgb, var(--sun) 45%, transparent));
-    /* Post rules and chips: Outside they are ink, Inside green (Home Inside board 2191:503). */
-    --color-rule: light-dark(var(--green-950), var(--green-700));
-    --color-tutorial-chip: light-dark(var(--sun-soft), var(--green-950));
-    --color-tutorial-chip-text: light-dark(var(--green-950), var(--green-200));
-    --color-chip-text: light-dark(var(--green-700), var(--sun));
+    --color-text: light-dark(var(--green-950), var(--white));
+    --color-text-muted: light-dark(var(--green-700), var(--cloud));
+    --color-border: light-dark(var(--hairline-cool), var(--green-700));
+    --color-tag-border: light-dark(var(--green-500), var(--green-200));
+    --color-chip-border: light-dark(var(--green-500), var(--green-200));
+    --color-rule: light-dark(var(--green-900), var(--white));
+    --color-tutorial-chip: light-dark(var(--mist), var(--green-900));
+    --color-tutorial-chip-text: light-dark(var(--green-950), var(--white));
+    --color-chip-text: light-dark(var(--green-700), var(--green-200));
     --color-placeholder: light-dark(color-mix(in srgb, var(--green-900) 70%, transparent), color-mix(in srgb, var(--green-300) 70%, transparent));
-    --color-accent: light-dark(var(--green-950), var(--green-300));
+    --color-accent: light-dark(var(--green-950), var(--flower-yellow));
     --color-accent-text: light-dark(var(--white), var(--green-950));
     /* One background step for hovered and pressed controls. */
-    --color-accent-hover: light-dark(var(--green-800), var(--green-200));
+    --color-accent-hover: light-dark(var(--green-800), color-mix(in srgb, var(--flower-yellow) 85%, var(--white)));
     /* Current page or language pill, nav glass, control outlines and the menu scrim. */
     --color-current: light-dark(color-mix(in srgb, var(--color-heading) 8%, transparent), color-mix(in srgb, var(--color-heading) 12%, transparent));
     --color-glass: light-dark(color-mix(in srgb, var(--color-bg) 82%, transparent), color-mix(in srgb, var(--color-bg) 78%, transparent));
     --color-control-border: color-mix(in srgb, var(--color-heading) 35%, transparent);
     --color-scrim: light-dark(color-mix(in srgb, var(--green-950) 32%, transparent), color-mix(in srgb, var(--green-950) 50%, transparent));
     /* Proof figures and the essay chip. */
-    --color-highlight: light-dark(var(--sun-soft), var(--green-300));
+    --color-highlight: var(--flower-yellow);
     --color-highlight-text: var(--green-950);
     --color-essay-chip: var(--green-200);
     --color-essay-chip-text: var(--green-950);
-    --color-focus: light-dark(var(--green-700), var(--green-300));
-    --color-signal: var(--sun);
-    --color-light-sun: var(--sun-soft);
-    --color-light-warm: light-dark(var(--sun-soft), var(--dusk-light));
-    --color-light-leaf: light-dark(var(--leaf-light), var(--centre-light));
+    --color-focus: light-dark(var(--green-700), var(--white));
+    --color-signal: light-dark(var(--flower-coral), var(--flower-yellow));
+    --color-light-sun: var(--flower-yellow);
+    --color-light-warm: light-dark(var(--flower-coral), var(--flower-coral-light));
+    --color-light-leaf: light-dark(var(--green-600), var(--green-200));
     /* Home hero: the sky stays bright in both lenses, so Outside keeps its fixed ink and Inside flips to the dusk palette. */
     --color-hero-text: light-dark(var(--green-800), var(--green-300));
     --color-hero-footnote: light-dark(var(--leaf-light), var(--green-300));
@@ -194,9 +210,10 @@
     --hero-hill-filter: brightness(0.76);
   }
 
-  /* A surface that stays dark in the Outside lens. Inside needs no hook: light-dark() resolves it. */
+  /* A dark surface inside the light page (hero, Contact, the forest card). It only switches the scheme:
+     light-dark() resolves where a token is used, so every semantic color below it follows. */
   [data-surface='dark'] {
-    --color-focus: var(--green-300);
+    color-scheme: dark;
   }
 
   @media (min-width: 48rem) {
