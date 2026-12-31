@@ -19,10 +19,6 @@ const projects = defineCollection({
       homeFeatured: z.boolean().default(true), // Garden appears in Home Values, not Home Work
       coverImage: image().optional(), // validated at build; missing file = Zod error
       coverImageAlt: z.string().optional(),
-      // Experiments: the "peek" shown inside the tile on hover/focus (design.md "Experiments preview v2"),
-      // a real capture from the repo's README. Repo stats come from the GitHub API at build time.
-      peekImage: image().optional(),
-      peekCaption: z.string().optional(), // short mono line under the capture, e.g. "300+ installs"
       tags: z.array(z.string()).default([]), // what KIND of thing it is
       stack: z.array(z.string()), // what it was BUILT WITH
       tier: z.enum(['case-study', 'project', 'experiment']),
@@ -31,8 +27,8 @@ const projects = defineCollection({
       kind: z.string().optional(), // card meta, e.g. 'University SaaS'
       problem: z.string().optional(), // one line for the card's "The problem"
       whatItDoes: z.string().optional(), // one line for the card's "What it does"
-      stackSummary: z.string().optional(), // "Stack" row of the Home card; falls back to `stack` joined
-      keyDecision: z.string().optional(), // "Key decision" row of the Home card
+      stackSummary: z.string().optional(), // "Stack" row of the opened project card; falls back to `stack` joined
+      keyDecision: z.string().optional(), // "Key decision" row of the opened project card
       role: z.string().optional(),
       timeframe: z.string().optional(),
       constraints: z.array(z.string()).default([]), // short records; narrative in the body

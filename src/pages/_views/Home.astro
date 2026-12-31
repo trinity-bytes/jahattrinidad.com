@@ -20,10 +20,10 @@ import {
   listProjects,
   listPublished,
   type Locale,
-  type Project,
 } from '../../lib/content';
 import { buildSeo, jsonLdGraph, personNode, profilePageNode, websiteNode } from '../../lib/seo';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
+import { projectMeta } from '../../lib/project-meta';
 import { profilePortraitUrl } from '../../lib/profile';
 
 interface Props {
@@ -53,23 +53,16 @@ const workPath = collectionPath('projects', lang);
 const workSection = navTargets({ home: localizedPath(lang, ''), workPath, notesPath: collectionPath('posts', lang), aboutPath: localizedPath(lang, '/about/'), isHome: true, contactOnPage: true }).work;
 const notesPath = collectionPath('posts', lang);
 
-/** Card meta line, e.g. "University SaaS · Team of 5 · 2026". */
-function projectMeta({ data }: Project): string | undefined {
-  const parts = [data.kind, data.team && t.common.teamOf(data.team.size), data.timeframe];
-  // The dot stays with the text before it when the line wraps.
-  const meta = parts.filter(Boolean).join('\u00a0· ');
-  return meta || undefined;
-}
-
 // Three cards with a page, then the Garden, which is shown in "What you get" and left out of the "see all" count.
 const homeProjects = homeWorkProjects(featuredProjects);
 const cards = homeProjects.filter((project) => project.data.homeFeatured);
 
+const metaLabels = { solo: t.work.solo, teamOf: t.common.teamOf };
 const workProjects = cards.map((project) => ({
   slug: entrySlug(project),
   data: project.data,
   href: entryPath('projects', lang, entrySlug(project)),
-  meta: projectMeta(project),
+  meta: projectMeta(project.data, metaLabels),
 }));
 
 /** Name and line of a project of the hero wall. A missing entry must stop the build, not leave a hole. */

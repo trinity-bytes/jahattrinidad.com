@@ -2,14 +2,14 @@
 /*
  * A project that opens in place: closed it says what it does for people, open it says how it was built
  * (Figma 2658:288 closed, 2658:254 open). Both sides are in the HTML and `data-open` picks one.
- * Accent, veil and backdrop are those of the project in the hero wall.
+ * Accent, veil and backdrop come from looks.ts.
  */
 import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import type { Dictionary } from '../../../lib/i18n';
 import Button from '../../ui/Button.astro';
 import TextLink from '../../ui/TextLink.astro';
-import { wallProjects } from '../hero/projects';
+import { projectLooks } from './looks';
 
 export interface WorkCardProject {
   slug: string;
@@ -23,11 +23,12 @@ interface Props {
   strings: Dictionary['home']['work'];
   labels: Pick<Dictionary['common'], 'problem' | 'whatItDoes'> & Pick<Dictionary['work'], 'seeProject'>;
   open?: boolean;
+  eager?: boolean;
 }
-const { project: { slug, data, href, meta }, strings, labels, open = false } = Astro.props;
+const { project: { slug, data, href, meta }, strings, labels, open = false, eager = false } = Astro.props;
 
-const look = wallProjects.find((project) => project.slug === slug);
-if (!look || !data.coverImage) throw new Error(`The Home card of "${slug}" needs a cover and an entry in hero/projects.ts`);
+const look = projectLooks.find((project) => project.slug === slug);
+if (!look || !data.coverImage) throw new Error(`The Work card of "${slug}" needs a cover and an entry in work/looks.ts`);
 const backdrop = await getImage({ src: look.backdrop, format: 'webp', width: 640, quality: 70 });
 
 const cover = data.coverImage;
@@ -49,7 +50,7 @@ const insideId = `work-${slug}-inside`;
   class="card"
   data-work-card
   data-open={open ? '' : undefined}
-  style={`--accent: var(--project-${slug}); --veil: var(--veil-${slug}); --edge: ${look.cardVeil * 100}%; --cover-ratio: ${coverRatio}; --morph: work-${slug};`}
+  style={`--accent: ${look.accent}; --veil: ${look.veil}; --edge: ${look.cardVeil * 100}%; --cover-ratio: ${coverRatio}; --morph: work-${slug};`}
 >
   <img class="backdrop" src={backdrop.src} alt="" width="640" height="400" loading="lazy" />
   <div class="cover">
@@ -58,7 +59,7 @@ const insideId = `work-${slug}-inside`;
       alt={data.coverImageAlt ?? ''}
       widths={[360, 480, 700, 960, 1290]}
       sizes="(min-width: 64.0625rem) 644px, (min-width: 48rem) 480px, 92vw"
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
     />
   </div>
   <div class="outside">

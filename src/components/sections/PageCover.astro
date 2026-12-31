@@ -8,6 +8,8 @@
  *
  * The photos are Instagram files 1440 px wide: sharp only inside the window, at half their size, and blurred
  * when large (O4 in openspec/changes/oxapampa-direction/proposal.md). Never show one sharp at full width.
+ *
+ * `--cover-end`, set by the page, is the room under the texts: Work and Notes let their first cards rise over it.
  */
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -129,7 +131,7 @@ const sizes = `(min-width: 48rem) ${wide.width}px, ${Math.ceil((phone.width / 39
     color: var(--white);
   }
 
-  .intro { display: grid; gap: var(--space-sm); max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding: 2.625rem var(--gutter) 2rem; }
+  .intro { display: grid; gap: var(--space-sm); max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding: 2.625rem var(--gutter) var(--cover-end, 2rem); }
   .intro p { margin: 0; }
   .eyebrow { font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--green-200); }
   .headline { font: 600 1.625rem/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--color-heading); }
@@ -148,11 +150,11 @@ const sizes = `(min-width: 48rem) ${wide.width}px, ${Math.ceil((phone.width / 39
       --sink: var(--wide-sink);
     }
     .window { border-radius: 1.25rem; }
-    .intro { gap: 0.875rem; padding-block: 3rem; }
+    .intro { gap: 0.875rem; padding-block: 3rem var(--cover-end, 3rem); }
     .headline { max-width: 42.5rem; font-size: 2.125rem; }
   }
   @media (min-width: 64.0625rem) {
-    .intro { grid-template-columns: minmax(0, 42.5rem) minmax(0, 32.5rem); column-gap: 3.25rem; align-items: end; padding-bottom: 5.125rem; }
+    .intro { grid-template-columns: minmax(0, 42.5rem) minmax(0, 32.5rem); column-gap: 3.25rem; align-items: end; padding-bottom: var(--cover-end, 5.125rem); }
     .eyebrow { grid-column: 1 / -1; }
   }
 

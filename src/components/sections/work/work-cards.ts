@@ -1,5 +1,5 @@
 /**
- * Opens and closes the Home project cards, one at a time. The state is `data-open` on the card; CSS does the
+ * Opens and closes the project cards, one at a time. The state is `data-open` on the card; CSS does the
  * rest. The card that was clicked stays where the visitor was looking, whatever the others do to the layout.
  */
 import { ScrollTrigger } from 'gsap/ScrollTrigger';

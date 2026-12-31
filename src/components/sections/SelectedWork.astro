@@ -2,10 +2,11 @@
 /*
  * Selected work on the Home (Figma 2658:249 at 1440, 2700:350 at 768, 2694:466 at 390). One card is open at a
  * time: it takes the whole row and the other two share the next one, so the grid never leaves a gap. The page
- * arrives with the first card open, as on the boards.
+ * arrives with the first card open, as on the boards. The grid itself is work/WorkCards.astro.
  */
 import TextLink from '../ui/TextLink.astro';
-import WorkCard, { type WorkCardProject } from './work/WorkCard.astro';
+import WorkCards from './work/WorkCards.astro';
+import type { WorkCardProject } from './work/WorkCard.astro';
 import type { Dictionary } from '../../lib/i18n';
 
 interface Props {
@@ -28,17 +29,9 @@ const { strings, labels, projects, count, allProjectsHref } = Astro.props;
       </div>
       <TextLink class="all" href={allProjectsHref} label={strings.seeAll(count)} data-reveal />
     </header>
-    <div class="projects" data-work-cards data-reveal-children>
-      {projects.map((project, i) => <WorkCard project={project} strings={strings} labels={labels} open={i === 0} />)}
-    </div>
+    <WorkCards strings={strings} labels={labels} projects={projects} openFirst />
   </div>
 </section>
-<script>
-  import { startWorkCards } from './work/work-cards';
-
-  const cards = document.querySelector<HTMLElement>('[data-work-cards]');
-  if (cards) startWorkCards(cards);
-</script>
 <style>
   /* 72 / 86 / 104px at 390 / 768 / 1440. */
   .work { padding-block: clamp(4.5rem, 4.09rem + 2.7vw, 6.5rem); background: var(--color-bg); }
@@ -48,21 +41,10 @@ const { strings, labels, projects, count, allProjectsHref } = Astro.props;
   h2 { margin: var(--space-xs) 0 0; font: 600 2.5rem/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--color-heading); }
   .sub { margin: var(--space-xs) 0 0; color: var(--green-900); }
 
-  .projects { display: grid; gap: var(--space-xl); grid-auto-flow: dense; }
-
   @media (min-width: 48rem) {
     h2 { font-size: 3rem; }
-    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
-    .projects > :global([data-open]),
-    /* All closed: three halves would leave a gap, so the first one takes the row. */
-    .projects:not(:has(> :global([data-open]))) > :global(:first-child) { grid-column: 1 / -1; }
   }
   @media (min-width: 64.0625rem) {
     header { flex-direction: row; align-items: flex-end; justify-content: space-between; margin-bottom: var(--space-2xl); }
-    .projects { gap: var(--space-2xl) var(--space-xl); }
-  }
-  @media (min-width: 75rem) {
-    .projects:not(:has(> :global([data-open]))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .projects:not(:has(> :global([data-open]))) > :global(:first-child) { grid-column: auto; }
   }
 </style>

@@ -104,8 +104,8 @@ export interface Dictionary {
     eyebrow: string;
     headline: string;
     sub: string;
-    featuredMarker: string;
     moreMarker: string;
+    /** "\n" breaks the line from 768 px up. */
     moreHeading: string;
     featuredHeading: string;
     solo: string;
@@ -115,12 +115,7 @@ export interface Dictionary {
     seeProject: string;
     live: string;
     code: string;
-    play: string;
     moreExperiments: string;
-    /** Experiment stats from the GitHub API (screen-reader text; the tile shows ★ and ⑂ glyphs). */
-    stars: (count: number) => string;
-    forks: (count: number) => string;
-    updated: (date: string) => string;
   };
   caseStudy: {
     allWork: string;
@@ -362,27 +357,22 @@ export const en: Dictionary = {
     },
     // Markers and non-draft-copy text follow the Home boards 2191:86 and 2191:503.
   },
-  // Work board 2239:17 (hero copy is the board's approved draft).
+  // Work boards 2743:7377, 2764:409 and 2764:916, approved on 2026-12-31.
   work: {
-    eyebrow: 'WORK · PRODUCTS, TOOLS AND EXPERIMENTS',
+    eyebrow: 'Work · products, tools and experiments',
     headline: 'Things I designed and built, from the first sketch to the live site.',
-    sub: 'The featured ones come with the whole story. After them, more projects, and at the end the small experiments where I try things out.',
-    featuredMarker: '01 — FEATURED',
-    moreMarker: '02 — MORE PROJECTS',
-    moreHeading: 'More projects',
+    sub: 'The featured ones tell the whole story. After them come more projects and small experiments.',
+    moreMarker: 'More projects',
+    moreHeading: 'Smaller in scope,\nbuilt with the same care.',
     featuredHeading: 'Featured projects',
     solo: 'Solo',
-    moreSub: 'Tools, landings and games that are live. Smaller in scope, built with the same care.',
-    experimentsMarker: '03 — SMALL EXPERIMENTS',
-    experimentsHeading: 'Small experiments',
+    moreSub: 'Tools, landings and games that are live.',
+    experimentsMarker: 'Small experiments',
+    experimentsHeading: 'Where I try things out.',
     seeProject: 'See the project',
     live: 'Live',
     code: 'Code',
-    play: 'Play',
     moreExperiments: 'More experiments on GitHub',
-    stars: (count) => (count === 1 ? '1 star' : `${count} stars`),
-    forks: (count) => (count === 1 ? '1 fork' : `${count} forks`),
-    updated: (date) => `updated ${date}`,
   },
   // Case study board 2298:2; project-specific prose belongs in content entries.
   caseStudy: {
