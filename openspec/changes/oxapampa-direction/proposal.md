@@ -315,6 +315,14 @@ Prototype: `design/prototypes/hero-v2/index.html` opens from disk. The source is
 - Reduced motion: starts paused, no travel, a short fade between projects.
 - Measured: 60 fps at 1440 × 900 on an Intel UHD 620.
 
+## Requested by the owner on 2026-12-31, on the built site (waiting for the owner's review)
+
+Owner: "me encanta pero necesitamos las transiciones del hero a lo siguiente y previa al cta final. ademas hay que regrabar le video de inspiration garden para que sea mas fluido, y que experience tenga el lado izquierdo fijo como en el anterior version".
+
+- **Glow transitions.** The golden-hour edge of v1.2.0 comes back with the new grounds: it rises over the hero into Selected work, and pulls back from Contact at the end of Home and About. Desktop only (from 64.0625rem), no pin, nothing with reduced motion. On those two pages Contact starts `5rem + 18vh` from its top, so the light never rests on its copy. It is motion, so no Figma board shows it.
+- **Garden recording, third take.** The second one was captured in real time and more than half of its frames were repeats. This one is captured frame by frame with the page's clock stopped (`design/recordings/src/record-loop.mjs`): 60 fps, 1200 frames, no repeats. The camera follows a closed ellipse at constant speed, so the 20 s loop neither cuts nor stops. The area has no large face in the part that is seen clearly.
+- **Experience.** The left column stays while the list scrolls, as in v1.2.0. Windows up to 52rem high get a tighter column, so all of it fits.
+
 ## Known limits
 
 - **The portrait is a placeholder.** Its golden light suits yellow, less so lilac.
