@@ -1,12 +1,11 @@
 ---
 /*
  * What you get (Figma 2658:320 at 1440, 2700:421 at 768, 2694:537 at 390). The live Inspiration Garden moves
- * behind the section: full bleed on desktop, a window above its own proof on smaller screens. Each value opens
- * to say how it is done; the page arrives with the first one open, as on the boards.
+ * behind the section: full bleed on desktop, a window above its own proof on smaller screens. Each value
+ * says how it is done, always in sight: one line of proof is too little to hide behind a button.
  */
 import { getImage } from 'astro:assets';
 import type { Dictionary } from '../../lib/i18n';
-import Button from '../ui/Button.astro';
 import PauseButton from '../ui/PauseButton.astro';
 import TextLink from '../ui/TextLink.astro';
 import stillWide from '../../assets/garden/still-wide.jpg';
@@ -36,26 +35,17 @@ const av1 = 'video/mp4; codecs="av01.0.09M.08"';
       <p class="sub" data-reveal="text">{strings.sub}</p>
     </header>
     <div class="columns">
-      <ul class="rows" role="list" data-rows data-reveal-children>
-        {strings.rows.map((row, i) => (
-          <li data-row data-open={i === 0 ? '' : undefined}>
+      <ul class="rows" role="list" data-reveal-children>
+        {strings.rows.map((row) => (
+          <li>
             <h3>{row.title}</h3>
-            <div class="means">
-              <p>{row.description}</p>
-              <Button class="toggle" type="button" variant="outline" label={strings.open} data-row-toggle aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`value-${i + 1}`}>
-                <span class="when-closed">{strings.open}</span><span class="when-open">{strings.close}</span><span class="visually-hidden">: {row.title}</span>
-              </Button>
-            </div>
-            <div class="panel" id={`value-${i + 1}`} data-row-panel>
-              <div class="clip">
-                <div class="practice">
-                  <div>
-                    <p class="label">{strings.open}</p>
-                    <h4>{row.practice}</h4>
-                  </div>
-                  <p>{row.detail}</p>
-                </div>
+            <p>{row.description}</p>
+            <div class="practice">
+              <div>
+                <p class="label">{strings.how}</p>
+                <h4>{row.practice}</h4>
               </div>
+              <p>{row.detail}</p>
             </div>
           </li>
         ))}
@@ -91,10 +81,8 @@ const av1 = 'video/mp4; codecs="av01.0.09M.08"';
   </div>
 </section>
 <script>
-  import { startRecording, startRows } from './what-you-get/client';
+  import { startRecording } from './what-you-get/client';
 
-  const rows = document.querySelector<HTMLElement>('[data-rows]');
-  if (rows) startRows(rows);
   const recording = document.querySelector<HTMLElement>('[data-recording]');
   if (recording) startRecording(recording);
 </script>
@@ -122,13 +110,8 @@ const av1 = 'video/mp4; codecs="av01.0.09M.08"';
 
   .rows { margin-top: 2rem; list-style: none; }
   .rows > li { display: grid; gap: var(--space-sm); padding-block: 1.75rem; border-top: 1px solid var(--rule); }
-  .means { display: grid; justify-items: start; gap: var(--space-lg); }
-  .rows > li:not([data-open]) .when-open, .rows > li[data-open] .when-closed { display: none; }
 
-  .panel { display: grid; grid-template-rows: 0fr; margin-top: calc(-1 * var(--space-sm)); visibility: hidden; transition: grid-template-rows 320ms var(--ease-out), visibility 0s 320ms; }
-  .rows > li[data-open] .panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 320ms var(--ease-out), visibility 0s; }
-  .clip { min-height: 0; overflow: hidden; }
-  .practice { display: grid; gap: var(--space-sm); margin-top: var(--space-xl); padding: var(--space-lg); border-radius: var(--radius-lg); background: rgb(255 255 255 / 0.1); font-size: var(--font-size-small); }
+  .practice { display: grid; gap: var(--space-sm); margin-top: var(--space-sm); padding: var(--space-lg); border-radius: var(--radius-lg); background: rgb(255 255 255 / 0.1); font-size: var(--font-size-small); }
   .label { font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--accent); }
   h4 { margin-top: var(--space-xs); font-size: 1.375rem; line-height: 1.25; }
 
@@ -157,8 +140,7 @@ const av1 = 'video/mp4; codecs="av01.0.09M.08"';
     h3 { font-size: 1.625rem; }
     .rows { margin-top: 3.5rem; }
     .rows > li { grid-template-columns: minmax(0, 0.777fr) minmax(0, 1fr); column-gap: 2rem; padding-block: 2rem; }
-    .panel { grid-column: 1 / -1; }
-    .practice { grid-template-columns: minmax(0, 0.777fr) minmax(0, 1fr); column-gap: 2rem; padding: var(--space-xl) 1.75rem; }
+    .practice { grid-column: 1 / -1; grid-template-columns: minmax(0, 0.777fr) minmax(0, 1fr); column-gap: 2rem; padding: var(--space-xl) 1.75rem; }
     .proof { --window: 32rem; padding-top: 18.75rem; }
     .recording :global(.pause) { top: 2rem; }
   }
@@ -169,7 +151,7 @@ const av1 = 'video/mp4; codecs="av01.0.09M.08"';
     .rows { margin: 0; }
     .rows > li, .practice { grid-template-columns: minmax(0, 0.87fr) minmax(0, 1fr); }
     /* The section, not the proof, holds the recording now. It keeps the shape of the video and hangs from the
-       top, so opening a row makes the section longer without moving what is behind it. */
+       top, so a longer section does not move what is behind it. */
     .proof { position: static; padding: 0; }
     .recording { inset: 0 0 auto; height: auto; aspect-ratio: 6 / 5; }
     .recording::after {
@@ -184,12 +166,11 @@ const av1 = 'video/mp4; codecs="av01.0.09M.08"';
     .proof-shade::before { content: ''; position: absolute; inset: -14rem -100vw calc(-1 * var(--section-pad)); z-index: -1; background: linear-gradient(transparent, color-mix(in srgb, var(--ground) 90%, transparent) 12.5rem, color-mix(in srgb, var(--ground) 96%, transparent)); }
   }
 
-  /* Without JavaScript nothing opens or plays: every row is open and the frame is still. */
+  /* Without JavaScript nothing plays: the frame is still. */
   @media (scripting: none) {
-    .panel { grid-template-rows: 1fr; visibility: visible; }
-    .means :global(.toggle), .recording :global(.pause) { display: none; }
+    .recording :global(.pause) { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .panel, .rows > li[data-open] .panel, .recording video { transition: none; }
+    .recording video { transition: none; }
   }
 </style>

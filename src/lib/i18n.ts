@@ -82,9 +82,8 @@ export interface Dictionary {
       /** Phrases: a line breaks between them. */
       headline: string[];
       sub: string;
-      /** Button of a closed row; also the label of what it opens. */
-      open: string;
-      close: string;
+      /** Label of how each value is done. */
+      how: string;
       rows: { title: string; description: string; practice: string; detail: string }[];
       proof: string;
       gardenTitle: string;
@@ -323,8 +322,7 @@ export const en: Dictionary = {
       marker: 'What you get',
       headline: ['Faster launches.', 'Fewer handoffs.', 'Nothing rebuilt.'],
       sub: 'What your team gets from one person who designs and builds. Each point is proven on a product I shipped.',
-      open: 'How I do it',
-      close: 'Close it',
+      how: 'How I do it',
       rows: [
         { title: 'Ideas into working products, fast.', description: 'I take something from a rough idea to a product people can use — without waiting on a separate designer and developer.', practice: 'A working slice in the first week.', detail: 'A deployable first version early, then small tagged releases on top of it, instead of a long build nobody sees.' },
         { title: 'A bridge between design and engineering.', description: 'I speak both languages: designs your engineers can build, and code your designers recognize as theirs.', practice: 'Small, versioned releases.', detail: 'Interface and performance work ship as small tagged versions, many in a single day, never one big drop.' },

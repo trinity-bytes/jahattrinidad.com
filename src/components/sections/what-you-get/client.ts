@@ -1,20 +1,5 @@
-/** What you get: the rows that open to say how it is done, and the recording behind them. */
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+/** What you get: the recording of the Garden behind the section. */
 import { setPauseButton } from '../../ui/pause-button';
-
-export function startRows(list: HTMLElement) {
-  for (const row of list.querySelectorAll<HTMLElement>('[data-row]')) {
-    const toggle = row.querySelector<HTMLButtonElement>('[data-row-toggle]');
-    const panel = row.querySelector<HTMLElement>('[data-row-panel]');
-    if (!toggle || !panel) continue;
-    toggle.addEventListener('click', () => {
-      const open = row.toggleAttribute('data-open');
-      toggle.setAttribute('aria-expanded', String(open));
-      // The page changed height: the reveals below have to measure again.
-      void Promise.allSettled(panel.getAnimations().map((animation) => animation.finished)).then(() => ScrollTrigger.refresh());
-    });
-  }
-}
 
 /**
  * The still frame is always there; the video is requested only when the section comes near, and it stops when it
