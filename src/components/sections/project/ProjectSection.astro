@@ -1,0 +1,46 @@
+---
+/* A band of a project page: its marker and heading above the content, or beside it with `split`. */
+import ProjectBackdrop from './ProjectBackdrop.astro';
+import { accentText, type Look } from '../work/looks';
+
+interface Props {
+  id: string;
+  marker: string;
+  heading: string;
+  tone?: 'page' | 'white';
+  /** Paints the band dark, with the project's own photo. */
+  look?: Look;
+  split?: boolean;
+}
+const { id, marker, heading, tone = 'page', look, split = false } = Astro.props;
+---
+<section class:list={['band', look ? 'dark' : tone]} data-surface={look ? 'dark' : undefined} aria-labelledby={id} style={look && `--accent-text: ${accentText(look)}`}>
+  {look && <ProjectBackdrop look={look} />}
+  <div class:list={['container', { split }]}>
+    <div class="side">
+      <header>
+        <p class="marker" data-reveal="text">{marker}</p>
+        <h2 id={id} data-reveal="text">{heading}</h2>
+      </header>
+      <slot name="side" />
+    </div>
+    <div class="content"><slot /></div>
+  </div>
+</section>
+<style>
+  .band { padding-block: clamp(4.5rem, 3.9rem + 2.5vw, 7rem); color: var(--color-text); }
+  .white { background: var(--color-card-raised); }
+  .dark { --photo: 0.55; --foot: 55%; position: relative; isolation: isolate; }
+  .marker { margin: 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--accent-text, var(--color-text-muted)); }
+  h2 { max-width: 56.25rem; margin: var(--space-sm) 0 0; font: 600 2.25rem/1.11 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; color: var(--color-heading); }
+  .side { display: grid; align-content: start; gap: 1.75rem; }
+  .content { margin-top: var(--space-2xl); }
+  .split .content { margin-top: var(--space-2xl-b); }
+  @media (min-width: 48rem) { h2 { font-size: 3rem; } }
+  @media (min-width: 64.0625rem) {
+    .content { margin-top: 3.5rem; }
+    .split { display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 688fr); column-gap: var(--space-4xl); }
+    .split .content { margin-top: 0; }
+    .side { gap: var(--space-2xl); }
+  }
+</style>

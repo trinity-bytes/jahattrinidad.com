@@ -1,0 +1,50 @@
+---
+/*
+ * The grid of project cards that open in place, on the Home (three) and on Work (four). One card is open at a
+ * time and takes the whole row. The rest share the rows left; when they are an odd number of halves, the first
+ * of them takes a row too, so the grid never leaves a gap.
+ */
+import WorkCard, { type WorkCardProject } from './WorkCard.astro';
+import type { Dictionary } from '../../../lib/i18n';
+
+interface Props {
+  strings: Dictionary['home']['work'];
+  labels: Pick<Dictionary['common'], 'problem' | 'whatItDoes'> & Pick<Dictionary['work'], 'seeProject'>;
+  projects: WorkCardProject[];
+  /** Arrive with the first card open. */
+  openFirst?: boolean;
+  /** Load the covers right away: the cards show in the first screen. */
+  eager?: boolean;
+}
+const { strings, labels, projects, openFirst = false, eager = false } = Astro.props;
+---
+<div class:list={['projects', projects.length % 2 ? 'odd' : 'even']} data-work-cards data-reveal-children>
+  {projects.map((project, i) => <WorkCard project={project} strings={strings} labels={labels} open={openFirst && i === 0} eager={eager && i < 2} />)}
+</div>
+<script>
+  import { startWorkCards } from './work-cards';
+
+  const cards = document.querySelector<HTMLElement>('[data-work-cards]');
+  if (cards) startWorkCards(cards);
+</script>
+<style>
+  .projects { display: grid; gap: var(--space-xl); grid-auto-flow: dense; }
+
+  @media (min-width: 48rem) {
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
+    .projects > :global([data-open]),
+    .odd:not(:has(> :global([data-open]))) > :global(:first-child),
+    .even:has(> :global([data-open])) > :global(:nth-child(1 of :not([data-open]))) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64.0625rem) {
+    .projects { gap: var(--space-2xl) var(--space-xl); }
+    .even { row-gap: var(--space-xl); }
+  }
+  /* Three closed cards fit side by side from here. */
+  @media (min-width: 75rem) {
+    .odd:not(:has(> :global([data-open]))),
+    .even:has(> :global([data-open])) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .odd:not(:has(> :global([data-open]))) > :global(:first-child),
+    .even:has(> :global([data-open])) > :global(:nth-child(1 of :not([data-open]))) { grid-column: auto; }
+  }
+</style>

@@ -13,16 +13,12 @@ const projects = defineCollection({
       lang: z.enum(LOCALES),
       translationKey: z.string().optional(), // pairs an ES/PT entry with its EN counterpart
       publishDate: z.coerce.date(),
-      updatedDate: z.coerce.date().optional(),
+      updatedDate: z.coerce.date().optional(), // set it when the text really changes: schema.org dateModified and sitemap lastmod
       draft: z.boolean().default(false),
       featured: z.boolean().default(false),
       homeFeatured: z.boolean().default(true), // Garden appears in Home Values, not Home Work
       coverImage: image().optional(), // validated at build; missing file = Zod error
       coverImageAlt: z.string().optional(),
-      // Experiments: the "peek" shown inside the tile on hover/focus (design.md "Experiments preview v2"),
-      // a real capture from the repo's README. Repo stats come from the GitHub API at build time.
-      peekImage: image().optional(),
-      peekCaption: z.string().optional(), // short mono line under the capture, e.g. "300+ installs"
       tags: z.array(z.string()).default([]), // what KIND of thing it is
       stack: z.array(z.string()), // what it was BUILT WITH
       tier: z.enum(['case-study', 'project', 'experiment']),
@@ -31,8 +27,8 @@ const projects = defineCollection({
       kind: z.string().optional(), // card meta, e.g. 'University SaaS'
       problem: z.string().optional(), // one line for the card's "The problem"
       whatItDoes: z.string().optional(), // one line for the card's "What it does"
-      insideStack: z.string().optional(), // Inside card "Stack" line; falls back to `stack` joined
-      insideDecision: z.string().optional(), // Inside card "Key decision" line
+      stackSummary: z.string().optional(), // "Stack" row of the opened project card; falls back to `stack` joined
+      keyDecision: z.string().optional(), // "Key decision" row of the opened project card
       role: z.string().optional(),
       timeframe: z.string().optional(),
       constraints: z.array(z.string()).default([]), // short records; narrative in the body
@@ -97,7 +93,7 @@ const projects = defineCollection({
             detail: z.string(), // technical explanation shown under the feature
             image: image().optional(),
             imageAlt: z.string().optional(),
-            imagePresentation: z.enum(['screenshot', 'phone']).optional(), // phone image is centred at its natural aspect ratio
+            imagePresentation: z.enum(['screenshot', 'phone', 'diagram']).optional(), // a diagram keeps a white panel
             terminal: z.string().optional(), // alternative to an image for agent activity
             note: z.string().optional(), // source or owner note below the terminal
           })),
@@ -122,7 +118,6 @@ const projects = defineCollection({
             choice: z.string(), // what was done
             rejected: z.string(), // what was discarded — REQUIRED, this is the forcing function (D2)
             because: z.string(), // the deciding constraint, one line
-            subtitle: z.string().optional(), // technical summary under the choice
             cost: z.string().optional(), // tradeoff shown in the case-study table
           })
         )
@@ -134,7 +129,7 @@ const projects = defineCollection({
       message: '`page` is only rendered for `tier: project` entries',
       path: ['page'],
     })
-    // The project page's decision table shows one or two rows (Figma `2443:12`); the build rejects a third.
+    // The project page's decision table shows one or two rows (Figma `2769:619`); the build rejects a third.
     .refine((data) => !data.page || data.decisions.length <= 2, {
       message: 'a project page shows at most 2 decisions',
       path: ['decisions'],
@@ -154,9 +149,24 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     type: z.enum(['essay', 'tutorial']),
     canonicalUrl: z.url().optional(), // cross-post → suppresses alternates (D10)
-    // The post hero's own cover (Figma 2618:1890); without one the hero keeps the generic mist and hill.
-    cover: image().optional(),
+    cover: image().optional(), // beside the title of the post, and on its card when it is the latest
+    thumb: image().optional(), // 3:2 photo in the Notes list; falls back to the cover
     // NO readingTime — derived in lib/content.ts (D6)
+  }),
+});
+
+// Posts published on other sites, picked by hand: Notes lists them beside the articles. No embeds, no network APIs.
+const externalPosts = defineCollection({
+  loader: file('src/content/external-posts.json'),
+  schema: ({ image }) => z.object({
+    id: z.string(),
+    source: z.enum(['linkedin']),
+    url: z.url(),
+    publishDate: z.coerce.date(),
+    /** Language of the post itself. The title is ours, in the three locales. */
+    contentLang: z.enum(LOCALES),
+    title: z.object({ en: z.string(), es: z.string(), pt: z.string() }),
+    thumb: image().optional(), // 3:2 photo in the Notes list
   }),
 });
 
@@ -186,18 +196,15 @@ const experience = defineCollection({
       end: z.string().optional(), // absent means "now"
       description: z.string(),
       tags: z.array(z.string()).default([]), // visible Outside tags
-      tools: z.array(z.string()).default([]), // Inside tags
       // The "what carries over to your team" item this role produced, if any.
-      // `insideTitle` is the Inside lens's own line ("What carries into how I build").
+      // `practice` completes "In how I build: …".
       carriesOver: z
-        .object({ title: z.string(), insideTitle: z.string().optional(), from: z.string(), order: z.number().int() })
+        .object({ title: z.string(), practice: z.string(), from: z.string(), order: z.number().int() })
         .optional(),
-      // Inside annotation on one of this role's tags: `tag` names the chip it points at.
-      toolNote: z.object({ tag: z.string(), title: z.string(), note: z.string() }).optional(),
       image: image().optional(),
       imageAlt: z.string().optional(),
       order: z.number().int(),
     }),
 });
 
-export const collections = { projects, posts, links, experience };
+export const collections = { projects, posts, externalPosts, links, experience };

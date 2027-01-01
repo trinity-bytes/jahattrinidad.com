@@ -14,8 +14,8 @@ enforces this mechanically on every `npm run check` and fails the build on
 a violation.
 
 If you need data from a collection, call one of the exported functions in
-`src/lib/content.ts` (`listProjects`, `listPosts`, `listNotes`, `listLinks`, `getProject`,
-`getPost`, `projectRoutes`, `postRoutes`, `getTranslationGroup`,
+`src/lib/content.ts` (`listProjects`, `listPosts`, `listNotes`, `listPublished`, `listLinks`,
+`getProject`, `getPost`, `getExternalPost`, `projectRoutes`, `postRoutes`, `getTranslationGroup`,
 `getReadingTime`, `renderEntry`). If the function you need does not exist
 yet, add it there — do not reach around it.
 
@@ -84,11 +84,14 @@ This function only resolves against the `color-scheme` set on the element,
 so deleting that declaration silently breaks every color token — no build
 error, no lint warning, just colors that stop switching.
 
-The lens is the only source of truth for the scheme, not the OS: `:root`
-sets `color-scheme: light` (Outside) and `:root[data-lens="inside"]` sets
-`color-scheme: dark` (Inside). Do not reintroduce `light dark` or a
-`[data-theme]` hook. If you ever touch `:root` in `tokens.css`, confirm both
-declarations survive.
+The page is light and only some surfaces are dark (hero, Contact, the forest
+card, code blocks); the OS setting plays no part. `:root` sets
+`color-scheme: light` and `[data-surface="dark"]` sets `color-scheme: dark`
+for everything inside it. Do not reintroduce `light dark`, a `[data-theme]`
+hook, or the retired Outside / Inside lens (O8 in
+`openspec/changes/oxapampa-direction/proposal.md`): technical details open in
+place with a visible button. If you ever touch `:root` in `tokens.css`,
+confirm both declarations survive.
 
 ## `lang` is a required parameter in `src/lib/content.ts`
 
@@ -140,31 +143,35 @@ is content, and the `lang` field on the entry already carries it.
 
 ## Visual design lives in Figma
 
-The visual design is in progress and is recorded in
-`openspec/changes/portfolio-visual-design/`. Read it before any design,
-brand, copy, image or UI task:
+The current direction is **Oxapampa**: the owner's own photos of the cloud
+forest and a Home that opens with a wall of finished work. Read
+`openspec/changes/oxapampa-direction/proposal.md` (decisions O1 onwards) before
+any design, brand, copy, image or UI task; the code plan and its state are in
+`odd/tasks/oxapampa-redesign.md`. The approved boards of every page (Home,
+About, Work, project pages, Notes, articles and Links, at 1440, 768 and 390)
+are on the Figma page "Pages · Oxapampa" (`2628:14`); their node ids are in
+the Figma map of `proposal.md`. Components are on "Design system"
+(`2501:136`), share cards and banners on "Brand" (`2005:130`).
+
+The earlier visual design is recorded in
+`openspec/changes/portfolio-visual-design/`; where both speak, Oxapampa wins:
 
 - `proposal.md` — decisions with the rejected alternatives, and the open
   questions. Start here.
-- `design.md` — palette, type, the Outside/Inside model, the hero layer
-  composition, and the Figma node map.
+- `design.md` — palette, type, the retired Outside/Inside model, the hero
+  layer composition, and the Figma node map.
 - `assets.md` — hero image files and the prompts that generated them.
 - `tasks.md` — what is done and what is next.
 
-The approved design is now the three `Proposed · …` pages (Home, Work &
-projects, Notes & links), approved by the owner on 2026-11-25 and built
-from the components on the `Design system` page. `Proposed · About` (boards
-1440 and 390, no tablet or Inside) was approved on 2026-11-27; its plan is
-in `openspec/changes/discoverability/tasks.md`. The old v3.5 boards
-(pages Portfolio, Case study, Work, Writing) and the Archive page were
-deleted that day; they survive only in the file's version history
-("Before removing deprecated pages"), so node ids under `design.md` §6
-and the archived openspec records may point at nodes that no longer
-exist. The `As built · …` pages (the site at commit `5a0977a`) were
-deleted by the owner the same day; the audit reports still cite their
-node ids as evidence. Read the **design audit**
+The file holds only the current design, in three pages: Brand, Design system and
+"Pages · Oxapampa". Everything Oxapampa replaced (the `Before Oxapampa · …`
+pages, older records call them `Proposed · …`, and the archive) was deleted on
+2026-12-31 by the owner's decision, like the boards before them on 2026-11-27.
+It survives only in the file's version history, so node ids under `design.md`
+§6, in the audit reports and in older openspec records may point at nodes
+that no longer exist. Read the **design audit**
 (`openspec/changes/design-audit/`, start with `proposal.md`) before any
-audit, UI review, Figma sync or code task that implements the design.
+audit, UI review or Figma sync.
 
 Three rules follow from it, and they are the ones a session without
 context gets wrong:
@@ -176,17 +183,18 @@ Plex Mono) and, since 2026-11-26, the tokens of the Figma variables
 added in Figma first, with its WEB code syntax `var(--name)` matching the
 CSS name.
 
-**Code implements approved boards only.** The Proposed boards are approved,
-so the code phase is open: its plan and resume point are in
-`openspec/changes/design-audit/tasks.md`, "Phase 4 — Code". A design
+**Code implements approved boards only.** The Oxapampa boards are approved
+and in code; the resume point is `odd/tasks/oxapampa-redesign.md`. A design
 change that no approved board shows is proposed in the Figma file
 (`gq6glEp9QrPOnEyYG9dldh`) first, beside the current board, never over it,
 and waits for the owner's approval before any CSS or component code.
 
-**`design/` is ignored by git on purpose.** The hero images live in the
-Figma file; the local copies are the owner's working files and a fresh
-clone does not have them. Do not assume they exist and do not commit
-them; `assets.md` says what they are and how to regenerate them.
+**`design/` is ignored by git on purpose.** It holds the owner's working
+files, among them the scripts that draw the cloud forest of Contact
+(`design/illustrations/cloud-forest/`) and the images that were only in the
+deleted Figma pages (`design/figma-archive-2026-12-31/`). A fresh clone does
+not have them. Do not assume they exist and do not commit them; `assets.md`
+says what the hero images of the previous design were.
 
 ## Link arrows say where a link goes
 

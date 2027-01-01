@@ -1,0 +1,81 @@
+---
+/*
+ * What a project does, screen by screen. A phone takes a third of the row and a wide capture two; how each one
+ * was built opens in place under it.
+ */
+import { Image } from 'astro:assets';
+import { Code } from 'astro:components';
+import type { CollectionEntry } from 'astro:content';
+import theme from '../../../styles/shiki-theme.json';
+import type { Look } from '../work/looks';
+
+interface Props {
+  features: NonNullable<CollectionEntry<'projects'>['data']['caseStudy']>['features'];
+  look: Look;
+  howBuilt: string;
+}
+const { features, look, howBuilt } = Astro.props;
+const isWide = (feature: Props['features'][number]) => Boolean(feature.image) && feature.imagePresentation !== 'phone';
+const layout = features.some(isWide) ? 'mixed' : `phones-${features.length}`;
+---
+<ul class={layout} style={`--veil: ${look.veil}`} data-reveal-children>
+  {features.map((feature) => (
+    <li class:list={{ wide: isWide(feature) }}>
+      <div class:list={['panel', feature.image ? feature.imagePresentation ?? 'screenshot' : 'terminal']} data-surface="dark">
+        {feature.image && feature.imagePresentation !== 'diagram' && <Image class="photo" src={look.backdrop} alt="" widths={[480, 960]} sizes="(min-width: 64.0625rem) 34vw, 92vw" loading="lazy" />}
+        {feature.image && <Image class="shot" src={feature.image} alt={feature.imageAlt ?? ''} widths={feature.imagePresentation === 'phone' ? [270, 540] : [640, 960, 1280]} sizes={feature.imagePresentation === 'phone' ? '270px' : '(min-width: 64.0625rem) 770px, 88vw'} loading="lazy" />}
+        {feature.terminal && <div class="session"><Code code={feature.terminal} lang="bash" theme={{ ...theme, type: 'dark' }} />{feature.note && <small>{feature.note}</small>}</div>}
+      </div>
+      <h3>{feature.title}</h3>
+      <p>{feature.description}</p>
+      <details>
+        <summary><span>{howBuilt}</span></summary>
+        <p>{feature.detail}</p>
+      </details>
+    </li>
+  ))}
+</ul>
+<style>
+  ul { display: grid; grid-auto-flow: dense; gap: 2.25rem var(--space-lg); margin: 0; padding: 0; list-style: none; }
+  li { min-width: 0; }
+  .panel { position: relative; isolation: isolate; overflow: hidden; height: 26.25rem; border-radius: 1.25rem; background: var(--veil); }
+  .panel :global(.photo) { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+  /* A phone stands on the panel and runs off its foot. */
+  .phone :global(.shot) { display: block; width: min(16.875rem, 64%); height: auto; margin: var(--space-2xl) auto 0; border-radius: 1.75rem; }
+  .screenshot, .diagram { display: grid; place-items: center; height: auto; aspect-ratio: 350 / 285; }
+  .diagram { background: var(--white); }
+  .screenshot :global(.shot), .diagram :global(.shot) { display: block; width: 88%; height: auto; max-height: 90%; border-radius: var(--radius-md); object-fit: contain; }
+  .diagram :global(.shot) { position: absolute; inset: 5%; width: 90%; height: 90%; max-height: none; border-radius: 0; }
+  .terminal { height: auto; min-height: 26.25rem; }
+  .session { padding: var(--space-xl); color: var(--white); }
+  .session :global(pre) { margin: 0; background: none !important; font: 400 0.8125rem/1.6 var(--font-mono), monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .session small { display: block; margin-top: var(--space-md); font: var(--type-meta); color: var(--color-text-muted); }
+
+  h3 { margin: var(--space-lg) 0 0; font: 600 1.375rem/1.27 var(--font-display); letter-spacing: -0.01em; color: var(--color-heading); }
+  p { max-width: 35rem; margin: var(--space-xs) 0 0; font: 400 1rem/1.5 var(--font-sans); }
+  details { margin-top: var(--space-xs); }
+  summary { display: inline-flex; padding-block: 0.625rem; margin-block: -0.625rem; font: 400 1rem/1.5 var(--font-sans); color: var(--color-heading); list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { text-decoration: underline 1px var(--color-text-muted); text-underline-offset: 0.2em; }
+  details p { padding-top: 0.625rem; }
+  @media (hover: hover) and (pointer: fine) { summary:hover span { text-decoration-color: currentColor; text-decoration-thickness: 2px; } }
+
+  @media (min-width: 48rem) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.75rem; }
+    .phones-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wide { grid-column: 1 / -1; }
+    .panel { height: 27.5rem; }
+    .phones-3 .panel { height: 22.5rem; }
+    .screenshot, .diagram { height: auto; aspect-ratio: 688 / 451; }
+    .terminal { height: auto; min-height: 27.5rem; }
+  }
+  @media (min-width: 64.0625rem) {
+    ul, .phones-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem var(--space-xl); }
+    .phones-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .wide { grid-column: span 2; }
+    .panel, .phones-3 .panel { height: clamp(25rem, 38.9vw, 35rem); aspect-ratio: auto; }
+    .panel.terminal { height: auto; min-height: clamp(25rem, 38.9vw, 35rem); }
+    .phones-4 .panel { height: clamp(22rem, 32vw, 29rem); }
+    .phone :global(.shot) { margin-top: var(--space-3xl); }
+  }
+</style>

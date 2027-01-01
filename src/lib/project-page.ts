@@ -16,7 +16,7 @@ export function hasProjectPage(data: ProjectPageData): boolean {
 /**
  * The Home Work cards: the first three featured projects that have a page,
  * then the ones kept off the Home (`homeFeatured: false`, the Garden), which
- * Work.astro subtracts from its "see all" count. Card-only entries never get a
+ * the Home subtracts from its "see all" count. Card-only entries never get a
  * Home card, since their link would point at a page that is not built.
  */
 export function homeWorkProjects<T extends { data: ProjectPageData & { homeFeatured: boolean } }>(featured: T[]): T[] {

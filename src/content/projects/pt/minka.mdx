@@ -5,6 +5,7 @@ lang: pt
 translationKey: minka
 tier: case-study
 publishDate: 2026-11-13
+updatedDate: 2026-12-31
 featured: true
 kind: Aplicativo comunitário · Android nativo
 coverImage: '../minka/cover.png'
@@ -13,8 +14,8 @@ problem: 'Roupas, livros e móveis úteis poderiam ganhar outra vida por meio de
 whatItDoes: 'Um protótipo Android nativo para publicar e encontrar objetos; as trocas ainda estão planejadas.'
 myPart: 'A nova página, o design do aplicativo e seu desenvolvimento.'
 stack: [Kotlin, Jetpack Compose, Hilt, Ktor, DataStore, Astro]
-insideStack: 'Kotlin + Jetpack Compose, Hilt, Ktor com uma API simulada no aplicativo, DataStore. Landing em Astro.'
-insideDecision: 'Um aplicativo Android nativo substituiu o protótipo web; o site agora é uma página de apresentação.'
+stackSummary: 'Kotlin + Jetpack Compose, Hilt, Ktor com uma API simulada no aplicativo, DataStore. Landing em Astro.'
+keyDecision: 'Um aplicativo Android nativo substituiu o protótipo web; o site agora é uma página de apresentação.'
 demoUrl: 'https://minka.jahattrinidad.com/'
 repoUrl: 'https://github.com/trinity-bytes/minka-android'
 heroDescription: 'Um projeto de trocas para Lima que começou em equipe e continuou como aplicativo Android nativo. Redesenhei a página e desenvolvi o aplicativo.'
@@ -64,24 +65,21 @@ caseStudy:
 decisions:
   - choice: Manter a API dentro do aplicativo por enquanto
     rejected: 'Um backend em produção'
-    subtitle: 'Ktor · mecanismo simulado'
     because: 'O aplicativo pode usar respostas no formato de API e persistir o estado simulado sem um servidor.'
     cost: 'Contas e anúncios ficam em cada dispositivo; não há um mercado compartilhado.'
   - choice: Construir o aplicativo nativamente
     rejected: 'Um site ou um aplicativo web progressivo'
-    subtitle: 'Android · Compose'
     because: 'Uma troca acontece pessoalmente, com o celular que as pessoas já levam no bolso, não diante de uma tela grande. Um site exigiria desenhar uma interface de desktop e outra móvel para que no fim todos usassem a móvel.'
     cost: 'O protótipo web anterior foi removido; a versão nativa funciona apenas no Android.'
   - choice: Priorizar o tema claro
     rejected: 'Manter também um tema escuro'
-    subtitle: 'Material 3 · tema claro'
-    because: 'O plano do aplicativo registra que o tema escuro foi descartado porque seu custo superava seu valor.'
+    because: 'Manter um segundo tema custava mais do que agregava.'
     cost: 'O aplicativo não oferece tema escuro atualmente.'
 ---
 
 ### Restaurar a navegação
 
-A pilha de navegação não sobrevivia à morte do processo. Corrigi sua restauração antes de encerrar a fase de boas-vindas.
+Se o Android fechava o aplicativo em segundo plano, ao voltar você perdia a tela em que estava. Corrigi isso antes de encerrar a fase de boas-vindas.
 
 ### Um protótipo não é um mercado
 

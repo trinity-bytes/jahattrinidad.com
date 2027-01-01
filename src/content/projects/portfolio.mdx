@@ -1,24 +1,25 @@
 ---
 title: Portfolio
-description: "One portfolio, two views of the same work: Outside tells the story and Inside shows how it is built, in three languages."
+description: "This site. I designed it, wrote it and built it, in three languages."
 lang: en
 translationKey: portfolio
 tier: project
 publishDate: 2026-02-21
+updatedDate: 2026-12-31
 kind: Portfolio · Solo
 team: { size: 1, solo: true }
-coverImage: "./portfolio/cover.png"
-coverImageAlt: "Portfolio home page with a portrait and illustrated landscape"
+coverImage: "./portfolio/cover.jpg"
+coverImageAlt: "Home of this site: my portrait in front of a wall of finished projects, over a blurred forest"
 stack: [Astro, TypeScript, GSAP]
 repoUrl: "https://github.com/trinity-bytes/jahattrinidad.com"
-insideStack: "Astro, TypeScript and GSAP, built as a static site."
-insideDecision: "All content access goes through one module, enforced by a check on every build, so a future content source change has one seam to update."
+stackSummary: "Astro, TypeScript and GSAP, built as a static site."
+keyDecision: "All content access goes through one module, enforced by a check on every build, so a future content source change has one seam to update."
 page:
-  headline: "One portfolio, two ways to see the work."
-  sub: "Outside tells the story; Inside reveals the technical decisions behind it."
+  headline: "A portfolio that opens with finished work."
+  sub: "I designed it, wrote it and built it, in three languages, with my own photos of the cloud forest."
   glance:
     - { label: "Problem", value: "Present design and engineering in one portfolio" }
-    - { label: "Interface", value: "Outside and Inside lens on Home" }
+    - { label: "Interface", value: "A wall of real projects, also readable without WebGL" }
     - { label: "Languages", value: "English, Spanish and Brazilian Portuguese" }
     - { label: "Built with", value: "Astro, TypeScript, GSAP and Cloudflare" }
     - { label: "My part", value: "Design and development, on my own" }
@@ -29,10 +30,10 @@ page:
         text: "Content collections pass through src/lib/content.ts. A boundary check rejects direct content API imports elsewhere, keeping one seam for a future source change."
         formula: "content → src/lib/content.ts → views"
       - title: "Explicit locales"
-        text: "Shared views use localized routes and typed dictionaries. Content access requires a language rather than silently defaulting; notes remain English-only for now."
+        text: "Shared views use localized routes and typed dictionaries. Content access requires a language rather than silently defaulting; a note without a translation is listed in English, with its language declared in the page."
         formula: "en / es / pt"
-      - title: "Two lenses, static output"
-        text: "The Home lens changes the presentation from Outside to Inside. Astro builds static assets that Cloudflare serves without an Astro server adapter."
+      - title: "Motion on top, static below"
+        text: "GSAP moves the pages and stays still for visitors who ask for less motion. Astro builds static files that Cloudflare serves without a server adapter."
   decisionHeadline: "Keep one seam for content."
 decisions:
   - choice: "Centralize content access in one module"

@@ -1,0 +1,62 @@
+---
+/* Body of a `tier: project` page (Figma 2769:619 at 1440, 2769:948 at 768, 2769:1277 at 390): how it works and its key decision. */
+import type { CollectionEntry } from 'astro:content';
+import Decisions from './Decisions.astro';
+import ProjectSection from './ProjectSection.astro';
+import type { Look } from '../work/looks';
+import type { Dictionary } from '../../../lib/i18n';
+
+type Project = CollectionEntry<'projects'>['data'];
+interface Props {
+  page: NonNullable<Project['page']>;
+  decisions: Project['decisions'];
+  look: Look;
+  strings: Pick<Dictionary, 'caseStudy' | 'projectPage'>;
+}
+const { page: { how, decisionHeadline }, decisions, look, strings } = Astro.props;
+const [head, ...rows] = how.table?.rows ?? [];
+---
+<ProjectSection id="how" marker={strings.projectPage.howMarker} heading={how.headline} tone="white">
+  {how.sub && <p class="sub">{how.sub}</p>}
+  <ol data-reveal-children>
+    {how.steps.map(({ title, text, formula }) => (
+      <li>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        {formula && <pre class="formula"><code>{formula}</code></pre>}
+      </li>
+    ))}
+  </ol>
+  {how.table && (
+    <figure>
+      <figcaption>{how.table.title}</figcaption>
+      <div class="table" role="region" aria-label={strings.caseStudy.scrollableTable(how.table.title)} tabindex="0">
+        <table>
+          <thead><tr>{head.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+          <tbody>{rows.map((row) => <tr>{row.map((cell, index) => (index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>)}</tbody>
+        </table>
+      </div>
+      {how.table.note && <p class="note">{how.table.note}</p>}
+    </figure>
+  )}
+</ProjectSection>
+{decisions.length > 0 && <Decisions marker={strings.projectPage.decisionMarker} heading={decisionHeadline} look={look} decisions={decisions} strings={strings.caseStudy} />}
+<style>
+  p { margin: 0; font: 400 1rem/1.5 var(--font-sans); }
+  .sub { max-width: 45rem; margin-bottom: var(--space-2xl); font-size: 1.125rem; }
+  ol { display: grid; gap: var(--space-2xl) var(--space-xl); margin: 0; padding: 0; list-style: none; }
+  li { display: grid; align-content: start; gap: var(--space-sm); min-width: 0; }
+  h3, figcaption { margin: 0; font: 600 1.375rem/1.27 var(--font-display); letter-spacing: -0.01em; color: var(--color-heading); }
+  .formula { margin: 0; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-md); background: var(--green-950); color: var(--green-200); font: 400 0.8125rem/1.4 var(--font-mono), monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  figure { margin: 3.5rem 0 0; }
+  /* The table scrolls sideways on phones; the shadow says there is more, and leaves at its end. */
+  .table { overflow-x: auto; margin-top: var(--space-lg); background: linear-gradient(to left, var(--color-card-raised) 40%, transparent) right / 3rem 100% no-repeat local, linear-gradient(to left, color-mix(in srgb, var(--color-heading) 16%, transparent), transparent) right / 1.25rem 100% no-repeat scroll; }
+  table { width: 100%; border-collapse: collapse; font: 400 0.875rem/1.4 var(--font-mono), monospace; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.875rem var(--space-xl) 0.875rem 0; border-top: 1px solid var(--color-border); font-weight: 400; text-align: right; white-space: nowrap; }
+  :is(th, td):first-child { text-align: left; }
+  :is(th, td):last-child { padding-right: 0; }
+  thead th { border-top: 0; font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  .note { max-width: 45rem; margin-top: var(--space-md); }
+  @media (min-width: 48rem) { ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64.0625rem) { ol { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } }
+</style>

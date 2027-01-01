@@ -1,20 +1,18 @@
 ---
-import BackLink from '../../components/ui/BackLink.astro';
-import Button from '../../components/ui/Button.astro';
+/* An article (Figma 2769:1602 at 1440, 2769:1763 at 768, 2769:1920 at 390), approved by the owner on 2026-12-31. */
 import TextLink from '../../components/ui/TextLink.astro';
-import { Image } from 'astro:assets';
-import profile from '../../assets/profile/jahat.jpg';
-import PostRow from '../../components/content/PostRow.astro';
 import PullQuote from '../../components/content/PullQuote.astro';
 import Note from '../../components/content/Note.astro';
 import Figure from '../../components/content/Figure.astro';
 import Source from '../../components/content/Source.astro';
 import Icon from '../../components/ui/Icon.astro';
-import KeepHyphenated from '../../components/ui/KeepHyphenated.astro';
 import { localizedPath } from '../../lib/i18n';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/sections/PageHero.astro';
-import SkyBand from '../../components/sections/SkyBand.astro';
+import ArticleContents from '../../components/sections/notes/ArticleContents.astro';
+import ArticleCover from '../../components/sections/notes/ArticleCover.astro';
+import PublishedList from '../../components/sections/notes/PublishedList.astro';
+import PageContact from '../../components/sections/PageContact.astro';
+import Reveal from '../../components/sections/Reveal.astro';
 import PageFooter from '../../components/sections/PageFooter.astro';
 import {
   collectionPath,
@@ -22,7 +20,7 @@ import {
   ogImagePath,
   entrySlug,
   listLinks,
-  listNotes,
+  listPublished,
   getReadingTime,
   getTranslationGroup,
   renderEntry,
@@ -41,7 +39,6 @@ export interface Props {
 
 const { lang, entry } = Astro.props;
 const t = getDictionary(lang);
-const newTab = t.common.newTab;
 const links = (await listLinks()).map((link) => link.data);
 
 const site = Astro.site;
@@ -103,42 +100,37 @@ const seo = buildSeo({
 });
 
 const { Content, headings } = await renderEntry(entry);
-// The same list as this locale's Notes, so an untranslated post links to its English page.
-const morePosts = (await listNotes({ lang })).filter((post) => post.entry.id !== entry.id).slice(0, 2);
-// "In this post" lists the h2 sections only; without any, the block is left out entirely.
+// The same list as this locale's Notes, so an untranslated article links to its English page.
+const { latest, rest } = await listPublished({ lang });
+const more = [latest, ...rest].filter((item) => item?.kind === 'article').filter((item) => item.href !== pagePath).slice(0, 2);
+// "In this article" lists the h2 sections only; without any, the block is left out entirely.
 const sections = headings.filter((heading) => heading.depth === 2);
+const facts = [entry.data.updatedDate && `${t.post.updated} ${formatDate(entry.data.updatedDate, lang)}`, ...entry.data.tags].filter(Boolean);
 ---
 
-<Base lang={lang} seo={seo} profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
-  <PageHero variant="post" cover={entry.data.cover}>
-    <div class="meta">
-      <BackLink class="meta-back" href={collectionPath('posts', lang)} label={t.notes.allNotes} />
-      <span class="meta-line">
-        {typeLabel}{' · '}<time datetime={entry.data.publishDate.toISOString()}>{formatDate(entry.data.publishDate, lang)}</time>{' · '}{t.post.readingTime(readingTime)}
-      </span>
-    </div>
-    <h1 class="title"><KeepHyphenated text={entry.data.title} /></h1>
-    <p class="sub">{entry.data.description}</p>
-  </PageHero>
-  <section class="article-section">
-    <div class="article-layout">
-      <aside class="contents" aria-label={t.post.inThisPost}>
-        {sections.length > 0 && <><h2>{t.post.inThisPost}</h2><ul>{sections.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></>}
-        {entry.data.canonicalUrl && <TextLink class="canonical" href={entry.data.canonicalUrl} destination="external" label={t.post.published} newTab={newTab} />}
-      </aside>
-      <article class="article">
+<Base lang={lang} seo={seo} contactOnPage navOverDark profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
+  <ArticleCover back={{ href: collectionPath('posts', lang), label: t.notes.allNotes }} title={entry.data.title} description={entry.data.description} cover={entry.data.cover}>
+    {typeLabel} · <time datetime={entry.data.publishDate.toISOString()}>{formatDate(entry.data.publishDate, lang)}</time> · {t.post.readingTime(readingTime)}
+  </ArticleCover>
+  <div class="container page">
+    <div class="reading">
+      {sections.length > 0 && <div class="aside"><ArticleContents title={t.post.inThisPost} show={t.post.showSections(sections.length)} hide={t.post.hideSections} sections={sections} /></div>}
+      <article>
         <div class="prose" data-copy={t.post.copy} data-copied={t.post.copied} data-code={t.post.code}><Content components={{ PullQuote, Note, Figure, Source }} /></div>
         <template data-copied-icon><Icon name="check" size={14} /></template>
-        <div class="article-end">
-          {(entry.data.updatedDate || entry.data.tags.length > 0) && <p class="updated">{entry.data.updatedDate && <span>{t.post.updated} {formatDate(entry.data.updatedDate, lang)}</span>}{entry.data.updatedDate && entry.data.tags.length > 0 && <span aria-hidden="true"> · </span>}{entry.data.tags.join(' · ')}</p>}
-          <div class="author"><Image class="avatar" src={profile} alt="" width={112} height={112} densities={[1, 2]} loading="lazy" /><div><p class="author-name">{t.post.author}</p><p class="author-role">{t.post.authorRole}</p><Button href={`${localizedPath(lang, '/')}#contact`} label={t.post.write} icon="arrow-right" /></div></div>
-          {morePosts.length > 0 && <div class="more"><h2>{t.post.keepReading}</h2><ul>{morePosts.map(({ entry: post, readingTime }) => <li><PostRow detailed href={entryPath('posts', post.data.lang, entrySlug(post))} title={post.data.title} type={post.data.type} typeLabel={t.notes[post.data.type]} meta={`${formatDate(post.data.publishDate, lang)} · ${t.post.readingTime(readingTime)}`} /></li>)}</ul></div>}
-        </div>
+        {facts.length > 0 && <p class="facts">{facts.join(' · ')}</p>}
+        {entry.data.canonicalUrl && <TextLink class="canonical" href={entry.data.canonicalUrl} destination="external" label={t.post.published} newTab={t.common.newTab} />}
       </article>
     </div>
-  </section>
-  <SkyBand />
-  <PageFooter slot="footer" lang={lang} links={links} compact />
+    {more.length > 0 && (
+      <aside class="keep-reading" aria-label={t.post.keepReading}>
+        <PublishedList lang={lang} strings={{ ...t.home.notes, also: t.post.keepReading }} labels={{ ...t.notes, ...t.common, readingTime: t.post.readingTime }} published={{ latest: undefined, rest: more }} page heading="h2" />
+      </aside>
+    )}
+  </div>
+  <PageContact lang={lang} links={links} />
+  <Reveal />
+  <PageFooter slot="footer" lang={lang} links={links} contactOnPage />
 </Base>
 
 <script>
@@ -216,7 +208,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
       const code = pre.querySelector('code');
       if (!code) continue;
       const wrapper = document.createElement('div'); wrapper.className = 'code-block';
-      // The block stays dark in the Outside lens, so focus rings inside it are the light green.
+      // The block is dark on a light page, so focus rings inside it are the light green.
       wrapper.dataset.surface = 'dark';
       const bar = document.createElement('div'); bar.className = 'code-bar';
       const label = document.createElement('span'); label.textContent = pre.dataset.title || prose.dataset.code || '';
@@ -252,26 +244,31 @@ const sections = headings.filter((heading) => heading.depth === 2);
   }
 </script>
 <style>
-  /* Boards 2522:1287, 2522:1713 and 2522:2326. */
-  .article-section { background: var(--cream); color: var(--green-950); }
-  /* The reading column shares the hero's left edge (NL-08). */
-  .article-layout { max-width: calc(var(--content-max) + 2 * var(--gutter)); margin: auto; padding: var(--section-pad) var(--gutter); display: flex; flex-direction: column; gap: var(--space-2xl); }
-  .article { min-width: 0; }
-  /* One 40px step between every block of the article. */
-  .prose { color: var(--green-900); font: 400 var(--font-size-body)/1.5 var(--font-sans), sans-serif; overflow-wrap: anywhere; }
+  .page { padding-block: var(--space-3xl) clamp(4.5rem, 3.9rem + 2.5vw, 7rem); }
+  .aside { margin-bottom: var(--space-2xl); }
+  article { max-width: 42.5rem; min-width: 0; }
+  /* One 24px step between every block of the article. */
+  .prose { color: var(--color-text); font: 400 1.0625rem/1.588 var(--font-sans); overflow-wrap: anywhere; }
   .prose > :global(*) { margin-block: 0; }
-  .prose > :global(* + *) { margin-top: var(--space-2xl); }
-  .prose :global(:is(h2, h3, h4)) { color: var(--color-heading); font-family: var(--font-display), sans-serif; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: normal; }
-  .prose :global(h2) { font-size: var(--font-size-h2); line-height: 1.1; }
-  .prose :global(h3) { font-size: var(--font-size-h3); line-height: 1.15; }
-  .prose :global(h4) { font-size: var(--font-size-h4); line-height: 1.2; }
+  .prose > :global(* + *) { margin-top: var(--space-xl); }
+  .prose :global(:is(h2, h3, h4)) { color: var(--color-heading); font-family: var(--font-display), sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; overflow-wrap: normal; }
+  .prose :global(h2) { font-size: 1.75rem; }
+  .prose :global(h3) { font-size: 1.375rem; }
+  .prose :global(h4) { font-size: 1.25rem; }
+  .prose :global(strong) { font-weight: 600; }
+  /* A list of sources is only links: the arrow already marks each line. */
+  .prose :global(ul:has(> li > .text-link:only-child)) { display: grid; gap: var(--space-xl); padding: 0; list-style: none; }
+  /* Inline, so the arrow follows the last word of a source that wraps. It hangs in the padding of its item, which keeps it from wrapping alone. */
+  .prose :global(li:has(> .text-link:only-child)) { padding-right: 1.5rem; text-wrap: pretty; }
+  .prose :global(li > .text-link) { display: inline; font-size: inherit; }
+  .prose :global(li > .text-link > svg) { display: inline-block; margin: 0 -1.5rem 0 var(--space-2xs); vertical-align: -0.125em; }
   /* In-page jumps land below the sticky nav (69px), at the same offset as the sticky contents. */
   .prose :global(:is(h2, h3, h4)) { scroll-margin-top: 6rem; }
-  /* Key phrases: the sun highlight (--color-highlight); it follows the lens and wraps line by line. */
+  /* Key phrases: the sun highlight (--color-highlight); it wraps line by line. */
   .prose :global(mark) { padding: 0.05em 0.2em; border-radius: var(--radius-sm); background: var(--color-highlight); color: var(--color-highlight-text); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .prose :global(:not(pre) > code) { color: var(--color-text-muted); font: 400 var(--font-size-caption)/1.6 var(--font-mono), monospace; }
 
-  /* Code block (components 2520:35 and 2522:2318). Shiki writes its background inline on the pre. */
+  /* Code block (component 2789:9302). Shiki writes its background inline on the pre. */
   .prose :global(pre) { padding: var(--space-sm); overflow-x: auto; border-radius: var(--radius-md); background: var(--color-footer) !important; font: 400 var(--font-size-caption)/1.6 var(--font-mono), monospace; overflow-wrap: normal; }
   .prose :global(.code-block) { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-sm); overflow: hidden; border-radius: var(--radius-md); background: var(--color-footer); color: var(--white); }
   .prose :global(.code-bar) { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-md); font: var(--type-meta); letter-spacing: 0.02em; overflow-wrap: anywhere; }
@@ -283,33 +280,24 @@ const sections = headings.filter((heading) => heading.depth === 2);
   .prose :global(.code-block pre) { margin: 0; padding: 0; border-radius: 0; }
   .prose :global(.copy-status) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  /* Component 2520:102. */
-  .contents h2, .more h2 { margin: 0 0 var(--space-sm); font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text-muted); }
-  .contents ul, .more ul { padding: 0; margin: 0; list-style: none; }
-  .contents li + li { margin-top: var(--space-sm); }
-  .contents li a { display: flex; align-items: center; gap: var(--space-xs); width: fit-content; padding-block: var(--space-2xs); color: var(--color-text-muted); font: 400 var(--font-size-body)/1.5 var(--font-sans), sans-serif; text-decoration: none; }
-  .contents li a[aria-current='location'] { color: var(--color-heading); font-weight: 500; }
-  .contents li a[aria-current='location']::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
-  .contents li a:active { text-decoration: underline; }
-  @media (hover: hover) and (pointer: fine) { .contents li a:hover { text-decoration: underline; } }
-  .contents .canonical { margin-block-start: calc(var(--space-xl) - var(--hit-pad)); }
-
-  .article-end { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2xl); margin-top: var(--space-2xl); }
-  .updated { margin: 0; font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text-muted); }
-  .author { display: flex; align-items: flex-start; gap: var(--space-xl); padding: var(--space-xl); background: var(--color-card); border-radius: var(--radius-lg); }
-  .avatar { width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; object-fit: cover; background: var(--green-200); }
-  .author > div { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: var(--space-md); }
-  .author p { margin: 0; color: var(--color-heading); }
-  .author-name { font: 600 var(--font-size-h5)/1.25 var(--font-display), sans-serif; letter-spacing: -0.02em; }
-  .author-role { font: 400 var(--font-size-body)/1.5 var(--font-sans), sans-serif; }
+  .facts { margin: var(--space-2xl) 0 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  article :global(.canonical) { margin-top: var(--space-lg); }
+  .keep-reading { margin-top: var(--space-xs); }
+  @media (min-width: 48rem) {
+    .page { padding-top: 5rem; }
+    .aside { margin-bottom: var(--space-3xl); }
+    .prose { font-size: 1.125rem; line-height: 1.6; }
+    .prose :global(h2) { font-size: 2.125rem; }
+    .prose :global(h3) { font-size: 1.625rem; }
+    .keep-reading { margin-top: var(--space-xl); }
+  }
   @media (min-width: 64.0625rem) {
-    .article-layout { display: grid; grid-template-columns: minmax(0, 42.5rem) 15rem; justify-content: start; align-items: start; }
-    .contents { grid-column: 2; grid-row: 1; position: sticky; top: 6rem; }
-    .article { grid-column: 1; grid-row: 1; }
+    .reading { display: grid; grid-template-columns: 15rem minmax(0, 42.5rem); column-gap: 4.5rem; }
+    .aside { margin: 0; }
+    article { grid-column: 2; }
   }
   @media (max-width: 47.999rem) {
     /* NL-23: a 40px fade says the code line scrolls; it leaves at the end of the line. */
     .prose :global(.code-scroll[data-more]::after) { content: ''; position: absolute; inset: 0 0 0 auto; width: 2.5rem; pointer-events: none; background: linear-gradient(to right, color-mix(in srgb, var(--color-footer) 0%, transparent), var(--color-footer)); }
-    .updated span:first-child { display: block; }
   }
 </style>

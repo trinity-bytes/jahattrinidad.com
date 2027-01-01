@@ -17,3 +17,8 @@
 # The feed is for readers, not search results: keep it out of the index.
 /rss.xml
   X-Robots-Tag: noindex
+
+# Astro puts a content hash in these file names: a changed file is a new URL, so a browser
+# never has to ask for the same one twice.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

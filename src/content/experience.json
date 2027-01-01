@@ -1,5 +1,74 @@
 [
   {
+    "id": "design-engineer-bionutricel",
+    "lang": "en",
+    "group": "work",
+    "role": "Design Engineer, freelance",
+    "organisation": "Bionutricel",
+    "start": "2026-09",
+    "description": "I design and build the web of a natural-health shop in Puno, on my own. The catalog is live: about 137 products, each with a WhatsApp message ready to ask for it. The landing page is in design.",
+    "tags": ["Astro", "Vue", "Cloudflare Workers"],
+    "order": 1
+  },
+  {
+    "id": "erp-setup-retail-store",
+    "lang": "en",
+    "group": "work",
+    "role": "IT & ERP setup, freelance",
+    "organisation": "Independent retail store, Puno",
+    "start": "2024-08",
+    "end": "2024-08",
+    "description": "Moved a paper inventory of 400+ products to an ERP and set up its point of sale. Answering a stock or price question went from 5–10 minutes to about 3.",
+    "tags": ["ERP", "Data migration"],
+    "order": 2
+  },
+  {
+    "id": "design-engineer-bionutricel-es",
+    "lang": "es",
+    "group": "work",
+    "role": "Design Engineer independiente",
+    "organisation": "Bionutricel",
+    "start": "2026-09",
+    "description": "Diseño y desarrollo por mi cuenta la web de una tienda naturista de Puno. El catálogo ya está publicado: unos 137 productos, cada uno con un mensaje de WhatsApp listo para consultar. La landing está en diseño.",
+    "tags": ["Astro", "Vue", "Cloudflare Workers"],
+    "order": 1
+  },
+  {
+    "id": "erp-setup-retail-store-es",
+    "lang": "es",
+    "group": "work",
+    "role": "Implementación de TI y ERP, independiente",
+    "organisation": "Tienda minorista, Puno",
+    "start": "2024-08",
+    "end": "2024-08",
+    "description": "Pasé un inventario en papel de más de 400 productos a un ERP y configuré el punto de venta. Responder una consulta de stock o precio pasó de 5–10 minutos a unos 3.",
+    "tags": ["ERP", "Migración de datos"],
+    "order": 2
+  },
+  {
+    "id": "design-engineer-bionutricel-pt",
+    "lang": "pt",
+    "group": "work",
+    "role": "Design Engineer freelancer",
+    "organisation": "Bionutricel",
+    "start": "2026-09",
+    "description": "Desenho e desenvolvo por conta própria a web de uma loja de produtos naturais em Puno. O catálogo já está no ar: cerca de 137 produtos, cada um com uma mensagem de WhatsApp pronta para consulta. A landing page está em design.",
+    "tags": ["Astro", "Vue", "Cloudflare Workers"],
+    "order": 1
+  },
+  {
+    "id": "erp-setup-retail-store-pt",
+    "lang": "pt",
+    "group": "work",
+    "role": "Implantação de TI e ERP, freelancer",
+    "organisation": "Loja de varejo, Puno",
+    "start": "2024-08",
+    "end": "2024-08",
+    "description": "Passei um estoque em papel de mais de 400 produtos para um ERP e configurei o ponto de venda. Responder a uma consulta de estoque ou preço passou de 5–10 minutos para cerca de 3.",
+    "tags": ["ERP", "Migração de dados"],
+    "order": 2
+  },
+  {
     "id": "teacher-adventist-school",
     "lang": "en",
     "group": "work",
@@ -9,9 +78,8 @@
     "end": "2023-12",
     "description": "Designed a course that introduced students to web development and content creation tools.",
     "tags": ["Teaching", "Web development"],
-    "carriesOver": { "title": "Explaining hard things simply", "insideTitle": "Writing docs a beginner can follow", "from": "from teaching a secondary school course, 2023", "order": 1 },
-    "toolNote": { "tag": "Web development", "title": "[method · course design]", "note": "web basics for secondary students" },
-    "order": 1
+    "carriesOver": { "title": "Explaining hard things simply", "practice": "Docs a beginner can follow.", "from": "From teaching a secondary school course, 2023", "order": 1 },
+    "order": 3
   },
   {
     "id": "surveillance-oxapampa",
@@ -19,12 +87,12 @@
     "group": "work",
     "role": "Video Surveillance Officer",
     "organisation": "Municipality of Oxapampa",
-    "start": "2022",
-    "end": "2023",
+    "start": "2022-08",
+    "end": "2023-02",
     "description": "Monitored 30+ cameras and ran the office’s social media, giving the patrol team’s work visibility.",
     "tags": ["Community management", "Reporting"],
-    "carriesOver": { "title": "Listening to real users", "insideTitle": "Turning user feedback into reports", "from": "from running a municipality’s community channels, 2022–2023", "order": 3 },
-    "order": 2
+    "carriesOver": { "title": "Listening to real users", "practice": "User feedback turned into reports.", "from": "From running a municipality’s community channels, 2022–2023", "order": 3 },
+    "order": 4
   },
   {
     "id": "graphic-designer-bionutricel",
@@ -32,12 +100,12 @@
     "group": "work",
     "role": "Graphic Designer",
     "organisation": "Bionutricel",
-    "start": "2019",
-    "end": "2022",
+    "start": "2019-12",
+    "end": "2022-11",
     "description": "Built the brand from market research up, then its social media and print materials.",
     "tags": ["Branding", "Graphic design"],
-    "carriesOver": { "title": "Brand and visual design", "insideTitle": "Visual systems, from research up", "from": "from three years as a graphic designer, 2019–2022", "order": 2 },
-    "order": 3
+    "carriesOver": { "title": "Brand and visual design", "practice": "Visual systems, built from research up.", "from": "From three years as a graphic designer, 2019–2022", "order": 2 },
+    "order": 5
   },
   {
     "id": "freelance-alto-huallaga",
@@ -45,12 +113,11 @@
     "group": "work",
     "role": "Freelance Graphic Designer",
     "organisation": "Alto Huallaga Radio & TV",
-    "start": "2022",
-    "end": "2022",
+    "start": "2022-01",
+    "end": "2022-02",
     "description": "Redesigned the brand identity across TV broadcast and social media.",
     "tags": ["Brand identity", "vMix"],
-    "toolNote": { "tag": "vMix", "title": "[tool · vMix]", "note": "live video production for broadcast" },
-    "order": 4
+    "order": 6
   },
   {
     "id": "environmental-promoter-oxapampa",
@@ -62,7 +129,7 @@
     "end": "2023",
     "description": "100 volunteer hours promoting environmental care in the province.",
     "tags": ["Environment", "Teamwork"],
-    "order": 5
+    "order": 7
   },
   {
     "id": "upc-choir",
@@ -73,22 +140,10 @@
     "start": "2024",
     "description": "Performing for big audiences turned stage nerves into confidence, and keeps me growing beyond tech.",
     "tags": ["Stage presence", "Interpersonal skills"],
-    "carriesOver": { "title": "Presenting with confidence", "insideTitle": "Demoing work in front of a crowd", "from": "from singing on stage with the UPC choir, 2024–now", "order": 4 },
+    "carriesOver": { "title": "Presenting with confidence", "practice": "Demos in front of a crowd.", "from": "From singing on stage with the UPC choir, 2024–now", "order": 4 },
     "image": "./experience/upc-choir.jpg",
     "imageAlt": "Jahat singing a solo with arms open in front of the UPC choir at an outdoor performance.",
-    "order": 6
-  },
-  {
-    "id": "hackathon-challenge-for-change",
-    "lang": "en",
-    "group": "beyond-class",
-    "role": "Hackathon participant",
-    "organisation": "Challenge for Change, UPC",
-    "start": "2026",
-    "end": "2026",
-    "description": "Where I test my skills and push ideas that could make a real difference in people’s lives.",
-    "tags": ["Innovation"],
-    "order": 7
+    "order": 8
   },
   {
     "id": "software-engineering-upc",
@@ -134,7 +189,6 @@
     "organisation": "Coverage fixture",
     "start": "2026",
     "description": "Sets the optional experience fields that no real entry uses. Never listed.",
-    "tools": ["Fixture"],
     "order": 999
   },
   {
@@ -147,9 +201,8 @@
     "end": "2023-12",
     "description": "Diseñé un curso que introdujo a estudiantes al desarrollo web y a herramientas de creación de contenido.",
     "tags": ["Enseñanza", "Desarrollo web"],
-    "carriesOver": {"title": "Explicar lo difícil con sencillez", "insideTitle": "Escribir documentación que un principiante pueda seguir", "from": "de enseñar un curso de secundaria, 2023", "order": 1},
-    "toolNote": {"tag": "Desarrollo web", "title": "[método · diseño de cursos]", "note": "fundamentos web para estudiantes de secundaria"},
-    "order": 1
+    "carriesOver": { "title": "Explicar lo difícil con sencillez", "practice": "Documentación que un principiante puede seguir.", "from": "De enseñar un curso de secundaria, 2023", "order": 1 },
+    "order": 3
   },
   {
     "id": "surveillance-oxapampa-es",
@@ -157,12 +210,12 @@
     "group": "work",
     "role": "Operador de videovigilancia",
     "organisation": "Municipalidad de Oxapampa",
-    "start": "2022",
-    "end": "2023",
+    "start": "2022-08",
+    "end": "2023-02",
     "description": "Monitoreé más de 30 cámaras y gestioné las redes sociales de la oficina, dando visibilidad al trabajo del equipo de patrullaje.",
     "tags": ["Gestión de comunidad", "Informes"],
-    "carriesOver": {"title": "Escuchar a usuarios reales", "insideTitle": "Convertir comentarios de usuarios en informes", "from": "de gestionar los canales comunitarios de una municipalidad, 2022–2023", "order": 3},
-    "order": 2
+    "carriesOver": { "title": "Escuchar a usuarios reales", "practice": "Comentarios de usuarios convertidos en informes.", "from": "De gestionar los canales comunitarios de una municipalidad, 2022–2023", "order": 3 },
+    "order": 4
   },
   {
     "id": "graphic-designer-bionutricel-es",
@@ -170,12 +223,12 @@
     "group": "work",
     "role": "Diseñador gráfico",
     "organisation": "Bionutricel",
-    "start": "2019",
-    "end": "2022",
+    "start": "2019-12",
+    "end": "2022-11",
     "description": "Construí la marca desde la investigación de mercado y después sus redes sociales y materiales impresos.",
     "tags": ["Branding", "Diseño gráfico"],
-    "carriesOver": {"title": "Marca y diseño visual", "insideTitle": "Sistemas visuales desde la investigación", "from": "de tres años como diseñador gráfico, 2019–2022", "order": 2},
-    "order": 3
+    "carriesOver": { "title": "Marca y diseño visual", "practice": "Sistemas visuales construidos desde la investigación.", "from": "De tres años como diseñador gráfico, 2019–2022", "order": 2 },
+    "order": 5
   },
   {
     "id": "freelance-alto-huallaga-es",
@@ -183,12 +236,11 @@
     "group": "work",
     "role": "Diseñador gráfico independiente",
     "organisation": "Alto Huallaga Radio & TV",
-    "start": "2022",
-    "end": "2022",
+    "start": "2022-01",
+    "end": "2022-02",
     "description": "Rediseñé la identidad de marca para la transmisión televisiva y las redes sociales.",
     "tags": ["Identidad de marca", "vMix"],
-    "toolNote": {"tag": "vMix", "title": "[herramienta · vMix]", "note": "producción de video en vivo para televisión"},
-    "order": 4
+    "order": 6
   },
   {
     "id": "environmental-promoter-oxapampa-es",
@@ -200,7 +252,7 @@
     "end": "2023",
     "description": "100 horas de voluntariado promoviendo el cuidado ambiental en la provincia.",
     "tags": ["Medio ambiente", "Trabajo en equipo"],
-    "order": 5
+    "order": 7
   },
   {
     "id": "upc-choir-es",
@@ -211,22 +263,10 @@
     "start": "2024",
     "description": "Presentarme ante grandes públicos convirtió los nervios en confianza y me ayuda a seguir creciendo más allá de la tecnología.",
     "tags": ["Presencia escénica", "Habilidades interpersonales"],
-    "carriesOver": {"title": "Presentar con confianza", "insideTitle": "Mostrar el trabajo ante un público", "from": "de cantar en el escenario con el coro de la UPC, 2024–actualidad", "order": 4},
+    "carriesOver": { "title": "Presentar con confianza", "practice": "Demos frente a un público.", "from": "De cantar en el escenario con el coro de la UPC, 2024–actualidad", "order": 4 },
     "image": "./experience/upc-choir.jpg",
     "imageAlt": "Jahat canta un solo con los brazos abiertos frente al coro de la UPC en una presentación al aire libre.",
-    "order": 6
-  },
-  {
-    "id": "hackathon-challenge-for-change-es",
-    "lang": "es",
-    "group": "beyond-class",
-    "role": "Participante de hackathon",
-    "organisation": "Challenge for Change, UPC",
-    "start": "2026",
-    "end": "2026",
-    "description": "Un espacio para poner a prueba mis habilidades e impulsar ideas que puedan mejorar la vida de las personas.",
-    "tags": ["Innovación"],
-    "order": 7
+    "order": 8
   },
   {
     "id": "software-engineering-upc-es",
@@ -274,9 +314,8 @@
     "end": "2023-12",
     "description": "Criei um curso que apresentou aos alunos o desenvolvimento web e ferramentas de criação de conteúdo.",
     "tags": ["Ensino", "Desenvolvimento web"],
-    "carriesOver": {"title": "Explicar o difícil de forma simples", "insideTitle": "Escrever documentação que iniciantes possam seguir", "from": "de lecionar um curso no ensino médio, 2023", "order": 1},
-    "toolNote": {"tag": "Desenvolvimento web", "title": "[método · criação de cursos]", "note": "fundamentos web para estudantes do ensino médio"},
-    "order": 1
+    "carriesOver": { "title": "Explicar o difícil de forma simples", "practice": "Documentação que um iniciante consegue seguir.", "from": "De lecionar um curso no ensino médio, 2023", "order": 1 },
+    "order": 3
   },
   {
     "id": "surveillance-oxapampa-pt",
@@ -284,12 +323,12 @@
     "group": "work",
     "role": "Operador de videomonitoramento",
     "organisation": "Prefeitura de Oxapampa",
-    "start": "2022",
-    "end": "2023",
+    "start": "2022-08",
+    "end": "2023-02",
     "description": "Monitorei mais de 30 câmeras e cuidei das redes sociais do escritório, dando visibilidade ao trabalho da equipe de patrulha.",
     "tags": ["Gestão de comunidade", "Relatórios"],
-    "carriesOver": {"title": "Ouvir usuários reais", "insideTitle": "Transformar feedback de usuários em relatórios", "from": "da gestão dos canais comunitários de uma prefeitura, 2022–2023", "order": 3},
-    "order": 2
+    "carriesOver": { "title": "Ouvir usuários reais", "practice": "Comentários de usuários transformados em relatórios.", "from": "Da gestão dos canais comunitários de uma prefeitura, 2022–2023", "order": 3 },
+    "order": 4
   },
   {
     "id": "graphic-designer-bionutricel-pt",
@@ -297,12 +336,12 @@
     "group": "work",
     "role": "Designer gráfico",
     "organisation": "Bionutricel",
-    "start": "2019",
-    "end": "2022",
+    "start": "2019-12",
+    "end": "2022-11",
     "description": "Construí a marca a partir de pesquisa de mercado e depois suas redes sociais e materiais impressos.",
     "tags": ["Branding", "Design gráfico"],
-    "carriesOver": {"title": "Marca e design visual", "insideTitle": "Sistemas visuais desde a pesquisa", "from": "de três anos como designer gráfico, 2019–2022", "order": 2},
-    "order": 3
+    "carriesOver": { "title": "Marca e design visual", "practice": "Sistemas visuais construídos a partir da pesquisa.", "from": "De três anos como designer gráfico, 2019–2022", "order": 2 },
+    "order": 5
   },
   {
     "id": "freelance-alto-huallaga-pt",
@@ -310,12 +349,11 @@
     "group": "work",
     "role": "Designer gráfico freelancer",
     "organisation": "Alto Huallaga Radio & TV",
-    "start": "2022",
-    "end": "2022",
+    "start": "2022-01",
+    "end": "2022-02",
     "description": "Redesenhei a identidade da marca para a transmissão de TV e as redes sociais.",
     "tags": ["Identidade de marca", "vMix"],
-    "toolNote": {"tag": "vMix", "title": "[ferramenta · vMix]", "note": "produção de vídeo ao vivo para transmissão"},
-    "order": 4
+    "order": 6
   },
   {
     "id": "environmental-promoter-oxapampa-pt",
@@ -327,7 +365,7 @@
     "end": "2023",
     "description": "100 horas de voluntariado promovendo o cuidado ambiental na província.",
     "tags": ["Meio ambiente", "Trabalho em equipe"],
-    "order": 5
+    "order": 7
   },
   {
     "id": "upc-choir-pt",
@@ -338,22 +376,10 @@
     "start": "2024",
     "description": "Cantar para grandes públicos transformou o nervosismo em confiança e me ajuda a crescer além da tecnologia.",
     "tags": ["Presença de palco", "Habilidades interpessoais"],
-    "carriesOver": {"title": "Apresentar com confiança", "insideTitle": "Mostrar o trabalho diante de um público", "from": "de cantar no palco com o coro da UPC, 2024–atualidade", "order": 4},
+    "carriesOver": { "title": "Apresentar com confiança", "practice": "Demos diante de um público.", "from": "De cantar no palco com o coro da UPC, 2024–atualidade", "order": 4 },
     "image": "./experience/upc-choir.jpg",
     "imageAlt": "Jahat canta um solo de braços abertos diante do coro da UPC em uma apresentação ao ar livre.",
-    "order": 6
-  },
-  {
-    "id": "hackathon-challenge-for-change-pt",
-    "lang": "pt",
-    "group": "beyond-class",
-    "role": "Participante de hackathon",
-    "organisation": "Challenge for Change, UPC",
-    "start": "2026",
-    "end": "2026",
-    "description": "Um espaço para testar minhas habilidades e impulsionar ideias que podem fazer diferença na vida das pessoas.",
-    "tags": ["Inovação"],
-    "order": 7
+    "order": 8
   },
   {
     "id": "software-engineering-upc-pt",

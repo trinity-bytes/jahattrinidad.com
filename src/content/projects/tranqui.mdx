@@ -1,10 +1,11 @@
 ---
 title: Tranqui
-description: Get where you are going with more peace of mind.
+description: An app concept for safer journeys in Lima.
 lang: en
 translationKey: tranqui
 tier: case-study
 publishDate: 2026-11-12
+updatedDate: 2026-12-31
 featured: true
 kind: Academic project
 team:
@@ -20,8 +21,8 @@ stack:
   - Astro
   - Tailwind CSS
   - Flutter
-insideStack: "Landing: Astro 7, Tailwind 4 and a canvas glyph field. A Flutter app is planned separately."
-insideDecision: The landing uses the browser’s own <dialog> for pop-ups and <details> for the FAQ, with native keyboard and screen-reader behavior. JavaScript opens and closes the mobile menu. Animations stop for anyone who asks for reduced motion.
+stackSummary: "Landing: Astro 7, Tailwind 4 and a canvas glyph field. A Flutter app is planned separately."
+keyDecision: The landing uses the browser’s own <dialog> for pop-ups and <details> for the FAQ, with native keyboard and screen-reader behavior. JavaScript opens and closes the mobile menu. Animations stop for anyone who asks for reduced motion.
 demoUrl: https://tranqui.jahattrinidad.com/
 repoUrl: https://github.com/trinity-bytes/tranqui
 heroDescription: A five-person academic project about safer journeys in Lima. I worked with the team on product requirements and wireframes, then designed and built its landing independently.
@@ -40,7 +41,7 @@ caseStudy:
     - label: Research basis
       value: INEI crime data and the team’s as-is and to-be scenarios
     - label: Status
-      value: Academic app designs; landing live, app availability unconfirmed
+      value: Landing live; app still in design
   problem:
     - Our team saw a gap between published crime statistics and the information someone needs when deciding how to travel through a neighbourhood. The report cites INEI data and describes how difficult it is to use existing information in everyday decisions.
     - "We mapped the current and intended experience, then turned the problem into user stories: report without exposing a name, understand nearby incidents and choose a route using recent reports."
@@ -92,21 +93,18 @@ caseStudy:
       description: The redesign removed the old web prototype; SafeMap became Tranqui and v1.1.0 added its custom domain.
   closing:
     - title: Where it stands
-      text: The landing is live. The report contains app designs and requirements; I could not verify a released Flutter app or live incident data. I designed and built the landing separately; its crime statistic cites INEI.
+      text: The landing is live. The app is still in design, with its screens and requirements in the course report, so there is no incident data yet. I designed and built the landing separately; its crime statistic cites INEI.
 decisions:
   - choice: Keep reporters anonymous, verify them in private
     rejected: Show who reported each incident
-    subtitle: privacy · internal identity check
     because: The map needs reports, and people only report if they are safe doing it. Every account is verified inside the app, so a report can be trusted while its author stays hidden from everyone else.
     cost: Identity verification has to be built and kept private; anonymity does not mean anyone can post.
   - choice: Validation by several people, no comments
     rejected: Comment threads on every report
-    subtitle: scope · community validation
     because: Tranqui has one job, telling you what happened on your route. Several people confirming a report is enough; comments would turn a safety tool into a social network it does not need to be.
     cost: A report cannot carry a discussion, so its context has to fit in the report itself.
   - choice: Use browser-native controls
     rejected: A custom JavaScript menu and accordion
-    subtitle: dialog + details
     because: A native dialog for the mobile menu and details for the FAQ behave the same across browsers, with keyboard and screen reader support built in.
     cost: Responsive styling, testing and a little JavaScript to open the menu are still needed.
 ---

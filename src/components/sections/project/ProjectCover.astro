@@ -1,0 +1,89 @@
+---
+/*
+ * Cover of a project page and its facts. Case studies wear their own photo and accent (Figma 2745:315 at 1440,
+ * 2767:507 at 768, 2767:955 at 390); the other projects wear the site's (2769:619, 2769:948, 2769:1277).
+ */
+import type { ImageMetadata } from 'astro';
+import BackLink from '../../ui/BackLink.astro';
+import Button from '../../ui/Button.astro';
+import TextLink from '../../ui/TextLink.astro';
+import ProjectBackdrop from './ProjectBackdrop.astro';
+import ProjectStage from './ProjectStage.astro';
+import { screenRatio } from './screen-ratio';
+import { accentText, type Look } from '../work/looks';
+import type { Dictionary } from '../../../lib/i18n';
+
+interface Props {
+  back: { href: string; label: string };
+  look: Look;
+  name: string;
+  eyebrow: string;
+  claim: string;
+  screen: ImageMetadata;
+  screenAlt: string;
+  facts: { label: string; value: string }[];
+  demo?: { href: string; label: string };
+  source?: string;
+  strings: Pick<Dictionary['caseStudy'], 'source' | 'atAGlance'>;
+  newTab: string;
+}
+const { back, look, name, eyebrow, claim, screen, screenAlt, facts, demo, source, strings, newTab } = Astro.props;
+const ratio = screenRatio(screen);
+---
+<section class="cover" data-hero aria-labelledby="project-name" style={`--accent-text: ${accentText(look)}; --button: ${look.button}; --ratio: ${ratio}`}>
+  <ProjectBackdrop look={look} eager />
+  <div class="top" data-surface="dark">
+    <BackLink href={back.href} label={back.label} />
+    <div class="intro">
+      <p class="eyebrow">{eyebrow}</p>
+      <p class="claim">{claim}</p>
+    </div>
+    {(demo || source) && (
+      <div class="actions">
+        {demo && <Button class="open" href={demo.href} label={demo.label} newTab={newTab} />}
+        {source && <TextLink destination="external" href={source} label={strings.source} newTab={newTab} />}
+      </div>
+    )}
+  </div>
+  <div class="name"><ProjectStage as="h1" id="project-name" name={name} screen={screen} alt={screenAlt} /></div>
+</section>
+<section class="facts container" aria-labelledby="facts-heading">
+  <h2 id="facts-heading" class="visually-hidden">{strings.atAGlance}</h2>
+  <dl data-count={facts.length} data-reveal-children>{facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+</section>
+<style>
+  /* 53% of the screen hangs below the photo. */
+  .cover { --screen-w: calc(100cqw - 2 * var(--gutter)); position: relative; isolation: isolate; container-type: inline-size; }
+  .cover > :global(.backdrop) { --backdrop-end: calc(0.53 / var(--ratio) * var(--screen-w)); }
+  .top { display: grid; justify-items: start; max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding: 5.5rem var(--gutter) 0; color: var(--color-text); }
+  .eyebrow { margin: 1.5rem 0 0; font: var(--type-meta); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--accent-text); }
+  .claim { max-width: 40rem; margin: var(--space-sm) 0 0; font: 600 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; text-wrap: pretty; }
+  .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; margin-top: var(--space-xl); }
+  .actions :global(.open) { --button-hover: color-mix(in srgb, var(--button) 82%, var(--white)); min-block-size: 48px; padding-inline: 1.5rem 1.25rem; background: var(--button); color: var(--green-950); }
+  .name { padding-top: 2.25rem; color: var(--white); }
+
+  .facts { padding-block: clamp(3.5rem, 2.57rem + 3.81vw, 6rem) clamp(4.5rem, 3.9rem + 2.5vw, 7rem); }
+  /* Columns grow with a long address instead of letting it run over. */
+  dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem var(--space-md); margin: 0; }
+  dl > div { padding-top: var(--space-md); border-top: 1px solid var(--color-heading); }
+  dt { font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-heading); }
+  dd { margin: 0.375rem 0 0; font: 400 1rem/1.5 var(--font-sans); color: var(--color-text); }
+
+  @media (min-width: 48rem) {
+    .cover { --screen-w: min(81cqw, 65rem); }
+    .top { padding-top: 6.25rem; }
+    .eyebrow { font: var(--type-marker); }
+    .claim { margin-top: 0.875rem; font-size: 1.625rem; }
+    .actions { flex-direction: row; align-items: center; gap: 1.75rem; }
+    .name { padding-top: 2.75rem; }
+    dl { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-2xl-b); }
+    dl[data-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64.0625rem) {
+    .top { grid-template-columns: minmax(0, 1fr) auto; padding-top: 7rem; }
+    .top > :global(.back-link) { grid-column: 1 / -1; }
+    .actions { align-self: center; margin-top: 2.5rem; }
+    .name { padding-top: 6.5rem; }
+    dl, dl[data-count='4'] { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+  }
+</style>

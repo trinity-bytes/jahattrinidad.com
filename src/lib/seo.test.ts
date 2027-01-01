@@ -236,3 +236,9 @@ for (const lang of LOCALES) {
     }
   });
 }
+
+test('only a page that asks for it is kept out of the index', () => {
+  const input = { title: 'T', description: 'D', path: '/404/', lang: 'en' as const, site: new URL('https://jahattrinidad.com') };
+  assert.equal(buildSeo({ ...input, noindex: true }).noindex, true);
+  assert.equal(buildSeo(input).noindex, false);
+});

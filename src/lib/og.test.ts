@@ -1,44 +1,74 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { after, before, test } from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { renderOgCard } from './og.ts';
+import { mixWithWhite, nameLayout, renderArticleCard, renderProjectCard, titlePieces, tokenColor } from './og.ts';
 
-const card = {
-  label: 'Essay · Sep 18, 2026',
-  title: 'Why this site enforces its own architecture with a zero-dependency script',
-  signature: 'Jahat Trinidad · jahattrinidad.com',
+let dir = '';
+let blue = '';
+let red = '';
+before(async () => {
+  dir = mkdtempSync(join(tmpdir(), 'og-'));
+  blue = join(dir, 'blue.png');
+  red = join(dir, 'red.png');
+  const flat = (background: { r: number; g: number; b: number }) => sharp({ create: { width: 1440, height: 900, channels: 3, background } }).png();
+  await flat({ r: 20, g: 60, b: 200 }).toFile(blue);
+  await flat({ r: 200, g: 30, b: 30 }).toFile(red);
+});
+after(() => rmSync(dir, { recursive: true, force: true }));
+
+const article = () => ({ label: 'Essay · Sep 18, 2026', title: 'Why this site enforces its own architecture', signature: 'Jahat Trinidad · jahattrinidad.com', photo: blue });
+const project = () => ({ label: 'Case study · University SaaS', name: 'Viora', site: 'jahattrinidad.com', accent: '#ffffff', backdrop: blue, veil: { color: '#000000', opacity: 0 }, screen: red });
+
+const pixel = async (image: Buffer, left: number, top: number) => [...(await sharp(image).extract({ left, top, width: 1, height: 1 }).raw().toBuffer())];
+const assertCard = async (image: Buffer) => {
+  const { format, width, height } = await sharp(image).metadata();
+  assert.deepEqual({ format, width, height }, { format: 'jpeg', width: 1200, height: 630 });
 };
 
-test('a page card is a 1200 × 630 JPEG', async () => {
-  const image = await renderOgCard(card);
-  const meta = await sharp(image).metadata();
-  assert.equal(meta.format, 'jpeg');
-  assert.equal(meta.width, 1200);
-  assert.equal(meta.height, 630);
+test('both cards are 1200 × 630 JPEGs, however long the text is', async () => {
+  await assertCard(await renderArticleCard(article()));
+  await assertCard(await renderArticleCard({ ...article(), title: article().title.repeat(6) }));
+  await assertCard(await renderProjectCard(project()));
+  await assertCard(await renderProjectCard({ ...project(), name: 'Bionutricel catalog' }));
 });
 
-test('a title too long for three lines still renders at the same size', async () => {
-  const image = await renderOgCard({ ...card, title: card.title.repeat(4) });
-  const meta = await sharp(image).metadata();
-  assert.equal(meta.width, 1200);
-  assert.equal(meta.height, 630);
+test("an article's photo shows on the right and melts into the green under the title", async () => {
+  const image = await renderArticleCard(article());
+  const [r, g, b] = await pixel(image, 1190, 300);
+  assert.ok(b! > 150 && r! < 60, `right edge should be the photo, got rgb(${r}, ${g}, ${b})`);
+  const [lr, lg, lb] = await pixel(image, 20, 300);
+  assert.ok(lg! > lb! && lb! < 40, `left edge should be the green, got rgb(${lr}, ${lg}, ${lb})`);
 });
 
-test("a card with its own background is composited over that image, not the template's", async () => {
-  // A flat blue cover: no pixel of the mist-and-hill template is this colour.
-  const dir = mkdtempSync(join(tmpdir(), 'og-'));
-  const background = join(dir, 'cover.png');
-  await sharp({ create: { width: 1536, height: 1024, channels: 3, background: { r: 20, g: 60, b: 200 } } }).png().toFile(background);
-  try {
-    const image = await renderOgCard({ ...card, background });
-    // Bottom-right corner: clear of the text and of the cream scrim on the left.
-    const { data } = await sharp(image).extract({ left: 1150, top: 580, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
-    const [r, g, b] = data;
-    assert.ok(b > 150 && r < 80, `expected the cover's blue, got rgb(${r}, ${g}, ${b})`);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+test("a project's screen rises from the bottom edge over its own backdrop", async () => {
+  const image = await renderProjectCard(project());
+  const [r, , b] = await pixel(image, 600, 600);
+  assert.ok(r! > 150 && b! < 80, 'the screen covers the bottom centre');
+  const [er, , eb] = await pixel(image, 20, 300);
+  assert.ok(eb! > 150 && er! < 80, 'the backdrop shows at the sides');
+});
+
+test('a name fills the card without leaving its margins, and rises when a letter hangs below the line', () => {
+  assert.equal(nameLayout('Viora').size, 270);
+  const long = nameLayout('Bionutricel catalog');
+  assert.ok(long.size < 135 && long.width <= 1072.01, `${long.size} px, ${long.width} wide`);
+  for (const name of ['Viora', 'Tranqui', 'ASM8', 'trama']) assert.ok(nameLayout(name).top >= 100, `${name} touches the label: its letters start at ${nameLayout(name).top}`);
+  assert.ok(nameLayout('Grayscale Studio').gap / nameLayout('Grayscale Studio').size > nameLayout('Viora').gap / 270);
+});
+
+test('colors come from tokens.css, through any alias', () => {
+  assert.equal(tokenColor('var(--project-minka)'), '#32c86e');
+  assert.equal(tokenColor('var(--veil-minka)'), '#0a200b');
+  assert.match(tokenColor('var(--project-viora)'), /^#[0-9a-f]{6}$/);
+  assert.throws(() => tokenColor('var(--missing)'), /--missing/);
+  assert.equal(mixWithWhite('#000000', 0.6), '#666666');
+});
+
+test('a title keeps compound words whole and never leaves a short word alone at the end', () => {
+  assert.deepEqual(titlePieces('With a zero-dependency script'), ['With', 'a', 'zero-dependency\u00a0script']);
+  assert.deepEqual(titlePieces('One'), ['One']);
+  assert.deepEqual(titlePieces('Two words'), ['Two', 'words']);
 });

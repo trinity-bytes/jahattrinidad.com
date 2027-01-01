@@ -5,6 +5,7 @@ lang: es
 translationKey: minka
 tier: case-study
 publishDate: 2026-11-13
+updatedDate: 2026-12-31
 featured: true
 kind: App comunitaria · Android nativo
 coverImage: '../minka/cover.png'
@@ -13,8 +14,8 @@ problem: 'La ropa, los libros y los muebles útiles podrían tener otra vida med
 whatItDoes: 'Un prototipo nativo de Android para publicar y encontrar objetos; los intercambios aún están pendientes.'
 myPart: 'La nueva página, el diseño de la app y su desarrollo.'
 stack: [Kotlin, Jetpack Compose, Hilt, Ktor, DataStore, Astro]
-insideStack: 'Kotlin + Jetpack Compose, Hilt, Ktor con una API simulada dentro de la app, DataStore. Landing en Astro.'
-insideDecision: 'Una app nativa de Android reemplazó el prototipo web; el sitio ahora es una página de presentación.'
+stackSummary: 'Kotlin + Jetpack Compose, Hilt, Ktor con una API simulada dentro de la app, DataStore. Landing en Astro.'
+keyDecision: 'Una app nativa de Android reemplazó el prototipo web; el sitio ahora es una página de presentación.'
 demoUrl: 'https://minka.jahattrinidad.com/'
 repoUrl: 'https://github.com/trinity-bytes/minka-android'
 heroDescription: 'Un proyecto de trueque para Lima que comenzó en equipo y continuó como una app nativa de Android. Rediseñé la página y desarrollé la app.'
@@ -27,7 +28,7 @@ caseStudy:
     growth: De un proyecto en equipo a una app nativa.
   glance:
     - { label: Origen, value: 'Proyecto en equipo para un curso de la UPC' }
-    - { label: Mi parte, value: 'Rediseño de la página, diseño y desarrollo Android' }
+    - { label: Mi aporte, value: 'Rediseño de la página, diseño y desarrollo Android' }
     - { label: Tecnologías, value: 'Astro, Kotlin, Compose, Hilt, Ktor, Room y DataStore' }
     - { label: Estado, value: 'Prototipo Android con datos locales simulados; intercambio y chat pendientes' }
   problem:
@@ -64,24 +65,21 @@ caseStudy:
 decisions:
   - choice: Mantener la API dentro de la app por ahora
     rejected: 'Un backend desplegado'
-    subtitle: 'Ktor · motor simulado'
     because: 'La app puede usar respuestas con forma de API y persistir el estado simulado sin un servidor.'
     cost: 'Las cuentas y publicaciones quedan en cada dispositivo; no existe un mercado compartido.'
   - choice: Construir la app de forma nativa
     rejected: 'Una web o una aplicación web progresiva'
-    subtitle: 'Android · Compose'
     because: 'Un trueque ocurre en persona, con el teléfono que la gente ya lleva en el bolsillo, no frente a una pantalla grande. Una web obligaba a diseñar una interfaz de escritorio y otra móvil para que al final todos usaran la móvil.'
     cost: 'El prototipo web anterior se retiró; la versión nativa solo funciona en Android.'
   - choice: Priorizar el tema claro
     rejected: 'Mantener también un tema oscuro'
-    subtitle: 'Material 3 · tema claro'
-    because: 'El plan de la app registra que se descartó el tema oscuro porque su costo superaba su valor.'
+    because: 'Mantener un segundo tema costaba más de lo que aportaba.'
     cost: 'Actualmente la app no ofrece tema oscuro.'
 ---
 
 ### Restaurar la navegación
 
-La pila de navegación no sobrevivía a la muerte del proceso. Corregí su restauración antes de cerrar la fase de bienvenida.
+Si Android cerraba la app en segundo plano, al volver se perdía la pantalla en la que estabas. Lo corregí antes de cerrar la fase de bienvenida.
 
 ### Un prototipo no es un mercado
 

@@ -1,0 +1,73 @@
+---
+/* The name of a project set behind its own screen: whole on the project's cover, cut at the foot on "Next project". */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { displayWidth } from '../../../lib/display-width';
+import { screenRatio } from './screen-ratio';
+
+interface Props {
+  name: string;
+  screen: ImageMetadata;
+  alt: string;
+  as?: 'h1' | 'p';
+  id?: string;
+  /** Show only the top of the screen. */
+  cut?: boolean;
+}
+const { name, screen, alt, as: Name = 'p', id, cut = false } = Astro.props;
+---
+<div class:list={['stage', { cut }]} style={`--em: ${displayWidth(name).toFixed(3)}; --ratio: ${screenRatio(screen)}`}>
+  <Name id={id} class="name">{name}</Name>
+  <div class="screen">
+    <Picture src={screen} formats={['avif', 'webp']} widths={[480, 720, 1040, 1440]} sizes="(min-width: 80.25rem) 1040px, (min-width: 48rem) 81vw, 92vw" alt={alt} loading={cut ? 'lazy' : 'eager'} fetchpriority={cut ? undefined : 'high'} />
+  </div>
+</div>
+<style>
+  .stage {
+    --room: calc(100cqw - 2 * var(--gutter));
+    --max: 8.8125rem;
+    --screen: var(--room);
+    --size: min(var(--room) / var(--em), var(--max));
+  }
+  .cut { --max: 6.25rem; --screen: calc(0.886 * (100cqw - 2 * var(--gutter))); }
+  .name {
+    margin: 0;
+    font: 600 var(--size) / 0.86 var(--font-display);
+    letter-spacing: -0.04em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* The baseline goes a little below the top edge of the screen, whatever the size of the name. */
+  .screen {
+    position: relative;
+    width: var(--screen);
+    margin: calc(-0.231 * var(--size)) auto 0;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    box-shadow: 0 30px 70px color-mix(in srgb, var(--green-950) 35%, transparent);
+  }
+  .screen :global(img) { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; object-position: top; }
+  .cut .screen { height: 6.875rem; border-radius: 0.875rem 0.875rem 0 0; }
+
+  @media (min-width: 48rem) {
+    .stage { --max: 26.5625rem; --room: min(83cqw, 64.8125rem); --screen: min(81cqw, 65rem); }
+    .cut { --max: 21.25rem; --room: min(100cqw - 2 * var(--gutter), var(--content-max)); --screen: min(75.5cqw, 63.75rem); }
+    .cut .name { --size: min(var(--room) / var(--em), var(--max), 24.6cqw); }
+    .screen { border-radius: 1.25rem; }
+    .cut .screen { height: clamp(11.25rem, 9.8rem + 3vw, 13rem); border-radius: 1.25rem 1.25rem 0 0; }
+  }
+
+  /* The name leaves slower than the page, so it sets behind its screen, as the word of the other covers. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .stage:not(.cut) .name {
+        animation-name: set-behind-screen;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 40rem;
+      }
+    }
+  }
+  @keyframes set-behind-screen { to { translate: 0 calc(0.3 * var(--size)); } }
+</style>
