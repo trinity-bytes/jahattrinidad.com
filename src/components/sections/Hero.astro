@@ -24,17 +24,19 @@ interface Props {
 }
 const { strings, workHref, projects } = Astro.props;
 
-const webp = async (src: ImageMetadata, width: number, quality: number) => (await getImage({ src, format: 'webp', width, quality })).src;
+const texture = async (src: ImageMetadata, width: number, format: 'webp' | 'avif', quality: number) =>
+  (await getImage({ src, format, width, quality })).src;
 const wall = await Promise.all(wallProjects.map(async ({ slug, screen, backdrop, veil }) => ({
   slug,
   veil,
   ...projects[slug],
-  screen: await webp(screen, 1440, 76),
-  screenSmall: await webp(screen, 960, 74),
-  backdrop: await webp(backdrop, 640, 70),
+  screen: await texture(screen, 1440, 'webp', 76),
+  screenSmall: await texture(screen, 960, 'webp', 74),
+  avifSmall: await texture(screen, 960, 'avif', 53),
+  backdrop: await texture(backdrop, 640, 'webp', 70),
 })));
-const data: WallData[] = wall.map(({ slug, veil, screen, screenSmall, backdrop, name, line }) => ({
-  slug, veil, screen, screenSmall, backdrop, announcement: `${name}. ${line}`,
+const data: WallData[] = wall.map(({ name, line, ...project }) => ({
+  ...project, announcement: `${name}. ${line}`,
 }));
 const [first] = wall;
 ---

@@ -16,6 +16,7 @@ export interface WallData {
   /** Screens by size: phones load the small one. */
   screen: string;
   screenSmall: string;
+  avifSmall: string;
   backdrop: string;
   veil: number;
   /** Read out when the visitor picks the project. */
@@ -215,6 +216,7 @@ export function startWall(hero: HTMLElement): Promise<void> {
   async function useWall(entrance: boolean) {
     const textures: WallTexture[] = projects.map((project, i) => ({
       screen: phone.matches ? project.screenSmall : project.screen,
+      avif: phone.matches ? project.avifSmall : undefined,
       backdrop: project.backdrop,
       veil: [...veils[i], project.veil],
     }));
