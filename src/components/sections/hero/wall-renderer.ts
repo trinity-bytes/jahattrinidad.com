@@ -55,7 +55,13 @@ void main() {
   q *= aspect > image ? vec2(1., image / aspect) : vec2(aspect / image, 1.);
   q *= .88;
   float turn = uPosition - floor(uPosition);
-  vec3 c = mix(backdrop(uPair.x, q + .5 + vec2(-turn * .05, 0)), backdrop(uPair.y, q + .5 + vec2((1. - turn) * .05, 0)), uBlend);
+  // During the slow drift only one backdrop contributes to the frame.
+  vec3 c;
+  if (uBlend < 1.) c = backdrop(uPair.x, q + .5 + vec2(-turn * .05, 0));
+  if (uBlend > 0.) {
+    vec3 nextColor = backdrop(uPair.y, q + .5 + vec2((1. - turn) * .05, 0));
+    c = uBlend == 1. ? nextColor : mix(c, nextColor, uBlend);
+  }
   vec4 veil = mix(uVeil[uPair.x], uVeil[uPair.y], uBlend);
   float t = p.y / size.y;
   float shade = t < .35 ? mix(.55, .1, t / .35) : t < .62 ? .1 : mix(.1, .92, (t - .62) / .38);
@@ -71,12 +77,16 @@ void main() {
   float gap = length(max(edge, 0.)) + min(max(edge.x, edge.y), 0.) - uRadius;
   float inside = clamp(.5 - gap * uFocal * uRatio / depth, 0., 1.);
   vec2 at = local / vec2(WIDTH, HEIGHT) + .5;
-  // Sampled outside the branch: mipmaps need the derivatives of every pixel.
-  vec3 s0 = texture(uScreen0, at).rgb, s1 = texture(uScreen1, at).rgb, s2 = texture(uScreen2, at).rgb;
-  int k = int(mod(n, 3.));
-  vec3 screen = k == 0 ? s0 : k == 1 ? s1 : s2;
-  if (uFlat < .5) screen *= 1. - .28 * clamp((depth - .75) / .55, 0., 1.);
-  if (depth > .2) c = mix(c, screen, inside * mix(1., .55, smoothstep(.1, .9, abs(n - uPosition))));
+  // Compute gradients before branching so mipmaps remain correct at panel edges.
+  vec2 dx = dFdx(at), dy = dFdy(at);
+  if (inside > 0. && depth > .2) {
+    int k = int(mod(n, 3.));
+    vec3 screen = k == 0 ? textureGrad(uScreen0, at, dx, dy).rgb
+                : k == 1 ? textureGrad(uScreen1, at, dx, dy).rgb
+                         : textureGrad(uScreen2, at, dx, dy).rgb;
+    if (uFlat < .5) screen *= 1. - .28 * clamp((depth - .75) / .55, 0., 1.);
+    c = mix(c, screen, inside * mix(1., .55, smoothstep(.1, .9, abs(n - uPosition))));
+  }
 
   color = vec4(c + (hash(p) - .5) * .018, 1.);
 }`;

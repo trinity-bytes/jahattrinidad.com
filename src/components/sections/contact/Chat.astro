@@ -115,8 +115,30 @@ const work = collectionPath('projects', lang);
   </template>
 </div>
 <script>
-  import { initChat } from './chat-client';
-  initChat();
+  const contact = document.getElementById('contact');
+  if (contact) {
+    // Start early enough for anchor jumps and keyboard navigation: the idle
+    // controls are disabled until the conversation module is available.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) loadChat();
+    }, { rootMargin: '100% 0px' });
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Tab') loadChat();
+    }
+    let started = false;
+    function loadChat() {
+      if (started) return;
+      started = true;
+      observer.disconnect();
+      document.removeEventListener('keydown', onKey);
+      import('./chat-client').then(({ initChat }) => initChat());
+    }
+    if (location.hash === '#contact') loadChat();
+    else {
+      observer.observe(contact);
+      document.addEventListener('keydown', onKey);
+    }
+  }
 </script>
 <style>
   /* Idle: the composer of the closing scene (2826:1181). Open: ChatCard 2519:1180,
