@@ -7,6 +7,7 @@ import { WALL, colorBlend, wrap, type WallGeometry } from '../../../lib/wall';
 
 export interface WallTexture {
   screen: string;
+  avif?: string;
   backdrop: string;
   /** Veil color (0 to 255) and its opacity. */
   veil: readonly [number, number, number, number];
@@ -91,8 +92,16 @@ void main() {
   color = vec4(c + (hash(p) - .5) * .018, 1.);
 }`;
 
-async function load(source: string): Promise<HTMLImageElement> {
+async function load(source: string, avif?: string): Promise<HTMLImageElement> {
   const image = new Image();
+  if (avif) {
+    // Let the browser select one supported format before starting the download.
+    const picture = document.createElement('picture');
+    const preferred = document.createElement('source');
+    preferred.type = 'image/avif';
+    preferred.srcset = avif;
+    picture.append(preferred, image);
+  }
   image.src = source;
   await image.decode();
   return image;
@@ -114,7 +123,10 @@ export async function createWallRenderer(canvas: HTMLCanvasElement, projects: Wa
   }
   gl.linkProgram(program);
 
-  const images = await Promise.all([...projects.map((p) => p.screen), ...projects.map((p) => p.backdrop)].map(load));
+  const images = await Promise.all([
+    ...projects.map((p) => load(p.screen, p.avif)),
+    ...projects.map((p) => load(p.backdrop)),
+  ]);
   // Asked after the images, so a driver that compiles in parallel does not block the page.
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'The wall shader did not link');
   gl.useProgram(program);
