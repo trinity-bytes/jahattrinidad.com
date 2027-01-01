@@ -75,7 +75,7 @@ Add one section named "Oxapampa · brand" beside "Brand foundations v1". Leave v
 
 - Foundations v2, documenting approved decisions: the idea ("The forest stays. The flower changes."), palette with roles, how accents are used (the project gives the accent; coral marks Experience; lilac marks What you get; yellow on Send), type, photo rules (O4, plain captions), the cloud forest scene and what may not cover the skyline of La Bella Durmiente, and measured contrast.
 - New versions of the pieces that still show the golden hour: Open Graph default and page template (1200 × 630), GitHub preview (1280 × 640), Figma thumbnail (1920 × 1080), LinkedIn banner and X banner (keep the current sizes and safe areas). These are new designs: label each one "Proposed", put it beside the current one, and leave the current one untouched. The owner approves them.
-- The favicon `J_` does not change.
+- The favicon stays `J_`, drawn again on 2026-12-31 in the Oxapampa colors (`public/favicon.svg`). The Figma master `2377:178` still shows the old one.
 
 ## Known problem in this file
 
