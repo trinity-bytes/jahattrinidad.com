@@ -28,7 +28,7 @@ async function cardsFor(lang: Locale) {
     const type = entry.data.type === 'essay' ? t.notes.essay : t.notes.tutorial;
     // An article without a cover of its own wears the dandelion of the Notes page.
     const photo = entry.data.cover ? { photo: fileOf(entry.data.cover) } : { photo: fileOf(dandelion), photoFocus: 0.45 };
-    const article: ArticleCard = { label: `${type} · ${formatDate(entry.data.publishDate, lang)}`, title: entry.data.title, signature: t.meta.ogSignature, ...photo };
+    const article: ArticleCard = { label: `${type} · ${formatDate(entry.data.publishDate, lang)}`, title: entry.data.title, signature: t.meta.ogSignature, ...photo, artwork: entry.data.shareArtwork && fileOf(entry.data.shareArtwork) };
     return { params: { route: routeOf(ogImagePath('posts', lang, entrySlug(entry))) }, props: { article } as Card };
   });
   const projects = (await projectRoutes(lang)).map(({ props: { entry } }) => {

@@ -104,6 +104,15 @@ The owner suggested merging both states and dropping the lens as the main way in
 - Hover alone is not enough: phones need the visible button.
 - Cost: the full technical version of each section goes away. That depth moves to the case studies.
 
+### O9 — Each article has an image with its own identity — Accepted (2027-01-01)
+
+- **Rule (owner):** the cover of an article is built from what the article talks about (companies, people, facts), and its palette comes from there. It does not have to follow the forest. No green backdrop: the cover always sits on the green of the article header.
+- **First one, "Nobody broke RSA-2048 (yet)":** newspaper clippings with the chain of the rumor (signatures, Ring-LWE and factoring struck out in red pencil, RSA-2048 in the beak of the owner's own parrot photo). The parrot is the only element in full color. Names and quotes come from the article, word for word; no faces or logos. Figma section `2882:864`, cover `2882:865`.
+- **Share card:** dark under the title, with a long eased fade over the newspaper and the parrot above the fade (`2882:1178`). An article can bring this picture in `shareArtwork`; without it, the card keeps the cover and the usual fade.
+- **Rejected:** the parrot over green (low contrast) and over sun yellow (only changed the backdrop), the collage with the site's typeface and one paper color per group (looked like stickers), and a torn yellow paper under the title of the share card.
+- **Weight:** the cover is about 100 KB in AVIF at 1280 px, against 23 KB of the previous one. Softening it saved 20% and blurred the small type, so it was not applied.
+- Sources, local only: `design/oxapampa/article-covers/nobody-broke-rsa-2048/newspaper/`.
+
 ## Figma map
 
 **Since the cleanup of 2026-12-31 the file has three pages:** Brand `2005:130`, Design system `2501:136` and "Pages · Oxapampa" `2628:14`. The owner asked for a file without anything old, so the four "Before Oxapampa" pages, the archive page `2702:510`, brand v1, the retired components, the color modes Outside and Inside, and the Home boards without the first place block (`2658:222`, `2700:310`, `2694:331`) were deleted. They survive in the version history: version `2439342575755034277`, "Before removing the old design · 2026-12-31". In the table below, every node marked archived, superseded, rejected or not chosen is gone; the current Home is `2826:804`, `2826:1335` and `2826:1855`. The next two paragraphs describe the file before the cleanup.
@@ -271,7 +280,7 @@ Boards `2709:15` (1440), `2712:14` (768) and `2712:314` (390), in the About sect
 
 Nodes `2723:15` (1440), `2723:87` (768) and `2723:159` (390), inside the three Home boards. Requested by the owner: "estaría bueno que la sección de notas y artículos muestre mi nuevo artículo también, iba a ser una sección que muestre mis blogs y posts en otras redes". It picks up D15 of `portfolio-visual-design`.
 
-- **Latest article:** "Nobody broke RSA-2048 (yet)…" (Dec 2, 2026, 6 min), with its own cover (`src/assets/covers/posts/nobody-broke-rsa-2048.png`).
+- **Latest article:** "Nobody broke RSA-2048 (yet)…" (Dec 2, 2026, 6 min), with its own cover (`src/assets/covers/posts/nobody-broke-rsa-2048.jpg`, replaced on 2027-01-01, see O9).
 - **One list below it**, not the two columns of D15: with two articles, a separate column would look empty. Each row has its source (Essay, LinkedIn), title, date and arrow: `→` for this site, `↗` for another network.
 - **External post:** only the LinkedIn one about the hackathon, chosen by the owner (2026-12-30): "en el resto de redes no tengo nada interesante que mostrar". Row: "First place at Challenge for Change UPC 2026, with Willay", Dec 20, 2026 (read from the post id), "in Spanish", https://www.linkedin.com/posts/trinitybytes_challengeforchange-upc-gestiaejndelriesgo-ugcPost-7540542465129279488-YinF/. The X and YouTube rows are removed.
 - **Order:** newest first in the list; the featured card is always the latest article of this site.
