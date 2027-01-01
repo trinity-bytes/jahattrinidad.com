@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
 import theme from './src/styles/shiki-theme.json' with { type: 'json' };
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { lastModified } from './src/lib/sitemap.ts';
 
 // Preserve code-fence titles on the highlighted pre element.
 const fenceTitle = {
@@ -28,7 +30,15 @@ export default defineConfig({
 
   integrations: [
     mdx(),
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en-US', es: 'es', pt: 'pt-BR' } } }),
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en-US', es: 'es', pt: 'pt-BR' } },
+      // Runs after the pages are written, so each one can be asked for its own date.
+      serialize(item) {
+        const page = new URL(`./dist${new URL(item.url).pathname}index.html`, import.meta.url);
+        const lastmod = lastModified(readFileSync(page, 'utf8'));
+        return lastmod ? { ...item, lastmod } : item;
+      },
+    }),
   ],
 
   markdown: { shikiConfig: { theme, transformers: [fenceTitle] } },

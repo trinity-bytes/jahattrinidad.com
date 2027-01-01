@@ -13,7 +13,7 @@ const projects = defineCollection({
       lang: z.enum(LOCALES),
       translationKey: z.string().optional(), // pairs an ES/PT entry with its EN counterpart
       publishDate: z.coerce.date(),
-      updatedDate: z.coerce.date().optional(),
+      updatedDate: z.coerce.date().optional(), // set it when the text really changes: schema.org dateModified and sitemap lastmod
       draft: z.boolean().default(false),
       featured: z.boolean().default(false),
       homeFeatured: z.boolean().default(true), // Garden appears in Home Values, not Home Work

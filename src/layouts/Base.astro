@@ -7,7 +7,7 @@ import type { ProfileLink } from '../components/sections/Nav.astro';
 import Magnetic from '../components/ui/Magnetic.astro';
 import SmoothScroll from '../components/sections/SmoothScroll.astro';
 import { getDictionary, localizedPath, LOCALES, LOCALE_NAMES } from '../lib/i18n';
-import { BCP47 } from '../lib/consts';
+import { BCP47, OWNER_NAME } from '../lib/consts';
 import { collectionPath } from '../lib/paths';
 import type { SeoResult } from '../lib/seo';
 import { localeRedirectScript } from '../lib/locale-redirect';
@@ -77,6 +77,7 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
     {seo.alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hrefLang} href={alternate.href} />
     ))}
+    <link rel="alternate" type="application/rss+xml" title={`${OWNER_NAME} · ${t.notes.rssFeed}`} href="/rss.xml" />
     <meta property="og:title" content={seo.openGraph['og:title']} />
     <meta property="og:description" content={seo.openGraph['og:description']} />
     <meta property="og:url" content={seo.openGraph['og:url']} />
