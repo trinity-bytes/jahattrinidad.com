@@ -1,6 +1,6 @@
 /**
  * Build-time renderer of the social previews (Figma section "Share cards" `2779:832`): one card per
- * article (`2782:832`) and one per project (`2779:841` with its own color, `2779:848` without). The card of every
+ * article (`2782:832`, or `2882:1178` with artwork of its own) and one per project (`2779:841` with its own color, `2779:848` without). The card of every
  * other page is a static export of `2822:17` in `public/og/default.jpg`.
  *
  * satori lays the text out as SVG paths and sharp composites it with the photos.
@@ -24,6 +24,8 @@ export interface ArticleCard {
   photo: string;
   /** Which part of a photo taller than the card stays in view: 0 is its top, 1 its bottom. */
   photoFocus?: number;
+  /** Absolute path of a picture of the whole card, its own fade included. It replaces the photo and the green. */
+  artwork?: string;
 }
 
 export interface ProjectCard {
@@ -130,14 +132,14 @@ async function fill(file: string, width: number, height: number, focus = 0.5): P
     .toBuffer();
 }
 
-export async function renderArticleCard({ label, title, signature, photo, photoFocus }: ArticleCard): Promise<Buffer> {
+export async function renderArticleCard({ label, title, signature, photo, photoFocus, artwork }: ArticleCard): Promise<Buffer> {
   const green = tokenColor('var(--green-950)');
   // A long title is smaller and wider, so it stays clear of the signature.
   const [size, width] = title.length > 64 ? [52, 680] : [60, 600];
   const stops = [[0, 1], [0.22, 1], [0.45, 0.86], [0.72, 0.38], [1, 0.08]].map(([offset, opacity]) => `<stop offset="${offset}" stop-color="${green}" stop-opacity="${opacity}"/>`);
   const fade = svg(`<defs><linearGradient id="f">${stops.join('')}</linearGradient></defs><rect width="100%" height="100%" fill="url(#f)"/>`);
   const [image, words] = await Promise.all([
-    fill(photo, WIDTH - PHOTO_LEFT, HEIGHT, photoFocus),
+    artwork ? fill(artwork, WIDTH, HEIGHT) : fill(photo, WIDTH - PHOTO_LEFT, HEIGHT, photoFocus),
     textLayer([
       text({ ...mono, left: MARGIN, top: 56, textTransform: 'uppercase' }, label),
       text(
@@ -147,6 +149,7 @@ export async function renderArticleCard({ label, title, signature, photo, photoF
       text({ ...mono, left: MARGIN, top: 545 }, signature),
     ]),
   ]);
+  if (artwork) return jpeg(sharp(image), [{ input: words }]);
   return jpeg(sharp({ create: { width: WIDTH, height: HEIGHT, channels: 3, background: green } }), [{ input: image, left: PHOTO_LEFT, top: 0 }, { input: fade }, { input: words }]);
 }
 

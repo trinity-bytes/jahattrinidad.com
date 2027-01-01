@@ -151,6 +151,7 @@ const posts = defineCollection({
     canonicalUrl: z.url().optional(), // cross-post → suppresses alternates (D10)
     cover: image().optional(), // beside the title of the post, and on its card when it is the latest
     thumb: image().optional(), // 3:2 photo in the Notes list; falls back to the cover
+    shareArtwork: image().optional(), // 1200×630 picture of the share card, dark under the title; falls back to the cover with the green fade
     // NO readingTime — derived in lib/content.ts (D6)
   }),
 });
@@ -176,7 +177,7 @@ const links = defineCollection({
     id: z.string(), // required by the file() loader as the entry key
     label: z.string(),
     url: z.url(),
-    icon: z.enum(['brand-github', 'brand-linkedin', 'brand-instagram', 'brand-youtube', 'brand-x']), // explicit key into ui/Icon.astro — no icon dependency
+    icon: z.enum(['brand-github', 'brand-linkedin', 'brand-instagram', 'brand-youtube', 'brand-x', 'brand-facebook']), // explicit key into ui/Icon.astro — no icon dependency
     order: z.number().int(), // explicit sort key, not JSON array position
     enabled: z.boolean().default(true), // retire a link without deleting the record
   }),
