@@ -43,6 +43,16 @@ test("an article's photo shows on the right and melts into the green under the t
   assert.ok(lg! > lb! && lb! < 40, `left edge should be the green, got rgb(${lr}, ${lg}, ${lb})`);
 });
 
+test('an article with artwork of its own fills the whole card with it, without the green fade on top', async () => {
+  const image = await renderArticleCard({ ...article(), artwork: red });
+  for (const left of [20, 1190]) {
+    const [r, g, b] = await pixel(image, left, 480);
+    assert.ok(r! > 190 && g! < 45 && b! < 45, `x ${left} should be the artwork untouched, got rgb(${r}, ${g}, ${b})`);
+  }
+  const { channels } = await sharp(image).extract({ left: 64, top: 128, width: 600, height: 200 }).stats();
+  assert.ok(channels[1]!.max > 240, 'the title is still written over it');
+});
+
 test("a project's screen rises from the bottom edge over its own backdrop", async () => {
   const image = await renderProjectCard(project());
   const [r, , b] = await pixel(image, 600, 600);
