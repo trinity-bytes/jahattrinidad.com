@@ -2,7 +2,7 @@
 import { setPauseButton } from '../../ui/pause-button';
 
 /**
- * The still frame is always there; the video is requested only when the section comes near, and it stops when it
+ * The still frame is always there; the video is requested only when the section enters view, and it stops when it
  * is out of view. With reduced motion or data saving on, nothing loads until the visitor presses play.
  */
 export function startRecording(recording: HTMLElement) {
@@ -13,11 +13,11 @@ export function startRecording(recording: HTMLElement) {
 
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches || connection?.saveData === true;
-  let near = false;
+  let visible = false;
 
   function sync() {
     setPauseButton(button!, paused);
-    if (paused || !near) {
+    if (paused || !visible) {
       video!.pause();
       return;
     }
@@ -32,6 +32,6 @@ export function startRecording(recording: HTMLElement) {
 
   video.addEventListener('playing', () => { video.dataset.started = ''; }, { once: true });
   button.addEventListener('click', () => { paused = !paused; sync(); });
-  new IntersectionObserver(([entry]) => { near = entry?.isIntersecting ?? false; sync(); }, { rootMargin: '50% 0px' }).observe(recording);
+  new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; sync(); }).observe(recording);
   sync();
 }
