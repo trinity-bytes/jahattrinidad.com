@@ -249,6 +249,8 @@ export interface Dictionary {
     cvSub: string;
     elsewhere: string;
   };
+  /** The 404 page. `headline` has two lines. */
+  notFound: { title: string; description: string; eyebrow: string; headline: string; sub: string; home: string };
   common: {
     problem: string;
     myPart: string;
@@ -543,6 +545,14 @@ export const en: Dictionary = {
     cvTitle: 'Download my CV',
     cvSub: 'PDF · English',
     elsewhere: 'Elsewhere',
+  },
+  notFound: {
+    title: 'Page not found',
+    description: 'There is no page at this address.',
+    eyebrow: 'Error 404 · page not found',
+    headline: 'We both looked.\nNothing here.',
+    sub: 'The link may be old, or have a typo. These three do work.',
+    home: 'Go to the Home',
   },
   common: {
     problem: 'The problem',

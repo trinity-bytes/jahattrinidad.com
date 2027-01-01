@@ -36,6 +36,8 @@ export interface SeoInput {
   image?: { path: string; alt: string };
   /** Serialized schema.org graph (jsonLdGraph), carried to <head> by the layout. */
   jsonLd?: string;
+  /** The error page: it has no address of its own, so no canonical either. */
+  noindex?: boolean;
 }
 
 export interface SeoResult {
@@ -47,6 +49,7 @@ export interface SeoResult {
   /** Alt text of a per-page image; undefined means the default image, whose alt is in the Dictionary. */
   imageAlt?: string;
   jsonLd?: string;
+  noindex: boolean;
 }
 
 /**
@@ -109,6 +112,7 @@ export function buildSeo(input: SeoInput): SeoResult {
     },
     imageAlt: input.image?.alt,
     jsonLd: input.jsonLd,
+    noindex: input.noindex ?? false,
   };
 }
 

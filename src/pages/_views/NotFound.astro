@@ -1,0 +1,60 @@
+---
+/* 404 (Figma 2861:5028 at 1440, 2861:5118 at 768, 2861:5166 at 390), approved by the owner on 2026-12-31. */
+import Base from '../../layouts/Base.astro';
+import PageCover, { type CoverPhoto } from '../../components/sections/PageCover.astro';
+import Button from '../../components/ui/Button.astro';
+import TextLink from '../../components/ui/TextLink.astro';
+import { collectionPath, listLinks, type Locale } from '../../lib/content';
+import { OWNER_NAME } from '../../lib/consts';
+import { buildSeo } from '../../lib/seo';
+import { getDictionary, localizedPath } from '../../lib/i18n';
+import parrot from '../../assets/covers/parrot.jpg';
+import parrotCutout from '../../assets/covers/parrot-cutout.webp';
+import parrotBlurred from '../../assets/covers/parrot-blurred.jpg';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const copy = t.notFound;
+const links = (await listLinks()).map((link) => link.data);
+
+const site = Astro.site;
+if (!site) {
+  throw new Error('astro.config.mjs must define `site` before this page can compute canonical URLs.');
+}
+
+/** A blue-headed parrot that looks back at the visitor. The window is narrower than on the other covers, like the word. */
+const cover: CoverPhoto = {
+  sharp: parrot,
+  cutout: parrotCutout,
+  blurred: parrotBlurred,
+  wide: { width: 620, x: -100, y: -24, top: 242, sink: 0.4975, frame: { width: 520, height: 420, top: 200, word: 400, fit: 979 } },
+  phone: { width: 428, x: -131, y: -17, top: 198.5, sink: 0.445, frame: { width: 270, height: 290, top: 170, word: 200 } },
+};
+
+const seo = buildSeo({
+  title: `${copy.title} · ${OWNER_NAME}`,
+  description: copy.description,
+  path: localizedPath(lang, '/404/'),
+  lang,
+  site,
+  noindex: true,
+});
+---
+
+<Base lang={lang} seo={seo} navOverDark profileLinks={links.map((link) => ({ label: link.label, href: link.url, icon: link.icon }))}>
+  <PageCover full word="404" wordEm={1.69} eyebrow={copy.eyebrow} headline={copy.headline} sub={copy.sub} photo={cover}>
+    <ul class="ways-out">
+      <li><Button href={localizedPath(lang, '/')} label={copy.home} /></li>
+      <li><TextLink href={collectionPath('projects', lang)} label={t.nav.work} /></li>
+      <li><TextLink href={collectionPath('posts', lang)} label={t.nav.notes} /></li>
+    </ul>
+  </PageCover>
+</Base>
+
+<style>
+  .ways-out { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
+</style>

@@ -7,6 +7,9 @@
     "directory": "./dist",
     // The build emits folder/index.html for every page (trailingSlash:
     // 'always', D11), so this serves /work/ and redirects /work to it.
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // An unknown address gets the nearest 404.html up its path, with status 404: /es/404.html
+    // under /es/, /pt/404.html under /pt/, /404.html elsewhere.
+    "not_found_handling": "404-page"
   }
 }

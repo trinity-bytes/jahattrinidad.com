@@ -36,7 +36,7 @@ const t = getDictionary(lang);
 const structuredData = jsonLd ?? seo.jsonLd;
 
 // EN / ES / PT switch: each locale goes to this page's counterpart (its hreflang
-// alternate) or, when the page has none, to that locale's Home.
+// alternate) or, when the page has none, to that locale's Home. The error page has no address to return to.
 const counterpart = (locale: Locale) =>
   seo.alternates.find((alternate) => alternate.hrefLang === BCP47[locale])?.href;
 const languages = LOCALES.map((locale) => ({
@@ -44,7 +44,7 @@ const languages = LOCALES.map((locale) => ({
   hrefLang: BCP47[locale],
   code: locale.toUpperCase(),
   name: LOCALE_NAMES[locale],
-  href: locale === lang ? Astro.url.pathname : (counterpart(locale) ? new URL(counterpart(locale)!).pathname : localizedPath(locale, '/')),
+  href: locale === lang && !seo.noindex ? Astro.url.pathname : (counterpart(locale) ? new URL(counterpart(locale)!).pathname : localizedPath(locale, '/')),
   current: locale === lang,
 }));
 
@@ -73,7 +73,7 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
-    <link rel="canonical" href={seo.canonical} />
+    {seo.noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={seo.canonical} />}
     {seo.alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hrefLang} href={alternate.href} />
     ))}

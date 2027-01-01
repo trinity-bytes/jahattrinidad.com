@@ -16,6 +16,8 @@ import type { ImageMetadata } from 'astro';
 
 /** In board pixels, except `sink`. */
 interface Placement {
+  /** Size and top of the window, the largest word, and (wide only) the cover width where the stage reaches full size. */
+  frame?: { width: number; height: number; top: number; word: number; fit?: number };
   /** Width of the photo, and the offset of its top left corner inside the window. */
   width: number;
   x: number;
@@ -42,18 +44,24 @@ interface Props {
   headline: string;
   sub: string;
   photo: CoverPhoto;
+  /** The cover is the whole page: it fills the screen, and its slot holds the ways out. */
+  full?: boolean;
 }
-const { word, wordEm, eyebrow, headline, sub, photo } = Astro.props;
+const { word, wordEm, eyebrow, headline, sub, photo, full = false } = Astro.props;
 const { wide, phone } = photo;
+const frameVars = (name: string, frame: Placement['frame']) =>
+  frame && `--${name}-window-w: ${frame.width}; --${name}-window-h: ${frame.height}; --${name}-window-top: ${frame.top}; --${name}-word-max: ${frame.word}${frame.fit ? `; --${name}-fit: ${frame.fit}` : ''}`;
 const vars = [
   `--word-em: ${wordEm}`,
   `--phone-w: ${phone.width}; --phone-x: ${phone.x}; --phone-y: ${phone.y}; --phone-top: ${phone.top}; --phone-sink: ${phone.sink}`,
   `--wide-w: ${wide.width}; --wide-x: ${wide.x}; --wide-y: ${wide.y}; --wide-top: ${wide.top}; --wide-sink: ${wide.sink}`,
-].join('; ');
+  frameVars('phone', phone.frame),
+  frameVars('wide', wide.frame),
+].filter(Boolean).join('; ');
 const widths = [480, 720, 1080, 1440];
 const sizes = `(min-width: 48rem) ${wide.width}px, ${Math.ceil((phone.width / 390) * 100)}vw`;
 ---
-<section class="cover" id="hero" data-hero data-surface="dark" aria-labelledby="cover-word" style={vars}>
+<section class:list={['cover', { full }]} id="hero" data-hero data-surface="dark" aria-labelledby="cover-word" style={vars}>
   <Picture src={photo.blurred} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[720, 1440]} sizes="100vw" alt="" loading="eager" class="backdrop" />
   <div class="stage">
     <div class="window" aria-hidden="true">
@@ -67,7 +75,10 @@ const sizes = `(min-width: 48rem) ${wide.width}px, ${Math.ceil((phone.width / 39
   <div class="intro">
     <p class="eyebrow">{eyebrow}</p>
     <p class="headline">{headline}</p>
-    <p class="sub">{sub}</p>
+    <div class="aside">
+      <p class="sub">{sub}</p>
+      <slot />
+    </div>
   </div>
 </section>
 <style>
@@ -84,10 +95,10 @@ const sizes = `(min-width: 48rem) ${wide.width}px, ${Math.ceil((phone.width / 39
   /* Everything in the stage is measured in --u, one pixel of the board, so it scales as one piece. */
   .stage {
     --u: min(100cqw / 390, 1.4px);
-    --window-w: 200;
-    --window-h: 250;
-    --window-top: 156;
-    --word-max: 146;
+    --window-w: var(--phone-window-w, 200);
+    --window-h: var(--phone-window-h, 250);
+    --window-top: var(--phone-window-top, 156);
+    --word-max: var(--phone-word-max, 146);
     --photo-w: var(--phone-w);
     --photo-x: var(--phone-x);
     --photo-y: var(--phone-y);
@@ -134,15 +145,18 @@ const sizes = `(min-width: 48rem) ${wide.width}px, ${Math.ceil((phone.width / 39
   .intro { display: grid; gap: var(--space-sm); max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding: 2.625rem var(--gutter) var(--cover-end, 2rem); }
   .intro p { margin: 0; }
   .eyebrow { font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--green-200); }
-  .headline { font: 600 1.625rem/1.15 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; color: var(--color-heading); }
+  .headline { font: 600 1.625rem/1.15 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; white-space: pre-line; color: var(--color-heading); }
+
+  .full { --cover-end: 6.1875rem; display: grid; align-content: center; min-height: 100svh; }
+  .full .intro { width: 100%; }
 
   @media (min-width: 48rem) {
     .stage {
-      --u: min(100cqw / 1238, 1px);
-      --window-w: 658;
-      --window-h: 420;
-      --window-top: 200;
-      --word-max: 400;
+      --u: min(100cqw / var(--wide-fit, 1238), 1px);
+      --window-w: var(--wide-window-w, 658);
+      --window-h: var(--wide-window-h, 420);
+      --window-top: var(--wide-window-top, 200);
+      --word-max: var(--wide-word-max, 400);
       --photo-w: var(--wide-w);
       --photo-x: var(--wide-x);
       --photo-y: var(--wide-y);
@@ -156,6 +170,7 @@ const sizes = `(min-width: 48rem) ${wide.width}px, ${Math.ceil((phone.width / 39
   @media (min-width: 64.0625rem) {
     .intro { grid-template-columns: minmax(0, 42.5rem) minmax(0, 32.5rem); column-gap: 3.25rem; align-items: end; padding-bottom: var(--cover-end, 5.125rem); }
     .eyebrow { grid-column: 1 / -1; }
+    .full .intro { align-items: start; }
   }
 
   /* On scroll the word leaves slower than the page, so it sets behind the subject. The timeline is the root's:
