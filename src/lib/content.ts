@@ -8,6 +8,7 @@ import { getCollection, getEntry, render, type CollectionEntry } from 'astro:con
 import { entryPath } from './paths';
 import { withEnglishFallback } from './post-locale';
 import { hasProjectPage } from './project-page';
+import { latestAndRest, type Published, type PublishedArticle, type PublishedElsewhere } from './published';
 
 export { homeWorkProjects } from './project-page';
 export { collectionPath, entryPath, ogImagePath } from './paths';
@@ -109,6 +110,43 @@ export async function listNotes(o: ListOptions): Promise<PostListItem[]> {
   const sorted = sortByPublishDate(withEnglishFallback(entries, o.lang), o.order);
   const limited = typeof o.limit === 'number' ? sorted.slice(0, o.limit) : sorted;
   return limited.map((entry) => ({ entry, readingTime: getReadingTime(entry) }));
+}
+
+/** The latest article, then up to `limit` other articles and posts on other sites, newest first (all without a limit). */
+export async function listPublished({ lang, limit }: { lang: Locale; limit?: number }): Promise<Published> {
+  const articles = (await listNotes({ lang })).map(({ entry, readingTime }): PublishedArticle => ({
+    kind: 'article',
+    title: entry.data.title,
+    description: entry.data.description,
+    type: entry.data.type,
+    lang: entry.data.lang,
+    date: entry.data.publishDate,
+    readingTime,
+    href: entryPath('posts', entry.data.lang, entrySlug(entry)),
+    cover: entry.data.cover,
+    thumb: entry.data.thumb ?? entry.data.cover,
+  }));
+  const external = (await getCollection('externalPosts')).map((entry) => publishedElsewhere(entry, lang));
+  return latestAndRest(articles, external, limit);
+}
+
+function publishedElsewhere({ data }: CollectionEntry<'externalPosts'>, lang: Locale): PublishedElsewhere {
+  return {
+    kind: 'external',
+    title: data.title[lang],
+    source: data.source,
+    url: data.url,
+    date: data.publishDate,
+    contentLang: data.contentLang,
+    thumb: data.thumb,
+  };
+}
+
+/** One post on another site, by id. A missing one must stop the build, not leave a dead link. */
+export async function getExternalPost(id: string, lang: Locale): Promise<PublishedElsewhere> {
+  const entry = await getEntry('externalPosts', id);
+  if (!entry) throw new Error(`There is no external post "${id}"`);
+  return publishedElsewhere(entry, lang);
 }
 
 /** No `lang` parameter — the `links` collection is language-agnostic (D5 exception). */

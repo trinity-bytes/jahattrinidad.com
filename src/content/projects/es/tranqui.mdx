@@ -1,10 +1,11 @@
 ---
 title: Tranqui
-description: Llega a tu destino con más tranquilidad.
+description: El concepto de una app para viajes más seguros en Lima.
 lang: es
 translationKey: tranqui
 tier: case-study
 publishDate: 2026-11-12
+updatedDate: 2026-12-31
 featured: true
 kind: Proyecto académico
 team:
@@ -20,8 +21,8 @@ stack:
   - Astro
   - Tailwind CSS
   - Flutter
-insideStack: "Página: Astro 7, Tailwind 4 y un campo de glifos en canvas. Se prevé una app Flutter por separado."
-insideDecision: La página usa <dialog> del navegador para ventanas emergentes y <details> para preguntas frecuentes, con comportamiento nativo para teclado y lector de pantalla. JavaScript abre y cierra el menú móvil. Las animaciones se detienen para quienes solicitan movimiento reducido.
+stackSummary: "Página: Astro 7, Tailwind 4 y un campo de glifos en canvas. Se prevé una app Flutter por separado."
+keyDecision: La página usa <dialog> del navegador para ventanas emergentes y <details> para preguntas frecuentes, con comportamiento nativo para teclado y lector de pantalla. JavaScript abre y cierra el menú móvil. Las animaciones se detienen para quienes solicitan movimiento reducido.
 demoUrl: https://tranqui.jahattrinidad.com/
 repoUrl: https://github.com/trinity-bytes/tranqui
 heroDescription: Un proyecto académico de cinco personas sobre recorridos más seguros en Lima. Trabajé con el equipo en requisitos de producto y wireframes, y después diseñé y desarrollé la página por mi cuenta.
@@ -30,19 +31,19 @@ caseStudy:
     problem: Las cifras públicas no mostraban qué pasaba en un recorrido concreto.
     features: De un reporte a un recorrido más seguro.
     decisions: Diseñar para participar, proteger y entender.
-    mistakes: Unos elementos visuales que necesitaban contexto.
+    mistakes: Imágenes que no se entendían por sí solas.
     growth: Del trabajo de curso a una página publicada.
   glance:
     - label: Equipo
       value: Vigilantix · cinco estudiantes de Ingeniería de Software de la UPC
-    - label: Mi parte
+    - label: Mi aporte
       value: Backlog de producto, historias de usuario y wireframes con el equipo; diseño e implementación de la página
     - label: Base de investigación
       value: Datos de criminalidad del INEI y escenarios actuales y futuros del equipo
     - label: Estado
-      value: Diseños académicos de la app; página publicada, disponibilidad de la app sin confirmar
+      value: Página publicada; la app sigue en diseño
   problem:
-    - El equipo identificó una distancia entre las estadísticas de criminalidad publicadas y la información que una persona necesita para decidir cómo recorrer un barrio. El informe cita datos del INEI y describe la dificultad de usar la información existente en decisiones cotidianas.
+    - El equipo vio que las estadísticas de criminalidad publicadas no le dan a una persona la información que necesita para decidir cómo recorrer un barrio. El informe cita datos del INEI y describe la dificultad de usar la información existente en decisiones cotidianas.
     - "Representamos la experiencia actual y la deseada, y convertimos el problema en historias de usuario: reportar sin exponer un nombre, conocer incidentes cercanos y elegir una ruta según reportes recientes."
   requirements: Reportes anónimos, interacción comunitaria, alertas cercanas, un mapa de calor y rutas que consideren incidentes recientes.
   constraint: El alcance del curso era documentación y artefactos de diseño. El equipo también identificó la dependencia de conexión y el riesgo de que las personas no confiaran en el servicio o no lo adoptaran.
@@ -74,7 +75,7 @@ caseStudy:
   milestones:
     - day: 16 ABR 2025
       title: Propósito y objetivos
-      description: El informe me acredita la definición del propósito y los objetivos del proyecto.
+      description: Definí el propósito y los objetivos del proyecto, según consta en el informe.
     - day: 24 ABR–3 MAY 2025
       title: Backlog y wireframes
       description: Trabajé en el backlog y las historias de usuario, y con el equipo en maquetas y pantallas terminadas; el registro anota correcciones de TB1 el 3 de mayo.
@@ -92,25 +93,22 @@ caseStudy:
       description: El rediseño retiró el antiguo prototipo web; SafeMap pasó a llamarse Tranqui y la v1.1.0 incorporó el dominio propio.
   closing:
     - title: Estado actual
-      text: La página está publicada. El informe contiene diseños y requisitos de la app; no pude verificar una app Flutter publicada ni datos de incidentes en vivo. Diseñé y desarrollé la página por separado; su cifra de criminalidad cita al INEI.
+      text: La página está publicada. La app sigue en diseño, con sus pantallas y requisitos en el informe del curso, así que todavía no hay datos de incidentes. Diseñé y desarrollé la página por separado; su cifra de criminalidad cita al INEI.
 decisions:
   - choice: Reportes anónimos, identidad verificada en privado
     rejected: Mostrar quién reportó cada incidente
-    subtitle: privacidad · verificación interna
     because: El mapa necesita reportes, y la gente solo reporta si hacerlo es seguro. Cada cuenta se verifica dentro de la app, así un reporte es confiable mientras su autor queda oculto para todos los demás.
     cost: La verificación de identidad hay que construirla y protegerla; anónimo no significa que cualquiera pueda publicar.
   - choice: Validación de varias personas, sin comentarios
     rejected: Hilos de comentarios en cada reporte
-    subtitle: alcance · validación comunitaria
     because: Tranqui tiene un solo trabajo, decirte qué pasó en tu ruta. Basta con que varias personas confirmen un reporte; los comentarios convertirían una herramienta de seguridad en una red social que no necesita ser.
     cost: Un reporte no admite una conversación, así que su contexto tiene que caber en el propio reporte.
   - choice: Controles nativos del navegador
     rejected: Un menú y un acordeón hechos en JavaScript
-    subtitle: dialog + details
     because: Un dialog nativo para el menú móvil y details para las preguntas frecuentes se comportan igual en todos los navegadores, con soporte de teclado y lector de pantalla incluido.
     cost: Siguen haciendo falta estilos responsivos, pruebas y un poco de JavaScript para abrir el menú.
 ---
 
-### Unos elementos visuales que necesitaban contexto.
+### Imágenes que no se entendían por sí solas.
 
 En las primeras propuestas, privacidad e instituciones usaban fragmentos de interfaz recortados y formas decorativas. Las observaciones mostraron que las piezas no tenían sentido por sí solas. Las reemplacé por paneles completos y legibles, e identifiqué la vista previa de privacidad como simulada. La sección de planes también se reconstruyó con dos tarjetas de igual altura.

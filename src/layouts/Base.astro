@@ -7,11 +7,12 @@ import type { ProfileLink } from '../components/sections/Nav.astro';
 import Magnetic from '../components/ui/Magnetic.astro';
 import SmoothScroll from '../components/sections/SmoothScroll.astro';
 import { getDictionary, localizedPath, LOCALES, LOCALE_NAMES } from '../lib/i18n';
-import { BCP47 } from '../lib/consts';
+import { BCP47, OWNER_NAME } from '../lib/consts';
 import { collectionPath } from '../lib/paths';
 import type { SeoResult } from '../lib/seo';
 import { localeRedirectScript } from '../lib/locale-redirect';
 import { pageTransitionScript } from '../lib/page-transition';
+import { homeIntroScript } from '../lib/home-intro';
 
 export interface Props {
   lang: Locale;
@@ -22,18 +23,20 @@ export interface Props {
   profileLinks?: ProfileLink[];
   /** The page renders its own Contact section (PageContact); the nav's Contact link then stays on the page. */
   contactOnPage?: boolean;
+  /** The page opens with a dark photo, so the nav floats over it in white. */
+  navOverDark?: boolean;
+  /** The Home: a fresh load opens in a circle (lib/home-intro.ts). */
+  homeIntro?: boolean;
   /** The Home's schema.org graph; every other page carries its own in `seo.jsonLd`. */
   jsonLd?: string;
-  /** The page plays the Home hero's load choreography (Hero.astro): mark it from the head, before first paint. */
-  heroIntro?: boolean;
 }
 
-const { lang, seo, nav = true, profileLinks = [], contactOnPage = false, jsonLd, heroIntro = false } = Astro.props;
+const { lang, seo, nav = true, profileLinks = [], contactOnPage = false, navOverDark = false, homeIntro = false, jsonLd } = Astro.props;
 const t = getDictionary(lang);
 const structuredData = jsonLd ?? seo.jsonLd;
 
 // EN / ES / PT switch: each locale goes to this page's counterpart (its hreflang
-// alternate) or, when the page has none, to that locale's Home.
+// alternate) or, when the page has none, to that locale's Home. The error page has no address to return to.
 const counterpart = (locale: Locale) =>
   seo.alternates.find((alternate) => alternate.hrefLang === BCP47[locale])?.href;
 const languages = LOCALES.map((locale) => ({
@@ -41,7 +44,7 @@ const languages = LOCALES.map((locale) => ({
   hrefLang: BCP47[locale],
   code: locale.toUpperCase(),
   name: LOCALE_NAMES[locale],
-  href: locale === lang ? Astro.url.pathname : (counterpart(locale) ? new URL(counterpart(locale)!).pathname : localizedPath(locale, '/')),
+  href: locale === lang && !seo.noindex ? Astro.url.pathname : (counterpart(locale) ? new URL(counterpart(locale)!).pathname : localizedPath(locale, '/')),
   current: locale === lang,
 }));
 
@@ -53,7 +56,7 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
 ---
 
 <!doctype html>
-<html lang={lang} translate="no" data-lens="outside">
+<html lang={lang} translate="no">
   <head>
     <meta charset="utf-8" />
     {/* Cross-document View Transitions opt-in (lib/page-transition.ts). Inline, before anything else:
@@ -62,22 +65,7 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
     <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <script is:inline set:html={localeScript} />
     <script is:inline set:html={pageTransitionScript()} />
-    {heroIntro && (
-      <script is:inline>
-        // Hero load choreography marker (Hero.astro). Here in the head, before the hero exists: set from inside
-        // the hero component it came after the hero's markup, so phones painted the whole hero for a moment and
-        // then hid it. Only at the top of a fresh load, with motion allowed, and not when the page arrives through
-        // the page transition (html[data-page-reveal], set by the script above): two circles at once would fight.
-        // A safety timeout releases everything if the hero script never runs. Once the script has started the
-        // intro (data-hero-intro="playing") the intro owns the marker: released mid-circle, the hero showed unclipped
-        // for a frame on slow phones.
-        if (window.scrollY === 0 && !('pageReveal' in document.documentElement.dataset) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          const root = document.documentElement;
-          root.dataset.heroIntro = '';
-          setTimeout(() => { if (root.dataset.heroIntro !== 'playing') delete root.dataset.heroIntro; }, 3500);
-        }
-      </script>
-    )}
+    {homeIntro && <script is:inline set:html={homeIntroScript()} />}
     <meta name="google" content="notranslate" />
     <Font cssVariable="--font-epilogue" />
     <Font cssVariable="--font-hanken" />
@@ -85,10 +73,11 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
-    <link rel="canonical" href={seo.canonical} />
+    {seo.noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={seo.canonical} />}
     {seo.alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hrefLang} href={alternate.href} />
     ))}
+    <link rel="alternate" type="application/rss+xml" title={`${OWNER_NAME} · ${t.notes.rssFeed}`} href="/rss.xml" />
     <meta property="og:title" content={seo.openGraph['og:title']} />
     <meta property="og:description" content={seo.openGraph['og:description']} />
     <meta property="og:url" content={seo.openGraph['og:url']} />
@@ -118,6 +107,7 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
       profileLinks={profileLinks}
       languages={languages}
       contactOnPage={contactOnPage}
+      overDark={navOverDark}
     />}
     <slot name="backgrounds" />
     <main id="main-content" tabindex="-1"><slot /></main>
@@ -143,11 +133,6 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
     .container { max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
     .skip-link { position: fixed; z-index: 100; top: var(--space-sm); left: var(--space-sm); padding: var(--space-sm); background: var(--color-bg); color: var(--color-text); transform: translateY(-200%); }
     .skip-link:focus { transform: translateY(0); }
-    /* Copy that differs by lens is rendered twice; only the active state shows (design.md §2). */
-    /* The lens preview is an Inside clone: it follows the Inside copy whatever the page state is. */
-    :root:not([data-lens='inside']) [data-show='inside']:not([data-lens-preview] *),
-    :root[data-lens='inside'] [data-show='outside'],
-    [data-lens-preview] [data-show='outside'] { display: none !important; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   }
   /* Page-to-page transition (lib/page-transition.ts; the @view-transition opt-in is inline at the top of
@@ -156,4 +141,7 @@ const localeScript = localeRedirectScript({ redirect: lang === 'en', counterpart
   :root[data-page-reveal]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
   /* Going back, the page being left closes into the link over the page it returns to. */
   :root[data-page-reveal='shrink']::view-transition-old(root) { z-index: 1; }
+  /* The Home before its load intro: covered with the page's own ground, not hidden, so everything under it
+     loads and paints as usual. */
+  :root[data-home-intro] body::before { content: ''; position: fixed; inset: 0; z-index: 100; background: var(--color-bg); }
 </style>

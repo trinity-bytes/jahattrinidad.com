@@ -6,6 +6,7 @@ lang: pt
 translationKey: inspiration-garden
 tier: case-study
 publishDate: 2026-11-16
+updatedDate: 2026-12-31
 featured: true
 homeFeatured: false
 kind: Produto pessoal
@@ -14,6 +15,7 @@ coverImage: '../inspiration-garden/cover.png'
 coverImageAlt: 'Biblioteca do Inspiration Garden com uma coleção de referências visuais'
 problem: 'As referências ficam espalhadas entre favoritos, capturas de tela e conversas, e os agentes de IA não têm um lugar compartilhado para encontrá-las.'
 myPart: 'Tudo por conta própria: produto, design e código.'
+keyDecision: 'O site e seus dados ficam em um só endereço. Meu login é um cookie que o navegador envia sozinho, e isso quebra com a API em outro endereço.'
 whatItDoes: 'Uma biblioteca onde pessoas e agentes de IA salvam, etiquetam e encontram referências pela mesma API.'
 stack: ['Cloudflare Workers', Hono, D1, R2, React, three.js, Zod]
 demoUrl: 'https://inspo.jahattrinidad.com'
@@ -26,9 +28,9 @@ caseStudy:
     features: Um lugar para salvar, encontrar e reutilizar o que me inspira.
     decisions: Quatro decisões e o custo de cada uma.
     mistakes: Duas coisas em que errei.
-    growth: Pequenas entregas, uma base, sem reconstruções.
+    growth: Pequenas entregas sobre uma mesma base.
   glance:
-    - { label: Meu papel, value: 'Produto, design e código, por conta própria' }
+    - { label: Minha parte, value: 'Produto, design e código, por conta própria' }
     - { label: Construído com, value: 'Cloudflare Workers, Hono, D1, R2, React, three.js e Zod' }
     - { label: Status, value: 'Disponível em inspo.jahattrinidad.com, cerca de 190 itens, em uso diário' }
     - { label: Quem adiciona conteúdo, value: 'Eu, além de Claude Code, Codex e OpenCode pela mesma API' }
@@ -69,13 +71,13 @@ caseStudy:
           POST /api/categories   4 raízes, 9 folhas
 
         Pronto: 75 → 64 etiquetas, 190 itens organizados em Web Design, AI, Learning e Dev Resources.
-      note: 'Reconstruído a partir da sessão de organização de 15 de novembro [Proprietário: confirmar redação]'
+      note: 'Reconstruído a partir da sessão de organização de 15 de novembro'
   proof:
-    title: 33 lançamentos
-    text: 'Cada um executa lint, verificação de tipos, testes, migrações do D1, deploy e verificação de saúde automaticamente. Entregar pequenas mudanças custa pouco quando as verificações são automáticas.'
+    title: 33 entregas
+    text: 'Cada uma executa lint, verificação de tipos, testes, migrações do D1, deploy e verificação de saúde automaticamente. Entregar pequenas mudanças custa pouco quando as verificações são automáticas.'
   closing:
     - title: Onde está agora
-      text: 'Disponível e em uso diário: cerca de 190 itens sob 64 etiquetas, organizados em quatro categorias. Um agente fez essa última organização pela API, e a tela acompanha tudo.'
+      text: 'Disponível e em uso diário: cerca de 190 itens sob 64 etiquetas, organizados em quatro categorias. Um agente fez essa última organização pela API, e a tela continua fluida.'
     - title: O que eu faria diferente
       text: 'Usaria o produto com conteúdo real antes de refinar a aparência. O céu levou dias para ser feito, e só descobri que passava despercebido ao usar a primeira versão.'
   milestones:
@@ -86,22 +88,18 @@ caseStudy:
 decisions:
   - choice: O site e seus dados ficam em um único endereço
     rejected: 'Endereço separado para a API em sua própria origem, com CORS'
-    subtitle: 'uma origem · API + aplicativo em um Worker'
     because: 'Meu login usa um cookie que o navegador envia automaticamente. Com a API em outro endereço isso deixa de funcionar: CORS se torna obrigatório e a proteção CSRF perde a verificação de mesma origem.'
     cost: 'Uma unidade de deploy: a interface e a API são sempre publicadas juntas.'
   - choice: 'Assistentes de IA são colaboradores de confiança, não convidados'
     rejected: 'Uma caixa de revisão ou fila de moderação para escritas de agentes'
-    subtitle: 'agentes escrevem diretamente · sem caixa de revisão'
     because: 'Os agentes usam a mesma API do aplicativo, com tokens de leitura ou leitura e escrita que posso revogar individualmente.'
     cost: 'Confiança em vez de moderação. Histórico de revisões, exclusão lógica e registro da origem reduzem o risco, mas no dia 53 um patch incorreto apagou as etiquetas de 58 itens.'
   - choice: Uma estrutura para cada tipo de item
     rejected: 'Uma tabela por tipo de item'
-    subtitle: modelo de dados híbrido
     because: 'Colunas principais para o que todos os itens compartilham e um campo JSON para as necessidades de cada tipo, de modo que um novo tipo não precisa de uma nova tabela.'
     cost: 'O D1 não pode impor a estrutura do JSON, então esquemas Zod compartilhados o validam no cliente e na API.'
   - choice: 'Miniaturas, nunca originais'
     rejected: 'Servir arquivos originais aos cartões'
-    subtitle: miniaturas no edge
     because: 'Os cartões baixavam os originais completos: 265 MB por sessão em um celular. Cloudflare Images cria miniaturas WebP uma vez por largura, e a mídia caiu para cerca de 1,2 MB.'
     cost: 'Uma dependência do Cloudflare Images. Se uma miniatura não puder ser criada, o cartão usa o original e tenta novamente depois.'
 ---

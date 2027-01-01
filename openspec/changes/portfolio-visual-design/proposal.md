@@ -38,6 +38,8 @@ Earlier brand decisions (2026-11-08/09) are summarized in `design.md` and remain
 
 ### D1 — Keep the palette, change the proportions ("golden hour") — Accepted (direction), Proposed (exact values)
 
+> **Superseded (2026-12-31)** by the Oxapampa palette (`openspec/changes/oxapampa-direction/proposal.md`): the light ground is mist `#EFF3EE`, not cream. The green ramp and sun yellow stay.
+
 Green ramp and sun yellow are unchanged. Light surfaces move from the cold paper `#F2F4F0` to a warm cream derived from sun-soft. Warm light dominates, deep green is the ground.
 
 - **Rejected: a new palette.** The owner asked whether the current colors could work. They can: the hero proves it. Hue was never the problem.
@@ -45,6 +47,8 @@ Green ramp and sun yellow are unchanged. Light surfaces move from the cold paper
 - **Supersedes:** the "light surface = paper `#F2F4F0`" rule from palette v1.
 
 ### D2 — Outside and Inside are two states of the whole home, mocked separately — Accepted (owner requirement)
+
+> **Superseded (2026-12-31)** by O8 (`openspec/changes/oxapampa-direction/proposal.md`): there is one version of every page. Dark is a surface again, set with `data-surface="dark"`.
 
 The home has one mockup per state. Dark is no longer a section style: **dark means the Inside state is on.** Outside is the light state.
 
@@ -63,6 +67,8 @@ Four layers: sky with far hills, display name, near hill, portrait. The near hil
 The sun is on the left. The grass highlight and the portrait's rim light both assume that. **Never mirror these layers** and never move the sun to the other side of the subject.
 
 ### D5 — Hero images are generated from scratch, not edited — Accepted
+
+> **Superseded (2026-12-31)** by the Oxapampa direction (`openspec/changes/oxapampa-direction/proposal.md`): covers and backgrounds are the owner's own photos (O4). The generated portrait stays in the Home hero until the owner has a new one.
 
 The background layers and the portrait were generated with GPT image models from prompts recorded in `assets.md`. The portrait was generated from several reference photos of the owner.
 
@@ -98,6 +104,8 @@ The display name is the first name only, "Jahat", sized to fit whole beside the 
 - **Consequence:** the switch ships only when Spanish or Portuguese content exists. Portuguese was added by the owner on 2026-11-16 and is a new locale beyond scaffold D1 (scaffold D1 is unchanged: no `src/pages/es/` until there is content). Its labels go through the `Dictionary`.
 
 ### D11 — A draggable lens replaces the Outside/Inside switch — Proposed (2026-11-16, owner request)
+
+> **Superseded (2026-12-31)** by O8 (`openspec/changes/oxapampa-direction/proposal.md`): the lens is retired.
 
 A round button with the Lucide "search" icon (ISC), docked bottom-right, fixed to the viewport. While it is dragged, a circle about 190 px wide opens around it and shows the Inside state of whatever is under it (owner simplified the first drawn-magnifier version); dropping it turns the whole page Inside. The same corner then holds "Back outside" (with an Esc hint). Click or Enter on the lens and the I key do the same without dragging. Spec frame "Lens — states" `2109:103`.
 
@@ -150,6 +158,8 @@ The footer surface is `#010903`, the colour the darkened near hill renders at it
 - **Revised 2026-11-16: a soft fade, not a matched edge.** The colour match alone still left a visible line where the clipped hill ends (owner: "me gustaria que la transicion al footer no sea solida sino haya un degradado suave para que no se vea la linea"). A 240 px gradient `#010903` (0 → 55% → 92% → 100%) now covers the bottom of the hill on both states ("ground fade").
 
 ### D18 — Two audiences, two versions of every section — Decided (2026-11-16, owner)
+
+> **Superseded (2026-12-31)** by O8 (`openspec/changes/oxapampa-direction/proposal.md`): one version of every section; technical details open in place with a visible button.
 
 Owner, verbatim: "el inside es la version 'tecnica' que demuestra mis capacidades y conocimientos tecnicos para un publico tecnico, el outside es la version amigable para el publico en general, reclutadores y gerentes no tecnicos."
 

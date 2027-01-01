@@ -1,0 +1,91 @@
+---
+/* Body of a case study (Figma 2745:315 at 1440, 2767:507 at 768, 2767:955 at 390). "What I got wrong" is the entry's MDX. */
+import type { CollectionEntry } from 'astro:content';
+import Decisions from './Decisions.astro';
+import Features from './Features.astro';
+import ProjectSection from './ProjectSection.astro';
+import type { Look } from '../work/looks';
+import type { Dictionary } from '../../../lib/i18n';
+
+type Project = CollectionEntry<'projects'>['data'];
+interface Props {
+  study: NonNullable<Project['caseStudy']>;
+  decisions: Project['decisions'];
+  look: Look;
+  strings: Dictionary['caseStudy'];
+}
+const { study, decisions, look, strings: t } = Astro.props;
+const { headlines } = study;
+---
+<ProjectSection id="problem" marker={t.problemMarker} heading={headlines.problem} tone="white" split>
+  <div class="text">{study.problem.map((paragraph) => <p>{paragraph}</p>)}</div>
+  <dl class="rows">
+    <div><dt>{t.requirements}</dt><dd>{study.requirements}</dd></div>
+    <div><dt>{t.constraint}</dt><dd>{study.constraint}</dd></div>
+  </dl>
+</ProjectSection>
+<ProjectSection id="features" marker={t.featuresMarker} heading={headlines.features}>
+  <Features features={study.features} look={look} howBuilt={t.howBuilt} />
+</ProjectSection>
+<Decisions marker={t.decisionsMarker} heading={headlines.decisions} look={look} decisions={decisions} strings={t} />
+<ProjectSection id="mistakes" marker={t.mistakesMarker} heading={headlines.mistakes} tone="white" split>
+  <div class="text prose"><slot /></div>
+</ProjectSection>
+<ProjectSection id="growth" marker={t.growthMarker} heading={headlines.growth} split>
+  <Fragment slot="side">
+    {study.proof && <div class="proof"><p class="number">{study.proof.title}</p><p>{study.proof.text}</p></div>}
+    {study.closing?.map(({ title, text }) => <div class="closing"><h3>{title}</h3><p>{text}</p></div>)}
+  </Fragment>
+  <ol class="rows timeline">
+    {study.milestones.map(({ day, title, description }) => (
+      <li><p class="day">{day}</p><div><h3>{title}</h3><p>{description}</p></div></li>
+    ))}
+  </ol>
+</ProjectSection>
+<style>
+  p, dl, dd, h3 { margin: 0; }
+  p, dd { font: 400 1rem/1.5 var(--font-sans); }
+  .text { display: grid; gap: var(--space-xl); }
+  .text p, .text > :global(p) { margin: 0; font: 400 1.125rem/1.5 var(--font-sans); }
+
+  .rows { margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+  .rows > * { display: grid; gap: var(--space-xs); padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
+  dl > * + * { margin-top: var(--space-xl); }
+  dt, .day { font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+
+  .timeline { margin: 0; }
+  .timeline > * { padding-bottom: var(--space-lg); }
+  .timeline > :last-child { padding-bottom: 0; }
+  .timeline h3, .closing h3 { font: 500 1.125rem/1.5 var(--font-sans); color: var(--color-heading); }
+  .timeline h3 + p, .closing h3 + p { margin-top: var(--space-2xs); }
+  .number { font: 600 3.75rem/1.05 var(--font-display); letter-spacing: -0.03em; color: var(--color-heading); }
+  .number + p { max-width: 22.5rem; margin-top: var(--space-xs); }
+  .closing { max-width: 28rem; }
+
+  .prose { min-width: 0; }
+  .prose > :global(h3) { margin: 0; font: 600 1.375rem/1.27 var(--font-display); letter-spacing: -0.01em; color: var(--color-heading); }
+  .prose > :global(* + h3) { margin-top: var(--space-lg); }
+
+  @media (min-width: 48rem) {
+    .rows > * { grid-template-columns: 8.75rem minmax(0, 1fr); column-gap: var(--space-2xl-b); }
+  }
+
+  /* The Garden's own exhibits: three eras of its panels, and a bug before and after. */
+  .prose :global(:is(.eras, .code-pair)) { display: grid; gap: var(--space-xl); min-width: 0; }
+  .prose :global(.eras) { grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
+  .prose :global(.eras > figure:last-child) { grid-column: 1 / -1; }
+  .prose :global(figure) { position: relative; min-width: 0; margin: 0; }
+  .prose :global(figcaption) { margin-top: var(--space-sm); font: 400 0.75rem/1.6 var(--font-mono), monospace; color: var(--color-text-muted); }
+  .prose :global(pre) { margin: 0; padding: var(--space-xl); overflow: auto; border-radius: var(--radius-lg); font: 400 0.8125rem/1.7 var(--font-mono), monospace; }
+  .prose :global(.code-annotation) { position: absolute; top: calc(var(--space-xl) + 7 * 1.7 * 0.8125rem); right: var(--space-xl); font: 400 0.8125rem/1.7 var(--font-mono), monospace; color: var(--flower-yellow); }
+  .prose :global(.era) { position: relative; height: 300px; padding: 48px 32px; overflow: hidden; border-radius: var(--radius-lg); background: var(--garden-era-dark); }
+  .prose :global(.era-sky) { background: linear-gradient(var(--garden-era-sky-start), var(--garden-era-light)); }
+  .prose :global(.era-image) { position: absolute; object-fit: cover; }
+  .prose :global(.era-image-one) { left: 196px; top: 40px; width: 180px; height: 120px; }
+  .prose :global(.era-image-two) { left: 236px; top: 176px; width: 180px; height: 120px; }
+  .prose :global(.era-image-bg) { inset: 0; width: 100%; height: 100%; }
+  .prose :global(.filter) { position: relative; max-width: 268px; padding: 20px; border-radius: 14px; background: color-mix(in srgb, white 75%, transparent); font: 12px var(--font-sans); box-shadow: 0 8px 30px #0002; }
+  .prose :global(.filter p) { margin: 14px 0 8px; font: 10px var(--font-mono); }
+  .prose :global(.era-solid .filter) { border: 3px solid var(--garden-era-ink); background: var(--garden-era-light); color: var(--garden-era-ink); box-shadow: 4px 4px var(--garden-era-ink); }
+  .prose :global(.era-dark .filter) { background: color-mix(in srgb, var(--garden-era-dark) 75%, transparent); backdrop-filter: blur(12px); color: var(--garden-era-light); }
+</style>

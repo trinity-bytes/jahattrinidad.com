@@ -1,35 +1,32 @@
 ---
 import { navTargets } from '../../lib/nav';
-import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/sections/Hero.astro';
-import GlowTransition from '../../components/sections/GlowTransition.astro';
-import Values from '../../components/sections/Values.astro';
-import Work from '../../components/sections/Work.astro';
+import SelectedWork from '../../components/sections/SelectedWork.astro';
+import WhatYouGet from '../../components/sections/WhatYouGet.astro';
+import FirstPlace from '../../components/sections/FirstPlace.astro';
 import Experience from '../../components/sections/Experience.astro';
-import Notes from '../../components/sections/Notes.astro';
-import AboutBand from '../../components/sections/AboutBand.astro';
-import Contact from '../../components/sections/Contact.astro';
-import Footer from '../../components/sections/Footer.astro';
-import Lens from '../../components/sections/Lens.astro';
+import LatestNotes from '../../components/sections/LatestNotes.astro';
+import AboutCard from '../../components/sections/AboutCard.astro';
+import PageContact from '../../components/sections/PageContact.astro';
+import PageFooter from '../../components/sections/PageFooter.astro';
+import GlowTransition from '../../components/sections/GlowTransition.astro';
 import Reveal from '../../components/sections/Reveal.astro';
 import {
   collectionPath,
   entryPath,
   entrySlug,
+  getExternalPost,
   listExperience,
   listLinks,
   homeWorkProjects,
-  listNotes,
   listProjects,
+  listPublished,
   type Locale,
-  type Project,
 } from '../../lib/content';
-import { CONTACT_EMAIL, OWNER_NAME, SOURCE_URL } from '../../lib/consts';
 import { buildSeo, jsonLdGraph, personNode, profilePageNode, websiteNode } from '../../lib/seo';
 import { getDictionary, localeGroup, localizedPath } from '../../lib/i18n';
-// Placeholder for the Garden screenshot until the real entry lands (task 8.1).
-import gardenPlaceholder from '../../content/projects/inspiration-garden/cover.png';
+import { projectMeta } from '../../lib/project-meta';
 import { profilePortraitUrl } from '../../lib/profile';
 
 interface Props {
@@ -38,7 +35,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDictionary(lang);
-const copy = t.home.outside;
 
 const site = Astro.site;
 if (!site) {
@@ -47,40 +43,38 @@ if (!site) {
   );
 }
 
-const [allProjects, featuredProjects, posts, experience, links] = await Promise.all([
+const [allProjects, featuredProjects, published, experience, links, awardPost] = await Promise.all([
   listProjects({ lang }),
   listProjects({ lang, featuredOnly: true }),
-  listNotes({ lang, order: 'newest', limit: 3 }),
+  listPublished({ lang, limit: 4 }),
   listExperience(lang),
   listLinks(),
+  getExternalPost('challenge-for-change-2026', lang),
 ]);
 
 const workPath = collectionPath('projects', lang);
 // The hero CTA follows the nav's convention: on the Home it scrolls to the Work section (lib/nav.ts).
 const workSection = navTargets({ home: localizedPath(lang, ''), workPath, notesPath: collectionPath('posts', lang), aboutPath: localizedPath(lang, '/about/'), isHome: true, contactOnPage: true }).work;
 const notesPath = collectionPath('posts', lang);
-const linkOf = (id: string) => links.find((link) => link.id === id)?.data.url;
 
-/** Card meta line, e.g. "University SaaS · Team of 5 · 2026". */
-function projectMeta({ data }: Project): string | undefined {
-  const parts = [data.kind, data.team && t.common.teamOf(data.team.size), data.timeframe];
-  const meta = parts.filter(Boolean).join(' · ');
-  return meta || undefined;
-}
-
-// Three cards with a page, then the Garden (shown in Values), which Work.astro
-// subtracts from the "see all" count (lib/project-page.ts).
+// Three cards with a page, then the Garden, which is shown in "What you get" and left out of the "see all" count.
 const homeProjects = homeWorkProjects(featuredProjects);
+const cards = homeProjects.filter((project) => project.data.homeFeatured);
 
-const workProjects = homeProjects.map((project) => ({
+const metaLabels = { solo: t.work.solo, teamOf: t.common.teamOf };
+const workProjects = cards.map((project) => ({
+  slug: entrySlug(project),
   data: project.data,
   href: entryPath('projects', lang, entrySlug(project)),
-  meta: projectMeta(project),
-  problem: project.data.problem,
-  whatItDoes: project.data.whatItDoes,
+  meta: projectMeta(project.data, metaLabels),
 }));
 
-const gardenImage = await getImage({ src: gardenPlaceholder, width: 752 });
+/** Name and line of a project of the hero wall. A missing entry must stop the build, not leave a hole. */
+function wallProject(slug: string) {
+  const entry = allProjects.find((project) => entrySlug(project) === slug);
+  if (!entry) throw new Error(`The hero wall needs the project "${slug}" in ${lang}`);
+  return { name: entry.data.title, line: entry.data.description };
+}
 
 const seo = buildSeo({
   title: t.meta.homeTitle,
@@ -106,82 +100,29 @@ const personSchema = jsonLdGraph([
 ]);
 ---
 
-<Base lang={lang} seo={seo} jsonLd={personSchema} heroIntro profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
-  <Hero strings={copy.hero} insideStrings={t.home.inside.hero} workHref={workSection} />
-  {/* The lens is fixed to the viewport; it sits here so it is the Tab stop right after the hero's CTA. */}
-  <Lens strings={t.lens} />
+<Base lang={lang} seo={seo} jsonLd={personSchema} navOverDark homeIntro profileLinks={links.map((link) => ({ label: link.data.label, href: link.data.url, icon: link.data.icon }))}>
+  <Hero strings={t.home.hero} workHref={workSection} projects={{ minka: wallProject('minka'), viora: wallProject('viora'), tranqui: wallProject('tranqui') }} />
   <GlowTransition direction="rise" />
-  <Values
-    copy={copy.values}
-    insideCopy={t.home.inside.values}
-    gardenHref={entryPath('projects', lang, 'inspiration-garden')}
-    gardenImage={{ src: gardenImage.src, alt: '' }}
-  />
-  <Work
-    copy={copy.work}
-    insideCopy={t.home.inside.work}
-    headline={t.home.workHeadline}
+  <SelectedWork
+    strings={t.home.work}
     labels={{ ...t.common, seeProject: t.work.seeProject }}
     projects={workProjects}
-    count={allProjects.length}
+    count={allProjects.length - (homeProjects.length - cards.length)}
     allProjectsHref={workPath}
   />
-  <Experience
+  <WhatYouGet strings={t.home.values} gardenHref={entryPath('projects', lang, 'inspiration-garden')} />
+  <FirstPlace lang={lang} strings={t.home.firstPlace} post={awardPost} labels={{ inLanguage: t.home.notes.inLanguage, newTab: t.common.newTab }} />
+  <Experience lang={lang} strings={t.home.experience} labels={t.experience} entries={experience} />
+  <AboutCard strings={t.home.about} href={localizedPath(lang, '/about/')} />
+  <LatestNotes
     lang={lang}
-    marker={copy.experience.marker}
-    headline={copy.experience.headline}
-    sub={copy.experience.sub}
-    strings={t.experience}
-    inside={t.home.inside.experience}
-    entries={experience}
-  />
-  <AboutBand
-    marker={t.home.about.marker}
-    heading={t.home.about.heading}
-    text={t.home.about.text}
-    linkLabel={t.home.about.link}
-    href={localizedPath(lang, '/about/')}
-    name={OWNER_NAME}
-  />
-  <Notes
-    lang={lang}
-    marker={copy.notes.marker}
-    headline={t.home.notesHeadline}
-    strings={t.notes}
-    inside={t.home.inside.notes}
-    posts={posts.map((item) => ({ ...item, href: entryPath('posts', item.entry.data.lang, entrySlug(item.entry)) }))}
+    strings={t.home.notes}
+    labels={{ ...t.notes, ...t.common, readingTime: t.post.readingTime }}
+    published={published}
     allWritingHref={notesPath}
   />
   <GlowTransition direction="descend" />
-  <Contact
-    lang={lang}
-    marker={copy.contact.marker}
-    headline={copy.contact.headline}
-    strings={t.contact}
-    inside={t.home.inside.contact}
-    chat={t.chat}
-    email={CONTACT_EMAIL}
-    linkedInHref={linkOf('linkedin')}
-  />
+  <PageContact lang={lang} links={links.map((link) => link.data)} />
   <Reveal />
-  <Footer
-    slot="footer"
-    strings={t.footer}
-    newTab={t.common.newTab}
-    navigation={[
-      { label: t.nav.work, href: '#work' },
-      { label: t.nav.experience, href: '#experience' },
-      { label: t.nav.notes, href: '#notes' },
-      { label: t.nav.about, href: localizedPath(lang, '/about/') },
-      { label: t.nav.contact, href: '#contact' },
-    ]}
-    elsewhere={[
-      ...links.map((link) => ({ label: link.data.label, href: link.data.url })),
-      { label: t.footer.rss, href: '/rss.xml' },
-    ]}
-    source={{ label: t.footer.builtWith, href: SOURCE_URL }}
-    copyright={t.footer.copyright(new Date().getFullYear())}
-    outsideName={copy.hero.name}
-    insideName={t.nav.brandInside}
-  />
+  <PageFooter slot="footer" lang={lang} links={links.map((link) => link.data)} isHome />
 </Base>

@@ -6,7 +6,8 @@ type Anchor = astroHTML.JSX.AnchorHTMLAttributes;
 type NativeButton = astroHTML.JSX.ButtonHTMLAttributes;
 type Props = {
   label: string;
-  variant?: 'primary' | 'secondary';
+  /** `outline` has no fill: it sits on photos and dark surfaces. */
+  variant?: 'primary' | 'secondary' | 'outline';
   icon?: ComponentProps<typeof Icon>['name'];
   showIcon?: boolean;
 } & (
@@ -52,10 +53,16 @@ const Tag = href === undefined ? 'button' : 'a';
     transition: background-color var(--dur-press) var(--ease-out), scale var(--dur-press) var(--ease-out);
   }
   .secondary {
-    --button-hover: var(--color-surface);
+    --button-hover: color-mix(in srgb, var(--color-heading) 8%, var(--color-card));
     border-color: var(--color-text);
     background: var(--color-card);
     color: var(--color-text);
+  }
+  .outline {
+    --button-hover: color-mix(in srgb, var(--color-heading) 12%, transparent);
+    border-color: currentColor;
+    background: transparent;
+    color: var(--color-heading);
   }
   .control-button:disabled { cursor: default; }
   .control-button > :global(svg) { flex: none; }

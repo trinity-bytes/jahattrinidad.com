@@ -1,0 +1,49 @@
+---
+/* The next project of the same kind, already wearing its own look. The whole band is the link. */
+import type { ImageMetadata } from 'astro';
+import TextLink from '../../ui/TextLink.astro';
+import ProjectBackdrop from './ProjectBackdrop.astro';
+import ProjectStage from './ProjectStage.astro';
+import { accentText, type Look } from '../work/looks';
+
+interface Props {
+  name: string;
+  description: string;
+  screen: ImageMetadata;
+  href: string;
+  /** Without one the band is light. */
+  look?: Look;
+  marker: string;
+  label: string;
+}
+const { name, description, screen, href, look, marker, label } = Astro.props;
+// One line is enough here: the page itself says the rest.
+const summary = description.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? description;
+---
+<section class="next" data-surface={look ? 'dark' : undefined} aria-labelledby="next-heading" style={look && `--accent-text: ${accentText(look)}`}>
+  {look && <ProjectBackdrop look={look} />}
+  <div class="top container">
+    <div>
+      <h2 id="next-heading">{marker}</h2>
+      <p>{summary}</p>
+    </div>
+    <TextLink class="link" href={href} label={label}><span class="visually-hidden">{name}: </span>{label}</TextLink>
+  </div>
+  <div class="name" aria-hidden="true"><ProjectStage cut name={name} screen={screen} alt="" /></div>
+</section>
+<style>
+  .next { position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; padding-top: 3.5rem; background: var(--color-bg); color: var(--color-heading); }
+  .top { display: grid; justify-items: start; gap: 0.875rem; }
+  h2 { margin: 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--accent-text, var(--color-text-muted)); }
+  .top p { max-width: 43.75rem; margin: var(--space-sm) 0 0; font: 600 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .next :global(.link) { font-size: 1.125rem; }
+  .next :global(.link)::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .name { padding-top: var(--space-3xl); }
+  @media (min-width: 48rem) {
+    .next { padding-top: var(--space-4xl); }
+    .top { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--space-4xl); }
+    .top p { font-size: 1.625rem; }
+    .name { padding-top: 3.25rem; }
+  }
+  @media (min-width: 64.0625rem) { .next { padding-top: 4.5rem; } .name { padding-top: 4.5rem; } }
+</style>

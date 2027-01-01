@@ -7,72 +7,6 @@ import type { ChatCopy } from './chat/script';
 import { es } from './dictionaries/es';
 import { pt } from './dictionaries/pt';
 
-interface HeroCopy {
-  name: string;
-  eyebrow: string;
-  cta: string;
-  hint: string;
-  marker: string;
-  headline: string;
-  sub: string;
-}
-
-/** Inside annotations of the hero, in list order (the number shown on small screens). */
-interface InsideHeroCopy extends HeroCopy {
-  /** `sub` without the keyboard shortcut: shown on touch-only devices, where there is no I key to press. */
-  subTouch: string;
-  notesLabel: string;
-  annotations: Record<'sky' | 'hill' | 'name' | 'portrait', { title: string; note: string }>;
-}
-
-interface InsideNote {
-  title: string;
-  note: string;
-}
-
-/** Inside-only copy of the lower sections: what differs from HomeLensCopy, plus their annotations. */
-interface InsideLowerCopy {
-  experience: { carriesOver: string; notesLabel: string };
-  notes: { notesLabel: string; annotations: Record<'feed' | 'collection' | 'callSite', InsideNote> };
-  contact: { notesLabel: string; annotations: Record<'composer', InsideNote> };
-}
-
-interface HomeLensCopy {
-  hero: HeroCopy;
-  values: {
-    marker: string;
-    /** Phrases of the heading: a line breaks between them, and inside one only when it does not fit. */
-    headline: string[];
-    sub: string;
-    valueLabel: string;
-    teamLabel: string;
-    proofLabel: string;
-    /** `title` is a list of phrases, like `headline`. */
-    rows: { title: string[]; description: string }[];
-    gardenTitle: string;
-    gardenDescription: string;
-    facts: { figure: string; description: string }[];
-    gardenLink: string;
-  };
-  work: {
-    marker: string;
-    seeAll: (count: number) => string;
-  };
-  experience: {
-    marker: string;
-    headline: string;
-    sub: string;
-  };
-  notes: {
-    marker: string;
-  };
-  contact: {
-    marker: string;
-    /** Phrases, like `values.headline`. */
-    headline: string[];
-  };
-}
-
 export interface Dictionary {
   meta: {
     /** Alt text of the site-wide social preview image (og:image:alt). */
@@ -101,7 +35,6 @@ export interface Dictionary {
   nav: {
     home: string;
     brand: string;
-    brandInside: string;
     navigation: string;
     skipToContent: string;
     links: string;
@@ -112,101 +45,137 @@ export interface Dictionary {
     contact: string;
     openMenu: string;
     closeMenu: string;
-    /** Mobile menu sheet (board 2349:86). */
+    /** Mobile menu sheet (board 2812:6152). */
     elsewhere: string;
     availability: string;
     /** Accessible name of the EN / ES / PT switch. */
     language: string;
   };
   home: {
-    workHeadline: string;
-    notesHeadline: string;
-    /** Band between Experience and Notes that links to the About page (approved 2026-11-27); same copy in both views. */
-    about: { marker: string; heading: string; text: string; link: string };
-    outside: HomeLensCopy;
-    inside: Omit<HomeLensCopy, 'hero' | 'values' | 'work' | 'experience' | 'notes' | 'contact'> & {
-      hero: InsideHeroCopy;
-      values: HomeLensCopy['values'] & { notesLabel: string; annotations: { source: InsideNote } };
-      work: HomeLensCopy['work'] & {
-        headline: string;
-        /** Labels of the Inside card rows; the row text is project content. */
-        rowLabels: { stack: string; owned: string; decision: string };
-      };
-      experience: HomeLensCopy['experience'] & InsideLowerCopy['experience'];
-      notes: HomeLensCopy['notes'] & InsideLowerCopy['notes'];
-      contact: HomeLensCopy['contact'] & InsideLowerCopy['contact'];
+    hero: {
+      role: string;
+      /** Two lines; the second one takes the accent of the active project. */
+      headline: [string, string];
+      promise: string;
+      cta: string;
+      projectsLabel: string;
+      position: (current: number, total: number) => string;
+      show: (project: string) => string;
+      pause: string;
+      play: string;
     };
+    /** Selected work: cards that open in place (Figma 2826:857). */
+    work: {
+      marker: string;
+      headline: string;
+      sub: string;
+      seeAll: (count: number) => string;
+      open: string;
+      close: string;
+      /** Heading of an opened card. */
+      opened: (project: string) => string;
+      rows: { stack: string; owned: string; decision: string };
+    };
+    /** What you get, over the recording of the Garden (Figma 2826:928). */
+    values: {
+      marker: string;
+      /** Phrases: a line breaks between them. */
+      headline: string[];
+      sub: string;
+      /** Label of how each value is done. */
+      how: string;
+      rows: { title: string; description: string; practice: string; detail: string }[];
+      proof: string;
+      gardenTitle: string;
+      gardenDescription: string;
+      facts: { figure: string; description: string }[];
+      gardenLink: string;
+      pause: string;
+      play: string;
+    };
+    /** Notes: articles of this site and posts on other sites (Figma 2826:1133). */
+    notes: { marker: string; headline: string; latest: string; also: string; inLanguage: Record<Locale, string> };
+    /** The university award, between What you get and Experience (Figma 2826:1286). */
+    firstPlace: {
+      marker: string;
+      headline: string;
+      problem: string;
+      proposal: string;
+      place: string;
+      link: string;
+      photoAlt: string;
+      part: {
+        marker: string;
+        /** Phrases: a line breaks between them. */
+        headline: string[];
+        text: string;
+        /** From calm to danger: green, yellow, orange, red. */
+        levels: Record<'green' | 'yellow' | 'orange' | 'red', { name: string; when: string; who: string }>;
+        builtLabel: string;
+        built: string;
+      };
+    };
+    experience: { marker: string; headline: string; sub: string };
+    /** Card that links to the About page (Figma 2826:1116). */
+    about: { marker: string; heading: string; text: string; link: string; photosAlt: string };
   };
   work: {
     eyebrow: string;
     headline: string;
     sub: string;
-    featuredMarker: string;
     moreMarker: string;
+    /** "\n" breaks the line from 768 px up. */
     moreHeading: string;
     featuredHeading: string;
     solo: string;
     moreSub: string;
     experimentsMarker: string;
     experimentsHeading: string;
-    contactMarker: string;
     seeProject: string;
     live: string;
     code: string;
-    play: string;
     moreExperiments: string;
-    /** Experiment stats from the GitHub API (screen-reader text; the tile shows ★ and ⑂ glyphs). */
-    stars: (count: number) => string;
-    forks: (count: number) => string;
-    updated: (date: string) => string;
   };
   caseStudy: {
     allWork: string;
     scrollableTable: (title: string) => string;
     nextProjectHeading: string;
     eyebrow: string;
-    contactMarker: string;
     openProject: string;
     source: string;
     atAGlance: string;
-    myRole: string;
-    builtWith: string;
-    status: string;
-    contributors: string;
     problemMarker: string;
     requirements: string;
     constraint: string;
     featuresMarker: string;
-    underTheHood: string;
+    howBuilt: string;
     decisionsMarker: string;
-    choice: string;
     why: string;
     cost: string;
     mistakesMarker: string;
     growthMarker: string;
+    /** The rejected alternative under a decision, as a label: "Instead of: nearest neighbour or 2-opt". */
+    insteadOf: (rejected: string) => string;
   };
   notes: {
     headline: string;
     sub: string;
     eyebrow: string;
     allNotes: string;
-    writingMarker: string;
     writingHeading: string;
-    contactMarker: string;
     essay: string;
     tutorial: string;
-    writingLatest: string;
-    elsewhereLatest: string;
     allWriting: string;
     rssFeed: string;
-    latest: string;
   };
   experience: {
     carriesOver: string;
+    /** Line under a skill: how it shows in the work. */
+    inPractice: (what: string) => string;
     now: string;
     groups: Record<'work' | 'volunteering' | 'beyond-class' | 'education', string>;
   };
-  /** About page, Figma page "Proposed · About" (boards 2596:13, 2600:285), approved 2026-11-27. */
+  /** About page (Figma 2709:15 at 1440, 2712:14 at 768, 2712:314 at 390). */
   about: {
     eyebrow: string;
     headline: string;
@@ -216,6 +185,8 @@ export interface Dictionary {
     intro: string;
     portraitAlt: string;
     facts: { label: string; value: string }[];
+    /** The owner's photos and one design piece. A caption only names what it shows (owner, 2026-12-30). */
+    photos: Record<'pine' | 'parrot' | 'bionutricel' | 'town' | 'choir', { alt: string; caption: string }>;
     storyMarker: string;
     storyHeading: string;
     storyNote: string;
@@ -224,7 +195,7 @@ export interface Dictionary {
     /** The owner's own account of why he builds (2026-11-27). */
     why: { label: string; text: string }[];
     pathLabel: string;
-    path: { years: string; text: string }[];
+    path: { years: string; text: string; photo?: 'bionutricel' | 'town' }[];
     quote: string;
     workMarker: string;
     workHeading: string;
@@ -234,27 +205,15 @@ export interface Dictionary {
     educationHeading: string;
     languagesLabel: string;
     languages: { name: string; level: string }[];
-    contactMarker: string;
-  };
-  lens: {
-    lookInside: string;
-    backOutside: string;
-    escapeKey: string;
-    insideAnnouncement: string;
-    outsideAnnouncement: string;
   };
   contact: {
-    startConversation: string;
+    marker: string;
+    headline: string;
+    availability: string;
     copyEmail: string;
     linkedIn: string;
     cv: string;
-    lookingFor: string;
-    available: string;
-    basedIn: string;
     or: string;
-    lookingForValue: string;
-    availableValue: string;
-    basedInValue: string;
     composerLabel: string;
     send: string;
     copied: string;
@@ -263,36 +222,19 @@ export interface Dictionary {
   footer: {
     navigate: string;
     elsewhere: string;
-    thisSite: string;
-    /** The footer button's label flips between the two as the shortcut is turned off and on. */
-    shortcut: string;
-    shortcutOn: string;
-    /** Inside only: how to leave the lens. */
-    insideHint: string;
     builtWith: string;
-    availability: string;
-    github: string;
-    instagram: string;
-    youtube: string;
     rss: string;
     copyright: (year: number) => string;
   };
-  /** Project page v1 (Figma `2443:12`): the lighter technical page of a `tier: project` entry. */
+  /** Project page v1 (Figma `2769:619`): the lighter technical page of a `tier: project` entry. */
   projectPage: {
     eyebrow: string;
     howMarker: string;
     decisionMarker: string;
-    /** The rejected alternative under a decision, as a label: "Instead of: nearest neighbour or 2-opt". */
-    insteadOf: (rejected: string) => string;
-  };
-  project: {
-    role: string;
-    timeframe: string;
-    stack: string;
   };
   post: {
     readingTime: (minutes: number) => string;
-    inThisPost: string; published: string; updated: string; author: string; authorRole: string; write: string; keepReading: string; copy: string; copied: string; code: string; note: string;
+    inThisPost: string; showSections: (count: number) => string; hideSections: string; published: string; updated: string; keepReading: string; copy: string; copied: string; code: string; note: string;
   };
   links: {
     description: string;
@@ -307,8 +249,9 @@ export interface Dictionary {
     cvSub: string;
     elsewhere: string;
   };
+  /** The 404 page. `headline` has two lines. */
+  notFound: { title: string; description: string; eyebrow: string; headline: string; sub: string; home: string };
   common: {
-    readMore: string;
     problem: string;
     myPart: string;
     whatItDoes: string;
@@ -320,7 +263,7 @@ export interface Dictionary {
 
 export const en: Dictionary = {
   meta: {
-    ogImageAlt: 'Jahat Trinidad on a hill at sunset, beside the line "I build products people actually use."',
+    ogImageAlt: 'Jahat Trinidad in front of a curved wall of project screens, beside the line "I design products and build them, from first sketch to working code."',
     ogSignature: 'Jahat Trinidad · jahattrinidad.com',
     homeTitle: 'Jahat Trinidad · Design Engineer — Frontend and product',
     homeDescription: 'Jahat Trinidad, design engineer in Lima, Peru. I design and build web products end to end, from the first sketch to the live site. See my projects and notes.',
@@ -339,7 +282,6 @@ export const en: Dictionary = {
   nav: {
     home: 'Home',
     brand: 'Jahat Trinidad',
-    brandInside: '@trinitybytes',
     navigation: 'Main navigation',
     skipToContent: 'Skip to content',
     links: 'Links',
@@ -350,174 +292,115 @@ export const en: Dictionary = {
     contact: 'Contact',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    // Mobile menu open state: boards 2349:86 / 2349:159.
+    // Mobile menu open state: boards 2812:6152 / 2812:5980.
     elsewhere: 'Elsewhere',
     availability: 'Open to an internship, now.',
     language: 'Language',
   },
   home: {
-    // Shared across both views; board 2191:86 and approved R9.
-    workHeadline: 'Selected work',
-    notesHeadline: 'Notes on building things',
+    // Hero copy approved 2026-12-30 (openspec/changes/oxapampa-direction/proposal.md, "Hero copy").
+    hero: {
+      role: 'Design Engineer · Frontend & Product',
+      headline: ['I design products and build them,', 'from first sketch to working code.'],
+      promise: 'Nothing gets lost between design and code: it looks right, it works, and it ships sooner.',
+      cta: 'See my work',
+      projectsLabel: 'Featured projects',
+      position: (current, total) => `${current} of ${total}`,
+      show: (project) => `Show ${project}`,
+      pause: 'Pause the project wall',
+      play: 'Play the project wall',
+    },
+    work: {
+      marker: 'Selected work',
+      headline: 'Open any of them up.',
+      sub: 'The outside is what it does for people. The inside is how I built it.',
+      seeAll: (count) => `See all projects · ${count}`,
+      open: 'See technical details',
+      close: 'Hide technical details',
+      opened: (project) => `${project}, opened up`,
+      rows: { stack: 'Stack', owned: 'What I owned', decision: 'Key decision' },
+    },
+    values: {
+      marker: 'What you get',
+      headline: ['Faster launches.', 'Fewer handoffs.', 'Nothing rebuilt.'],
+      sub: 'What your team gets from one person who designs and builds. Each point is proven on a product I shipped.',
+      how: 'How I do it',
+      rows: [
+        { title: 'Ideas into working products, fast.', description: 'I take something from a rough idea to a product people can use — without waiting on a separate designer and developer.', practice: 'A working slice in the first week.', detail: 'A deployable first version early, then small tagged releases on top of it, instead of a long build nobody sees.' },
+        { title: 'A bridge between design and engineering.', description: 'I speak both languages: designs your engineers can build, and code your designers recognize as theirs.', practice: 'Small, versioned releases.', detail: 'Interface and performance work ship as small tagged versions, many in a single day, never one big drop.' },
+        { title: 'Built to grow, not to be redone.', description: 'I plan for what comes next, so new features plug into what exists instead of starting over.', practice: 'Extend the foundation, never fork it.', detail: 'New features land on the same Worker API, so the first version is never thrown away.' },
+      ],
+      proof: 'Proof',
+      gardenTitle: 'Inspiration Garden',
+      gardenDescription: 'A tool for saving the design references, tools, libraries, articles and tutorials I find on the web. Designed, built and launched by me.',
+      facts: [
+        { figure: '7 days', description: 'first commit to first release' },
+        { figure: '1 person', description: 'product, design and code' },
+        { figure: '1 week', description: 'from launch to new features' },
+      ],
+      gardenLink: 'Read how the Garden was built',
+      pause: 'Pause the background video',
+      play: 'Play the background video',
+    },
+    firstPlace: {
+      marker: 'Challenge for Change · UPC 2026',
+      headline: 'First place for a warning that comes in time',
+      problem: 'When it rains hard in the hills east of Lima, mud and rocks rush down the ravines onto the homes below. In 2024, Peru’s Ombudsman found that 20 of the 21 priority ravines had no early warning system.',
+      proposal: 'Willay, “to give notice” in Quechua, is our answer: sensors in the ravine, a siren, and a plan for what to do next. Six of us, from civil engineering and computing, designed it, built a prototype and won the first edition.',
+      place: 'UPC, Lima',
+      link: 'Read the post',
+      photoAlt: 'Diploma in Spanish from UPC, held in one hand: “Primer Puesto”, first place, Challenge for Change UPC 2026.',
+      part: {
+        marker: 'My part',
+        headline: ['Who does what', 'as the danger grows'],
+        text: 'Once a sensor detects a mudslide, people have only minutes. So the plan starts earlier, with the rain, and gives each person a task at each of four levels. Each of us led one part of Willay. Mine was this plan, and the engine that reads the rain and the sensors to set the level.',
+        levels: {
+          green: { name: 'Green · Watch', when: 'No heavy rain in the forecast', who: 'Neighbour committees check the escape routes.' },
+          yellow: { name: 'Yellow · Preparation', when: 'Heavy rain is forecast', who: 'The municipality opens the shelters. The water company gets ready.' },
+          orange: { name: 'Orange · Alert', when: 'Heavy rain on soaked ground', who: 'Neighbours leave their homes before the mud comes down. The national alert reaches their phones.' },
+          red: { name: 'Red · Response', when: 'The sensors detect the mudslide', who: 'The siren sounds in seconds, even without internet. The water company shuts its intake, to keep mud out of Lima’s water.' },
+        },
+        builtLabel: 'What else I built',
+        built: 'The escape routes, the screens for the emergency services, and a bot that warns neighbours and lets them answer “I’m safe”. It is a prototype: we tested it on a replay of the 2023 floods, with simulated data and messages.',
+      },
+    },
+    experience: {
+      marker: 'Experience',
+      headline: 'Where I’ve already shown up',
+      sub: 'Work, volunteering and what I do beyond class — and what each one left behind.',
+    },
+    notes: {
+      marker: 'Notes',
+      headline: 'Notes on building things',
+      latest: 'Latest article',
+      also: 'Also published',
+      inLanguage: { en: 'in English', es: 'in Spanish', pt: 'in Portuguese' },
+    },
     about: {
-      marker: '05 — ABOUT',
+      marker: 'About',
       heading: 'I took things apart. Now I build them.',
       text: 'Curious since I was a kid, I took apart everything to see how it worked inside. Then came graphic design, teaching, and now Software Engineering at UPC.',
       link: 'More about me',
+      photosAlt: 'Two photos that join into one: hands forming a heart around a waterfall in the forest.',
     },
-    // Markers and non-draft-copy text follow the Home boards 2191:86 and 2191:503.
-    outside: {
-      hero: {
-        name: 'Jahat',
-        eyebrow: 'DESIGN ENGINEER · FRONTEND & PRODUCT',
-        cta: 'See my work',
-        hint: 'drag the lens, or press I, to look inside',
-        marker: '01 — OUTSIDE',
-        headline:
-          'I build products people actually use — designed and built by the same person.',
-        sub: 'So nothing gets lost between design and code: it looks right, it works, and it ships sooner.',
-      },
-      values: {
-        marker: '02 — WHAT YOU GET',
-        headline: ['Faster launches.', 'Fewer handoffs.', 'Nothing rebuilt.'],
-        sub: 'What your team gets from one person who designs and builds. Each point is proven on a product I shipped.',
-        valueLabel: 'The value',
-        teamLabel: 'What it means for your team',
-        proofLabel: 'Proof · Inspiration Garden',
-        rows: [
-          { title: ['Ideas into working products, fast.'], description: 'I take something from a rough idea to a product people can use — without waiting on a separate designer and developer.' },
-          { title: ['A bridge between design', 'and engineering.'], description: 'I speak both languages: designs your engineers can build, and code your designers recognize as theirs.' },
-          { title: ['Built to grow,', 'not to be redone.'], description: 'I plan for what comes next, so new features plug into what exists instead of starting over.' },
-        ],
-        gardenTitle: 'Inspiration Garden',
-        gardenDescription: 'A tool for saving the design references, tools, libraries, articles and tutorials I find on the web. Designed, built and launched by me.',
-        facts: [
-          { figure: '7 days', description: 'first commit to first release' },
-          { figure: '1 person', description: 'product, design and code' },
-          { figure: '1 week', description: 'from launch to new features' },
-        ],
-        gardenLink: 'Read how the Garden was built',
-      },
-      work: {
-        marker: '03 — SELECTED WORK',
-        seeAll: (count) => `See all projects · ${count}`,
-      },
-      experience: {
-        marker: '04 — EXPERIENCE',
-        headline: 'Where I’ve already shown up',
-        sub: 'Work, volunteering and what I do beyond class — and what each one left behind.',
-      },
-      notes: {
-        marker: '06 — NOTES',
-      },
-      contact: {
-        marker: '07 — CONTACT',
-        headline: [
-          'Looking for someone who can design it and build it? Let’s talk.',
-        ],
-      },
-    },
-    inside: {
-      hero: {
-        name: 'Jahat',
-        eyebrow: 'DESIGN ENGINEER · FRONTEND & PRODUCT',
-        cta: 'See my work',
-        hint: 'press Esc or I to go back outside',
-        marker: '01 — INSIDE',
-        headline:
-          'The same page, taken apart — every layer, token and decision.',
-        sub: 'Press I anywhere to see how a thing is built: what it is made of, and why.',
-        subTouch: 'See how a thing is built: what it is made of, and why.',
-        notesLabel: 'Hero layer notes',
-        annotations: {
-          sky: { title: '[layer 01 · sky + far hills]', note: 'sky.png · moves slowest' },
-          hill: { title: '[layer 02 · near hill]', note: 'near-hill.png · moves fastest' },
-          name: { title: '[layer 03 · display name]', note: 'Epilogue Medium · 270 px · sits behind the hill' },
-          portrait: { title: '[layer 04 · portrait]', note: 'generated from my own reference photos' },
-        },
-      },
-      values: {
-        marker: '02 — WHAT YOU GET · HOW IT WAS BUILT',
-        headline: ['How each promise', 'was built.'],
-        sub: 'Every number below comes from the Garden’s repository: its releases and the services it runs on.',
-        valueLabel: 'The practice',
-        teamLabel: 'How I work',
-        proofLabel: 'How the proof was built · Inspiration Garden',
-        rows: [
-          { title: ['A working slice in the first week.'], description: 'A deployable first version early, then small tagged releases on top of it, instead of a long build nobody sees.' },
-          { title: ['Small, versioned releases.'], description: 'Interface and performance work ship as small tagged versions, many in a single day, never one big drop.' },
-          { title: ['Extend the foundation,', 'never fork it.'], description: 'New features land on the same Worker API, so the first version is never thrown away.' },
-        ],
-        gardenTitle: 'Inspiration Garden',
-        // Approved copy: docs/draft-copy.md, "Values proof".
-        gardenDescription: 'A pnpm monorepo: a Cloudflare Worker API and a static front end. 33 releases so far, from v0.1.0 to v1.2.1.',
-        facts: [
-          { figure: '7 days', description: 'to v0.1.0, tagged on day 7' },
-          { figure: '10 releases', description: 'tagged on Oct 29' },
-          { figure: '1 week', description: 'to tags + search, same API' },
-        ],
-        gardenLink: 'Read the Garden’s build log',
-        notesLabel: 'Values notes',
-        annotations: {
-          source: { title: '[source · git tags]', note: 'counted from the repo, not estimated' },
-        },
-      },
-      work: {
-        marker: '03 — SELECTED WORK · HOW IT’S MADE',
-        headline: 'How each one is made',
-        seeAll: (count) => `See all projects · ${count}`,
-        rowLabels: { stack: 'Stack', owned: 'What I owned', decision: 'Key decision' },
-      },
-      experience: {
-        marker: '04 — EXPERIENCE · WHAT IT TRAINED',
-        headline: 'What each job left in my toolkit',
-        sub: 'Brand work taught me systems, teaching taught me to explain, and running community channels taught me to listen to users. I use all three every time I build.',
-        carriesOver: 'What carries into how I build',
-        notesLabel: 'Experience tool notes',
-      },
-      notes: {
-        marker: '06 — NOTES · HOW A POST GETS PUBLISHED',
-        notesLabel: 'Notes pipeline notes',
-        // Facts: src/pages/rss.xml.ts, the posts collection in src/content.config.ts, listPosts in src/lib/content.ts.
-        annotations: {
-          feed: { title: '[feed · /rss.xml]', note: '@astrojs/rss · generated at build' },
-          collection: { title: '[MDX · content collection]', note: 'src/content/posts/*.mdx, glob loader' },
-          callSite: { title: '[one call site · both rows]', note: 'src/lib/content.ts · boundary-checked' },
-        },
-      },
-      contact: {
-        marker: '07 — CONTACT · HOW THE CHAT WORKS',
-        headline: ['You’ve seen how I build.', 'What should we build together?'],
-        notesLabel: 'Contact notes',
-        // Chat design: openspec/changes/portfolio-implementation/design.md §3 (scripted, no language model).
-        annotations: {
-          composer: { title: '[component · composer]', note: 'free text or a chip · scripted, no AI model' },
-        },
-      },
-    },
+    // Markers and non-draft-copy text follow the Home boards 2826:804 and 2826:1855.
   },
-  // Work board 2239:17 (hero copy is the board's approved draft).
+  // Work boards 2743:7377, 2764:409 and 2764:916, approved on 2026-12-31.
   work: {
-    eyebrow: 'WORK · PRODUCTS, TOOLS AND EXPERIMENTS',
+    eyebrow: 'Work · products, tools and experiments',
     headline: 'Things I designed and built, from the first sketch to the live site.',
-    sub: 'The featured ones come with the whole story. After them, more projects, and at the end the small experiments where I try things out.',
-    featuredMarker: '01 — FEATURED',
-    moreMarker: '02 — MORE PROJECTS',
-    moreHeading: 'More projects',
+    sub: 'The featured ones tell the whole story. After them come more projects and small experiments.',
+    moreMarker: 'More projects',
+    moreHeading: 'Smaller in scope,\nbuilt with the same care.',
     featuredHeading: 'Featured projects',
     solo: 'Solo',
-    moreSub: 'Tools, landings and games that are live. Smaller in scope, built with the same care.',
-    experimentsMarker: '03 — SMALL EXPERIMENTS',
-    experimentsHeading: 'Small experiments',
-    contactMarker: '04 — CONTACT',
+    moreSub: 'Tools, landings and games that are live.',
+    experimentsMarker: 'Small experiments',
+    experimentsHeading: 'Where I try things out.',
     seeProject: 'See the project',
     live: 'Live',
     code: 'Code',
-    play: 'Play',
     moreExperiments: 'More experiments on GitHub',
-    stars: (count) => (count === 1 ? '1 star' : `${count} stars`),
-    forks: (count) => (count === 1 ? '1 fork' : `${count} forks`),
-    updated: (date) => `updated ${date}`,
   },
   // Case study board 2298:2; project-specific prose belongs in content entries.
   caseStudy: {
@@ -525,54 +408,45 @@ export const en: Dictionary = {
     scrollableTable: (title) => `${title} — scrollable table`,
     nextProjectHeading: 'Next project',
     // The project's `kind` follows it on the hero: "CASE STUDY · PERSONAL PRODUCT".
-    eyebrow: 'CASE STUDY',
-    contactMarker: 'CONTACT',
+    eyebrow: 'Case study',
     openProject: 'Open the project',
     source: 'Source on GitHub',
-    atAGlance: 'AT A GLANCE',
-    myRole: 'My role',
-    builtWith: 'Built with',
-    status: 'Status',
-    contributors: 'Who adds to it',
-    problemMarker: '01 — THE PROBLEM',
+    atAGlance: 'At a glance',
+    problemMarker: 'The problem',
     requirements: 'Requirements',
     constraint: 'Constraint',
-    featuresMarker: '02 — WHAT IT DOES',
-    underTheHood: 'Under the hood',
-    decisionsMarker: '03 — DECISIONS',
-    choice: 'The choice',
+    featuresMarker: 'What it does',
+    howBuilt: 'How it was built',
+    decisionsMarker: 'Decisions',
     why: 'Why',
     cost: 'What it cost',
-    mistakesMarker: '04 — WHAT I GOT WRONG',
-    growthMarker: '05 — HOW IT GREW',
+    mistakesMarker: 'What I got wrong',
+    growthMarker: 'How it grew',
+    insteadOf: (rejected) => `Instead of: ${rejected}`,
   },
-  // Notes index board 2301:86; intro and sub are approved draft copy.
+  // Notes boards 2744:259, 2767:1399 and 2767:1611, approved on 2026-12-31.
   notes: {
     eyebrow: 'Notes · writing and elsewhere',
-    writingMarker: '01 — WRITING',
     writingHeading: 'Essays and tutorials',
-    contactMarker: '02 — CONTACT',
     essay: 'Essay',
     tutorial: 'Tutorial',
-    writingLatest: 'Writing · Latest',
-    elsewhereLatest: 'Elsewhere · Latest posts',
     allWriting: 'All writing',
     rssFeed: 'RSS feed',
-    latest: 'Latest',
     headline: 'What I learn while building, written down so it sticks.',
     sub: 'Essays on how I decide, and tutorials you can follow step by step.',
     allNotes: 'All notes',
   },
-  // Experience board 2191:236; the "carries over" label is the approved D14 copy.
+  // Experience board 2826:989; the "carries over" label is the approved D14 copy.
   experience: {
     carriesOver: 'What carries over to your team',
+    inPractice: (what) => `In how I build: ${what}`,
     now: 'now',
     groups: { work: 'Work', volunteering: 'Volunteering', 'beyond-class': 'Beyond class', education: 'Education' },
   },
   // About page (Figma page "Proposed · About", approved 2026-11-27).
   about: {
     eyebrow: 'About · who I am',
-    headline: 'I’m Jahat, a design engineer in\u00a0Lima, Peru.',
+    headline: 'I’m Jahat, a design engineer from\u00a0Oxapampa, now in\u00a0Lima, Peru.',
     sub: 'I design and build web products end to end, from the first sketch to the live site.',
     shortMarker: '01 — THE SHORT VERSION',
     shortHeading: 'I design products, then I build them.',
@@ -584,6 +458,13 @@ export const en: Dictionary = {
       { label: 'Designing since', value: '2019, as a graphic designer' },
       { label: 'Building with', value: 'TypeScript, Vue, React and Astro' },
     ],
+    photos: {
+      pine: { alt: 'Long green pine needles spreading out from the tip of a branch.', caption: 'Macro of a pine branch.\nI took the photos in this story.' },
+      parrot: { alt: 'A parrot with a blue head and a red patch above its beak, looking at the camera.', caption: 'A parrot, up close.' },
+      bionutricel: { alt: 'Cover of the Bionutricel brand guide, in Spanish: a drawing of a smiling farmer who holds a jar, with quinoa plants behind.', caption: 'Bionutricel’s brand guide, 2026. I still design for them.' },
+      town: { alt: 'The red and green roofs of Oxapampa, with forested mountains and low clouds behind.', caption: 'Oxapampa, from the hill.' },
+      choir: { alt: 'Jahat Trinidad singing a solo at a microphone, arms open, with the choir behind.', caption: 'A solo with the UPC Polyphonic Choir.' },
+    },
     storyMarker: '02 — HOW I GOT HERE',
     storyHeading: 'I took things apart. Now I build them.',
     storyNote: 'The roles behind this story, with dates and details, are in my experience.',
@@ -596,8 +477,8 @@ export const en: Dictionary = {
     ],
     pathLabel: 'The path so far',
     path: [
-      { years: '2019–2022', text: 'I started in graphic design. At Bionutricel I built a brand from market research up, then its social media and print materials. In 2022 I also redesigned the identity of Alto Huallaga Radio & TV.' },
-      { years: '2022–2023', text: 'At the Municipality of Oxapampa I monitored more than 30 cameras, wrote the daily incident reports and ran the security office’s social media as its community manager.' },
+      { years: '2019–2022', text: 'I started in graphic design. At Bionutricel I built a brand from market research up, then its social media and print materials. In 2022 I also redesigned the identity of Alto Huallaga Radio & TV.', photo: 'bionutricel' },
+      { years: '2022–2023', text: 'At the Municipality of Oxapampa I monitored more than 30 cameras, wrote the daily incident reports and ran the security office’s social media as its community manager.', photo: 'town' },
       { years: '2023', text: 'I taught at a secondary school in Madre de Dios. I designed a course that introduced students to web development and content creation, taught programming with VS Code and editing with Photoshop and OpenShot, and coordinated the school’s music activities.' },
       { years: '2024–now', text: 'I started Software Engineering at UPC, in Lima. Since then I design and build web products end to end. Inspiration Garden is one I made on my own: product, design and code.' },
     ],
@@ -618,68 +499,39 @@ export const en: Dictionary = {
       { name: 'English', level: 'Advanced · EF SET C2' },
       { name: 'Portuguese', level: 'Basic · A2' },
     ],
-    contactMarker: '05 — CONTACT',
   },
-  // Pointer hint: lens component 2168:10. Remaining text: implementation design §2.
-  lens: {
-    lookInside: 'Look inside',
-    backOutside: 'Back outside',
-    escapeKey: 'Esc',
-    insideAnnouncement: 'Inside view: how each part is built',
-    outsideAnnouncement: 'Outside view',
-  },
-  // Contact labels: Home board 2191:86. CTA supplied in the implementation brief.
+  // Closing 7 (Figma 2826:1181), approved 2026-12-30.
   contact: {
-    startConversation: 'Start a conversation',
+    marker: 'Contact',
+    headline: 'Looking for someone who can design it and build it? Let’s\u00a0talk.',
+    availability: 'I’m available now for an internship in frontend or product design engineering, in Lima or remote.',
     copyEmail: 'Copy my email',
     linkedIn: 'LinkedIn',
     cv: 'CV (PDF)',
-    lookingFor: 'Looking for',
-    available: 'Available',
-    basedIn: 'Based in',
     or: 'Or',
-    // Facts: owner-provided (D16). The line break follows the board.
-    lookingForValue: 'An internship in frontend\nor product design engineering',
-    availableValue: 'Now',
-    basedInValue: 'Lima, Peru\nopen to remote',
     composerLabel: 'Your message',
     send: 'Send',
     copied: 'Email copied',
   },
   // Greeting, chips and the conversation script live in chat/script.en.ts (pure, testable under node --test).
   chat: chatEn,
-  // Footer labels: Home board 2191:86; shortcut label describes the required control.
   footer: {
     navigate: 'Navigate',
     elsewhere: 'Elsewhere',
-    thisSite: 'This site',
-    shortcut: 'Turn off the I shortcut',
-    shortcutOn: 'Turn on the I shortcut',
-    insideHint: 'Press Esc or I to go back outside',
     builtWith: 'Built with Astro · source on GitHub',
-    availability: 'Open to an internship, now.\nLima, Peru · remote.',
-    github: 'GitHub',
-    instagram: 'Instagram',
-    youtube: 'YouTube',
     rss: 'RSS',
     copyright: (year) => `© ${year} Jahat Trinidad`,
   },
   projectPage: {
-    eyebrow: 'PROJECT',
-    howMarker: '01 — HOW IT WORKS',
-    decisionMarker: '02 — THE KEY DECISION',
-    insteadOf: (rejected) => `Instead of: ${rejected}`,
-  },
-  project: {
-    role: 'Role',
-    timeframe: 'Timeframe',
-    stack: 'Stack',
+    eyebrow: 'Project',
+    howMarker: 'How it works',
+    decisionMarker: 'The key decision',
   },
   post: {
     readingTime: (minutes) => `${minutes} min read`,
-    inThisPost: 'In this post', published: 'First published on dev.to', updated: 'Updated', author: 'Written by Jahat Trinidad', authorRole: 'Design engineer, frontend and product. Open to an internship, now.', write: 'Write to me', keepReading: 'Keep reading', copy: 'Copy', copied: 'Copied', code: 'Code', note: 'Note',
+    inThisPost: 'In this article', showSections: (count) => `Show ${count} ${count === 1 ? 'section' : 'sections'}`, hideSections: 'Hide sections', published: 'First published on dev.to', updated: 'Updated', keepReading: 'Keep reading', copy: 'Copy', copied: 'Copied', code: 'Code', note: 'Note',
   },
-  // Labels reused by Work and case-study cards (boards 2239:17 and 2298:2).
+  // Labels reused by Work and case-study cards.
   links: {
     description: 'I design and build products, from the first sketch to the live site.',
     availability: 'Open to an internship · Lima, Peru',
@@ -694,8 +546,15 @@ export const en: Dictionary = {
     cvSub: 'PDF · English',
     elsewhere: 'Elsewhere',
   },
+  notFound: {
+    title: 'Page not found',
+    description: 'There is no page at this address.',
+    eyebrow: 'Error 404 · page not found',
+    headline: 'We both looked.\nNothing here.',
+    sub: 'The link may be old, or have a typo. These three do work.',
+    home: 'Go to the Home',
+  },
   common: {
-    readMore: 'Read more',
     problem: 'The problem',
     myPart: 'My part',
     whatItDoes: 'What it does',

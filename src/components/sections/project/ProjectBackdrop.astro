@@ -1,0 +1,26 @@
+---
+/* The project's own photo, blurred, under its veil. Fills the positioned box around it. */
+import { Picture } from 'astro:assets';
+import type { Look } from '../work/looks';
+
+interface Props {
+  look: Look;
+  eager?: boolean;
+}
+const { look, eager = false } = Astro.props;
+---
+<div class="backdrop" aria-hidden="true" style={`--veil: ${look.veil}; --veil-amount: ${look.coverVeil * 100}%`}>
+  <Picture src={look.backdrop} formats={['avif', 'webp']} widths={[720, 1440]} sizes="100vw" alt="" loading={eager ? 'eager' : 'lazy'} />
+</div>
+<style>
+  .backdrop { position: absolute; inset: 0 0 var(--backdrop-end, 0px); z-index: -1; overflow: hidden; background: var(--veil); }
+  .backdrop :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; opacity: var(--photo, 1); }
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(color-mix(in srgb, var(--veil) 55%, transparent), color-mix(in srgb, var(--veil) 10%, transparent) 35% 62%, color-mix(in srgb, var(--veil) var(--foot, 92%), transparent)),
+      color-mix(in srgb, var(--veil) var(--veil-amount), transparent);
+  }
+</style>

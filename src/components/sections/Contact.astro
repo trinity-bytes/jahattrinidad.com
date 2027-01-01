@@ -1,132 +1,74 @@
 ---
+/*
+ * Contact: the closing scene of every page (Figma 2826:1181 at 1440, 2826:1701 at 768, 2826:2222 at 390).
+ * A cloud forest at first light, drawn by code over the real skyline of La Bella Durmiente
+ * (openspec/changes/oxapampa-direction/proposal.md, "Closing 7"). Nothing may cover that skyline.
+ *
+ * The scene hangs from the bottom of the section at the page's width, and its top is the same green as the
+ * section, so the section can grow (the open chat) with no seam. Its mist ends in the footer's ground:
+ * render the Footer right after this section, with no margin between them.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import TextLink from '../ui/TextLink.astro';
-import { getDictionary, type Locale } from '../../lib/i18n';
-import { Image } from 'astro:assets';
-import sky from '../../assets/hero/sky.png';
 import Chat from './contact/Chat.astro';
-import Annotation from '../ui/Annotation.astro';
 import { cvPath } from '../../lib/cv';
-import AnnotationList from '../ui/annotation/AnnotationList.astro';
-import type { Dictionary } from '../../lib/i18n';
+import { CONTACT_EMAIL } from '../../lib/consts';
+import { getDictionary, type Locale } from '../../lib/i18n';
+import desktop from '../../assets/closing/cloud-forest-desktop.jpg';
+import tablet from '../../assets/closing/cloud-forest-tablet.jpg';
+import mobile from '../../assets/closing/cloud-forest-mobile.jpg';
 
 interface Props {
   lang: Locale;
-  marker: string;
-  /** Phrases of the heading: a line breaks between them, and inside one only when it does not fit. */
-  headline: string[];
-  strings: Dictionary['contact'];
-  /** The Inside lens's copy: its marker and headline replace the two above, and it carries the annotation. */
-  inside: Dictionary['home']['inside']['contact'];
-  chat: Dictionary['chat'];
-  /** CONTACT_EMAIL from src/lib/consts.ts. */
-  email: string;
-  /** Left out until the profile URL is in the links collection. */
+  /** Left out when the profile is not in the links collection. */
   linkedInHref?: string;
 }
 
-const { lang, marker, headline, strings, inside, chat, email, linkedInHref } = Astro.props;
-const newTab = getDictionary(lang).common.newTab;
-const notes = [inside.annotations.composer];
-const facts = [
-  { label: strings.lookingFor, value: strings.lookingForValue },
-  { label: strings.available, value: strings.availableValue },
-  { label: strings.basedIn, value: strings.basedInValue },
-];
+const { lang, linkedInHref } = Astro.props;
+const t = getDictionary(lang);
+const strings = t.contact;
+const newTab = t.common.newTab;
+
+// Each size has its own crop, so the whole range fits on a phone. Each source states its own shape:
+// without it the browser reserves the desktop crop's height and the scene jumps when the image arrives.
+const crop = async (src: ImageMetadata, widths: number[]) =>
+  Promise.all((['avif', 'webp'] as const).map(async (format) => ({
+    type: `image/${format}`,
+    srcset: (await getImage({ src, format, widths, quality: 60 })).srcSet.attribute,
+    width: src.width,
+    height: src.height,
+  })));
+const [wide, medium, narrow] = await Promise.all([
+  crop(desktop, [1024, 1440, 1920, 2880]),
+  crop(tablet, [768, 1024, 1536]),
+  crop(mobile, [390, 780, 1170]),
+]);
+const fallback = await getImage({ src: desktop, format: 'webp', width: 1440, quality: 60 });
 ---
-{/*
-  The sky runs into the footer (D17): the footer's hill is positioned 260px above its own top, so it
-  rises over this section's bottom padding. Render the footer directly after this section, with no
-  margin between them.
-*/}
-<section id="contact" class="contact" aria-labelledby="contact-heading">
-  <Image class="sky" src={sky} alt="" widths={[768, 1440, 2000]} sizes="100vw" loading="lazy" />
-  <div class="dusk" data-show="inside" aria-hidden="true"></div>
-  <div class="sun-mask" data-show="inside" aria-hidden="true"></div>
+<section id="contact" class="contact" data-surface="dark" aria-labelledby="contact-heading">
+  <picture>
+    {wide.map((source) => <source media="(min-width: 64.0625rem)" type={source.type} srcset={source.srcset} sizes="100vw" width={source.width} height={source.height} />)}
+    {medium.map((source) => <source media="(min-width: 35rem)" type={source.type} srcset={source.srcset} sizes="100vw" width={source.width} height={source.height} />)}
+    {narrow.map((source) => <source type={source.type} srcset={source.srcset} sizes="100vw" width={source.width} height={source.height} />)}
+    <img class="scene" src={fallback.src} alt="" width={desktop.width} height={desktop.height} loading="lazy" decoding="async" />
+  </picture>
   <div class="content">
-    <p class="marker" data-show="outside" data-reveal="text">{marker}</p>
-    <p class="marker" data-show="inside" data-reveal="text">{inside.marker}</p>
-    <h2 id="contact-heading" data-reveal="text"><span data-show="outside">{headline.map((phrase, i) => (<>{i > 0 && ' '}<span class="phrase">{phrase}</span></>))}</span><span data-show="inside">{inside.headline.map((phrase, i) => (<>{i > 0 && ' '}<span class="phrase">{phrase}</span></>))}</span></h2>
-    <dl class="facts" data-reveal-children>
-      {facts.map(({ label, value }) => (
-        <div class="fact">
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-    <Chat lang={lang} strings={strings} chat={chat}>
-      <Annotation
-        slot="annotation"
-        n={1}
-        x="calc(100% + 8px)"
-        y="50%"
-        pinX="calc(100% - 8px)"
-        pinY="-8px"
-        bound={{ x: '-8px', y: '-8px', width: 'calc(100% + 16px)', height: 'calc(100% + 16px)' }}
-        {...notes[0]}
-      />
-    </Chat>
+    <p class="marker" data-reveal="text">{strings.marker}</p>
+    <h2 id="contact-heading" data-reveal="text">{strings.headline}</h2>
+    <p class="availability" data-reveal="text">{strings.availability}</p>
+    <Chat lang={lang} strings={strings} chat={t.chat} />
     <div class="fallback" data-reveal>
       <span class="or">{strings.or}</span>
-      <TextLink type="button" destination="in-page" leadingGlyph="copy" label={strings.copyEmail} data-copy-email={email} data-copied={strings.copied}>
+      <TextLink type="button" destination="in-page" leadingGlyph="copy" label={strings.copyEmail} data-copy-email={CONTACT_EMAIL} data-copied={strings.copied}>
         <span data-copy-label>{strings.copyEmail}</span>
       </TextLink>
-      <noscript><TextLink destination="in-page" href={`mailto:${email}`} label={email} /></noscript>
+      <noscript><TextLink destination="in-page" href={`mailto:${CONTACT_EMAIL}`} label={CONTACT_EMAIL} /></noscript>
       {linkedInHref && <TextLink destination="external" href={linkedInHref} label={strings.linkedIn} newTab={newTab} />}
       <TextLink destination="external" href={cvPath(lang)} label={strings.cv} newTab={newTab} />
     </div>
-    <AnnotationList class="notes" items={notes} label={inside.notesLabel} />
   </div>
 </section>
-<script>
-  /*
-   * Scroll parallax: the sky (and the Inside sun drawn over it) drifts down while the section passes, so it
-   * moves slower than the copy and reads as far away. Scrubbed from the section entering the viewport to
-   * the end of the page (the footer closes it). Reduced motion: the sky stays put.
-   * Native scroll-driven animation where supported (see the styles): the browser moves the sky with the scroll
-   * itself, and this script only measures where the section sits, when the layout changes. GSAP scrubs the same
-   * drift elsewhere.
-   */
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const contact = document.querySelector<HTMLElement>('#contact:not([data-lens-preview] *)');
-  if (contact) {
-    /** How far the sky travels each way, as a fraction of the section's height (the sky overhangs by 10%). */
-    const DRIFT = 0.08;
-    if (CSS.supports('animation-timeline: scroll()')) {
-      // The section's page top, the page's height and the drift, re-measured whenever the section or the page
-      // changes size (fonts, images, the lens). Never per scroll frame.
-      // The animation is switched on only once its range is measured: started on an undefined range, Chromium
-      // never moves its start when the range turns valid, and the sky sat at its end (2026-12-04).
-      const layout = new ResizeObserver(() => {
-        contact.style.setProperty('--contact-top', `${contact.getBoundingClientRect().top + scrollY}px`);
-        contact.style.setProperty('--page-height', `${document.documentElement.scrollHeight}px`);
-        contact.style.setProperty('--sky-drift', `${contact.offsetHeight * DRIFT}px`);
-        contact.dataset.scrollParallax = '';
-      });
-      layout.observe(contact);
-      layout.observe(document.documentElement);
-    } else gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(contact,
-        { '--sky-y': () => `${-contact.offsetHeight * DRIFT}px` },
-        {
-          '--sky-y': () => `${contact.offsetHeight * DRIFT}px`,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: contact,
-            start: 'top bottom',
-            end: () => ScrollTrigger.maxScroll(window),
-            scrub: 0.4,
-            invalidateOnRefresh: true,
-          },
-        });
-      return () => contact.style.removeProperty('--sky-y');
-    });
-  }
-</script>
 <script>
   import { copyText } from './contact/copy';
   const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
@@ -150,114 +92,35 @@ const facts = [
   }
 </script>
 <style>
-  .contact { position: relative; isolation: isolate; overflow: hidden; background: var(--color-bg); color: var(--color-heading); }
-  /* The board mirrors the shared sky so the sun sits to the right of the form. */
-  /* 20% taller than the section (10% over each edge) so the scroll parallax below never shows its edges.
-     The parallax moves the sky through `translate` (a native animation, or --sky-y from the GSAP fallback),
-     so the mirroring transform stays untouched. */
-  .sky { position: absolute; inset: -10% 0 auto; z-index: -1; width: 100%; height: 120%; object-fit: cover; transform: scaleX(-1); translate: 0 var(--sky-y, 0px); }
-  /*
-   * Inside: the sky is not mirrored and keeps its own size, so the sun lands where the board
-   * puts it (--sun-x, --sun-y), under the dusk overlay. The sun sits at 30.1% across the image
-   * and 43.94% of its width down (the same numbers the hero uses).
-   */
-  .contact {
-    container-type: inline-size;
-    /* Mobile board 2212:634. */
-    --sky-w: 2000px;
-    --sun-x: 117px;
-    --sun-y: 485px;
-    --sun-size: 166px;
-  }
-  :global([data-lens='inside']) .sky {
-    inset: auto;
-    z-index: -3;
-    width: var(--sky-w);
-    height: auto;
-    max-width: none;
-    left: calc(var(--sun-x) - var(--sky-w) * 0.301);
-    top: calc(var(--sun-y) - var(--sky-w) * 0.4394);
-    transform: none;
-  }
-  /* Outside: the copy's lower rows (hint, "Or", links) sit over the mid-tone hills. A haze of the pale sun
-     lifts the sky behind the content column only, fading out to the right so the landscape stays. */
-  .contact::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(ellipse 48% 34% at 18% 64%, color-mix(in srgb, var(--sun-soft) 82%, transparent) 0 45%, transparent 100%);
-  }
-  /* Phones: the content column is the whole width, so the haze is too. */
-  @media (max-width: 47.99rem) {
-    .contact::after { background: radial-gradient(ellipse 95% 34% at 35% 64%, color-mix(in srgb, var(--sun-soft) 82%, transparent) 0 45%, transparent 100%); }
-  }
-  :global([data-lens='inside']) .contact::after { content: none; }
-  .dusk { position: absolute; inset: 0; z-index: -2; background: var(--color-dusk); pointer-events: none; }
-  .sun-mask { position: absolute; z-index: -1; left: calc(var(--sun-x) - var(--sun-size) / 2); top: calc(var(--sun-y) - var(--sun-size) / 2); width: var(--sun-size); height: var(--sun-size); border-radius: 50%; background: var(--dusk-sun); filter: blur(calc(var(--sun-size) / 4)); pointer-events: none; translate: 0 var(--sky-y, 0px); }
-  .content > :global(.notes) { padding-inline: 0; }
-  /* The bottom padding adds a runway for the footer's hill: it rests ~90px over this section and climbs up to
-     72px more on scroll (Footer.astro), so without it the grass covers the last link (CV) on phones. */
-  .content { max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding: var(--section-pad) var(--gutter) calc(var(--section-pad) + 6rem); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2xl-b); }
-  .marker { margin: 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--color-text); }
-  h2 { margin: 0; max-width: 60rem; font: 600 var(--font-size-h1)/1.05 var(--font-display); letter-spacing: -0.02em; color: var(--color-heading); }
-  /* Phones: the question flows as one text, as the 390 boards set it. */
-  @media (max-width: 47.99rem) { .phrase:not(:only-child) { display: inline; } }
-  /* The boards fill each line; balance would split the Outside question elsewhere. */
-  h2 { text-wrap: wrap; }
-  .phrase { display: inline-block; }
-  .facts { display: grid; grid-template-columns: 1fr; width: 100%; max-width: 55rem; margin: 0; }
-  .fact { display: flex; flex-direction: column; gap: 0.375rem; padding: var(--space-md) var(--space-xl) var(--space-md) 0; border-top: 1px solid var(--color-heading); }
-  .fact:last-child { padding-bottom: 0; }
-  dt { font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text); }
-  dd { margin: 0; white-space: pre-line; font: 400 var(--font-size-body)/1.5 var(--font-sans); color: var(--color-heading); }
-  /*
-   * Chatting (set by the chat client on the first message): the card replaces the composer and the
-   * "Or" row. Mobile board 2353:103 also gives up the headline and facts; tablet 2358:302 keeps them
-   * above a full-width card; desktop 2358:226 puts them in a left column beside the card.
-   */
+  /* The bottom padding is the landscape's share of the page width: the copy always ends above the skyline. */
+  .contact { position: relative; isolation: isolate; overflow: hidden; padding: 4.5rem var(--gutter) 76%; background: var(--green-950); color: var(--color-heading); }
+  /* The mask hides the top edge of the scene when the section is taller than it. */
+  .scene { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 15%); }
+  .content { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); max-width: 65rem; margin-inline: auto; text-align: center; }
+  .marker { margin: 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--green-200); }
+  h2 { margin: 0; font: 600 var(--font-size-h2)/1.05 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+  .availability { margin: 0; max-width: 40rem; font: 400 var(--font-size-small)/1.5 var(--font-sans); text-wrap: balance; }
+  .fallback { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: var(--space-lg); row-gap: var(--space-sm); }
+  .fallback :global(.text-link) { color: var(--color-heading); font-size: var(--font-size-small); }
+  .or { display: none; font: var(--type-meta); letter-spacing: 0.02em; }
+  /* Chatting (set by the chat client on the first message): the card replaces the composer and the "Or" row;
+     on phones it takes the place of the copy too. */
   .contact[data-chatting] .fallback { display: none; }
-  /* Beside the card the column is narrow: the heading fills its lines, as the chat-open board does. */
-  .contact[data-chatting] .phrase { display: inline; }
-  .contact[data-chatting] h2, .contact[data-chatting] .facts { display: none; }
-  .fallback { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xl); }
-  .or { font: var(--type-meta); letter-spacing: 0.02em; color: var(--color-text); }
+  @media (max-width: 47.99rem) {
+    .contact[data-chatting] h2, .contact[data-chatting] .availability { display: none; }
+  }
+  @media (min-width: 35rem) { .contact { padding-bottom: 44%; } }
   @media (min-width: 48rem) {
-    /* Tablet board 2213:634. */
-    .contact { --sky-w: 1600px; --sun-x: 230px; --sun-y: 478px; --sun-size: 73.5px; }
-    .fallback { flex-direction: row; flex-wrap: wrap; align-items: center; }
-    .fact { padding-bottom: 0; }
-    .facts { grid-template-columns: 20rem 11.5rem 1fr; max-width: none; }
-    .contact[data-chatting] h2 { display: block; }
-    .contact[data-chatting] .facts { display: grid; }
+    .contact { padding-block: 5.375rem 40.5%; }
+    .content { gap: var(--space-2xl-b); }
+    h2 { font-size: 2.75rem; }
+    .availability { font-size: 1.125rem; }
+    .fallback { column-gap: var(--space-xl); }
+    .fallback :global(.text-link) { font-size: 1.125rem; }
+    .or { display: inline; }
   }
   @media (min-width: 64.0625rem) {
-    /* Desktop board 2191:840: the sky is centred and grows with the page past 1440. */
-    .contact { --sky-w: max(1782px, 123.75cqw); --sun-x: calc(50cqw - 355px); --sun-y: 602px; --sun-size: 64px; }
-    .facts { grid-template-columns: repeat(3, 1fr); max-width: 55rem; }
-  }
-  @media (min-width: 80rem) {
-    /* Desktop chat: the card (620 x 640) sits in the right column from the marker line. */
-    .contact[data-chatting] .content { position: relative; min-height: calc(40rem + 2 * var(--section-pad)); }
-    .contact[data-chatting] .content > :global(.chat) { position: absolute; top: var(--section-pad); right: var(--gutter); width: 38.75rem; }
-    .contact[data-chatting] h2 { max-width: min(36.25rem, calc(100% - 41rem)); }
-    .contact[data-chatting] .facts { grid-template-columns: 1fr; max-width: 36.25rem; }
-    .contact[data-chatting] .fact { padding-bottom: var(--space-md); }
-  }
-
-  /* Native scroll parallax (see the script): on the root scroller, from the section's top entering the viewport
-     to the end of the page. Both ends are lengths: Chromium misreads a range that mixes a length with `100%`
-     (the animation sat at its end). Longhands: the minifier folds a timeline into the `animation` shorthand,
-     which browsers reject. */
-  @keyframes contact-sky-drift { from { translate: 0 calc(var(--sky-drift) * -1); } to { translate: 0 var(--sky-drift); } }
-  @media (prefers-reduced-motion: no-preference) {
-    .contact[data-scroll-parallax] :is(.sky, .sun-mask) {
-      animation-name: contact-sky-drift;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root block);
-      animation-range: calc(var(--contact-top) - 100vh) calc(var(--page-height) - 100vh);
-    }
+    .contact { padding-block: 7rem 42.2%; }
+    h2 { font-size: var(--font-size-h1); }
   }
 </style>

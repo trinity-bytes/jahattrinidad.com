@@ -14,8 +14,8 @@ demoUrl: 'https://queens.jahattrinidad.com/'
 demoIsApp: true
 demoLabel: Jogar
 repoUrl: 'https://github.com/trinity-bytes/queens-game'
-insideStack: "Next.js e React com um Worker da Cloudflare e D1."
-insideDecision: "O jogo roda no navegador; o Worker valida os envios ao ranking e recalcula as pontuações."
+stackSummary: "Next.js e React com um Worker da Cloudflare e D1."
+keyDecision: "O jogo roda no navegador; o Worker valida os envios ao ranking e recalcula as pontuações."
 page:
   headline: "Uma rainha em cada linha, coluna e cor."
   sub: "Um quebra-cabeça de navegador feito como presente, com tabuleiros gerados e ranking."
@@ -41,7 +41,7 @@ decisions:
   - choice: "Fechar a escrita direta e recalcular cada pontuação no servidor"
     rejected: "Deixar o navegador escrever na tabela do ranking com sua chave pública"
     because: "Com a segurança em nível de linha desativada, qualquer pessoa com essa chave podia reescrever ou apagar todas as pontuações."
-    cost: "A validação acrescenta regras no servidor e não torna um cliente anônimo totalmente confiável."
+    cost: "A validação acrescenta regras no servidor e não garante que os dados de um jogador anônimo sejam confiáveis."
   - choice: "Pontuar cada tabuleiro pela dificuldade"
     rejected: "Manter a pontuação anterior, que premiava a velocidade"
     because: "Resolver às pressas e sem erros um tabuleiro trivial valia cerca de 16 vezes mais que resolver com calma um brutal, então compensava gerar outro até sair um fácil."

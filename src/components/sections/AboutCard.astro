@@ -1,0 +1,59 @@
+---
+/*
+ * The Home's way into the About page (Figma 2826:1116 at 1440, 2826:1636 at 768, 2826:2155 at 390): a card in the
+ * forest green beside two photos by the owner that join into one.
+ */
+import { Image } from 'astro:assets';
+import TextLink from '../ui/TextLink.astro';
+import type { Dictionary } from '../../lib/i18n';
+import left from '../../assets/about/heart-left.jpg';
+import right from '../../assets/about/heart-right.jpg';
+
+interface Props {
+  strings: Dictionary['home']['about'];
+  href: string;
+}
+const { strings, href } = Astro.props;
+const sizes = '(min-width: 75rem) 360px, 46vw';
+---
+<section id="about" class="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="card" data-surface="dark" data-reveal>
+      <div class="copy">
+        <p class="marker">{strings.marker}</p>
+        <h2 id="about-heading">{strings.heading}</h2>
+        <p>{strings.text}</p>
+        <TextLink class="more" href={href} label={strings.link} />
+      </div>
+      <div class="photos" role="img" aria-label={strings.photosAlt}>
+        {[left, right].map((half) => <Image src={half} alt="" widths={[240, 360, 540, 720]} sizes={sizes} loading="lazy" />)}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .about { padding-bottom: var(--section-pad); background: var(--color-bg); }
+  .card { overflow: hidden; border-radius: var(--radius-2xl); background: var(--green-900); color: var(--color-text); }
+  .copy { display: grid; justify-items: start; align-content: center; gap: var(--space-lg); padding: 2rem 1.5rem 2.5rem; }
+  h2, p { margin: 0; }
+  .marker { font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--green-200); }
+  h2 { font: 600 2rem/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--color-heading); }
+  .copy :global(.more) { color: var(--green-200); }
+  .copy :global(.more .text-link-label) { text-decoration-color: var(--green-300); }
+  /* The gap is part of the picture: two photos, one heart. */
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+  .photos :global(img) { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+  @media (min-width: 48rem) {
+    .copy { padding: 2.5rem 2rem; }
+    h2 { font-size: 1.875rem; }
+    .photos :global(img) { height: 23.125rem; aspect-ratio: auto; }
+  }
+  @media (min-width: 75rem) {
+    .card { display: grid; grid-template-columns: minmax(0, 584fr) minmax(0, 728fr); }
+    .copy { padding: 3.5rem 4rem 3.5rem 3.5rem; }
+    h2 { font-size: 3rem; }
+    .photos { gap: 0.5rem; }
+    .photos :global(img) { height: 100%; min-height: 28.125rem; }
+  }
+</style>

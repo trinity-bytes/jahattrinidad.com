@@ -1,0 +1,177 @@
+---
+/*
+ * A project that opens in place: closed it says what it does for people, open it says how it was built
+ * (Figma 2826:896 closed, 2826:862 open). Both sides are in the HTML and `data-open` picks one.
+ * Accent, veil and backdrop come from looks.ts.
+ */
+import { Image, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Dictionary } from '../../../lib/i18n';
+import Button from '../../ui/Button.astro';
+import TextLink from '../../ui/TextLink.astro';
+import { projectLooks } from './looks';
+
+export interface WorkCardProject {
+  slug: string;
+  data: CollectionEntry<'projects'>['data'];
+  href: string;
+  /** The mono line above the title, e.g. "University SaaS · Team of 5 · 2026". */
+  meta?: string;
+}
+interface Props {
+  project: WorkCardProject;
+  strings: Dictionary['home']['work'];
+  labels: Pick<Dictionary['common'], 'problem' | 'whatItDoes'> & Pick<Dictionary['work'], 'seeProject'>;
+  open?: boolean;
+  eager?: boolean;
+}
+const { project: { slug, data, href, meta }, strings, labels, open = false, eager = false } = Astro.props;
+
+const look = projectLooks.find((project) => project.slug === slug);
+if (!look || !data.coverImage) throw new Error(`The Work card of "${slug}" needs a cover and an entry in work/looks.ts`);
+const backdrop = await getImage({ src: look.backdrop, format: 'webp', width: 640, quality: 70 });
+
+const cover = data.coverImage;
+// Opened, a cover keeps its own shape; only one taller than the board's 440 x 269 is cropped to it.
+const coverRatio = Math.max(440 / 269, cover.width / cover.height).toFixed(3);
+
+const outside = [
+  { label: labels.problem, value: data.problem },
+  { label: labels.whatItDoes, value: data.whatItDoes },
+].filter(({ value }) => value);
+const inside = [
+  { label: strings.rows.stack, value: data.stackSummary ?? data.stack.join(', ') },
+  { label: strings.rows.owned, value: data.myPart },
+  { label: strings.rows.decision, value: data.keyDecision },
+].filter(({ value }) => value);
+const insideId = `work-${slug}-inside`;
+---
+<article
+  class="card"
+  data-work-card
+  data-open={open ? '' : undefined}
+  style={`--accent: ${look.accent}; --veil: ${look.veil}; --edge: ${look.cardVeil * 100}%; --cover-ratio: ${coverRatio}; --morph: work-${slug};`}
+>
+  <img class="backdrop" src={backdrop.src} alt="" width="640" height="400" loading="lazy" />
+  <div class="cover">
+    <Image
+      src={cover}
+      alt={data.coverImageAlt ?? ''}
+      widths={[360, 480, 700, 960, 1290]}
+      sizes="(min-width: 64.0625rem) 644px, (min-width: 48rem) 480px, 92vw"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </div>
+  <div class="outside">
+    {meta && <p class="meta">{meta}</p>}
+    <h3>{data.title}</h3>
+    <p class="description">{data.description}</p>
+    <dl>
+      {outside.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  </div>
+  <div class="inside" id={insideId}>
+    <h3 tabindex="-1" data-work-heading>{strings.opened(data.title)}</h3>
+    <dl>
+      {inside.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+    <TextLink href={href} label={labels.seeProject} />
+  </div>
+  <div class="action">
+    <Button class="toggle" type="button" label={strings.open} data-work-toggle aria-expanded={open ? 'true' : 'false'} aria-controls={insideId}>
+      <span class="when-closed">{strings.open}</span><span class="when-open">{strings.close}</span><span class="visually-hidden">: {data.title}</span>
+    </Button>
+    {/* Without JavaScript nothing opens, so the closed card links to its page instead. */}
+    <div class="fallback"><TextLink href={href} label={labels.seeProject} /></div>
+  </div>
+</article>
+<style>
+  .card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background: var(--color-card);
+    color: var(--color-text);
+  }
+  h3, p, dl, dd { margin: 0; }
+  h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; color: var(--color-heading); }
+  .card :global(.toggle) { --button-hover: color-mix(in srgb, var(--accent) 82%, var(--white)); background: var(--accent); color: var(--green-950); }
+
+  /* Closed: what it does for people. */
+  .backdrop, .inside, .when-open, .fallback { display: none; }
+  .cover { border-bottom: 0.75rem solid var(--accent); }
+  .cover :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
+  .outside { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl) var(--space-lg) 0; }
+  .outside h3 { font-size: 1.75rem; line-height: 1.15; }
+  .meta, .outside dt { font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  .outside dl { display: grid; gap: var(--space-md); }
+  .outside dl > div { display: grid; gap: 0.375rem; padding-top: var(--space-md); border-top: 1px solid color-mix(in srgb, var(--green-900) 18%, transparent); }
+  .outside dd { font-size: var(--font-size-small); }
+  .action { margin-top: auto; padding: 1.75rem var(--space-lg) var(--space-xl); }
+
+  /* Open: how it was built, over the project's photo. The scheme flips every semantic color inside. */
+  .card[data-open] { color-scheme: dark; gap: var(--space-xl); padding: 2rem var(--space-lg) var(--space-xl); background: var(--veil); }
+  .card[data-open] .backdrop { position: absolute; inset: -1.25rem; z-index: -2; display: block; width: calc(100% + 2.5rem); height: calc(100% + 2.5rem); max-width: none; object-fit: cover; filter: blur(3.5px); }
+  .card[data-open]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Below desktop the text sits under the cover, so the veil closes downwards. */
+    background: linear-gradient(color-mix(in srgb, var(--veil) var(--edge), transparent), color-mix(in srgb, var(--veil) 88%, transparent) 17rem, color-mix(in srgb, var(--veil) 96%, transparent) 26rem);
+  }
+  .card[data-open] :is(.outside, .when-closed) { display: none; }
+  .card[data-open] .when-open { display: inline; }
+  .card[data-open] .cover { width: 93.5%; margin: 0.8rem auto; border: 0; rotate: -4deg; }
+  .card[data-open] .cover :global(img) { aspect-ratio: var(--cover-ratio); border-radius: var(--radius-lg); }
+  .card[data-open] .inside { display: block; }
+  .inside h3 { font-size: 2rem; line-height: 1.1; outline-offset: 0.25rem; }
+  .inside dl { display: grid; gap: var(--space-md); margin: var(--space-md) 0 calc(var(--space-md) + 0.625rem); }
+  .inside dl > div { display: grid; gap: 0.375rem; padding-top: var(--space-lg); border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+  .inside dt { font: 500 0.75rem/2 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+  .inside dd { font-size: min(var(--font-size-body), 1.0625rem); }
+  .inside :global(.text-link-label) { text-decoration-color: var(--accent); }
+  .card[data-open] .action { margin: 0; padding: 0; }
+
+  @media (min-width: 48rem) {
+    .outside { padding: var(--space-xl) var(--space-xl) 0; }
+    .outside h3 { font-size: 2.125rem; }
+    .action { padding: 1.75rem var(--space-xl) var(--space-xl); }
+    .card[data-open] { padding: 2.75rem 2.25rem 2.25rem; }
+    .card[data-open] .cover { width: 78%; margin-block: 1.1rem; }
+    .card[data-open]::before { background: linear-gradient(color-mix(in srgb, var(--veil) var(--edge), transparent), color-mix(in srgb, var(--veil) 88%, transparent) 26rem, color-mix(in srgb, var(--veil) 96%, transparent) 36rem); }
+    .inside h3 { font-size: 2.5rem; }
+    .inside dl { gap: var(--space-lg); margin-block: var(--space-lg) calc(var(--space-lg) + 0.625rem); }
+    .inside dl > div { grid-template-columns: 8.75rem minmax(0, 1fr); gap: var(--space-xl); }
+  }
+  @media (min-width: 64.0625rem) {
+    .outside { padding: 2.25rem 2.25rem 0; }
+    .action { padding: 1.75rem 2.25rem var(--space-2xl); }
+    .card[data-open] { display: grid; grid-template: auto 1fr / minmax(0, 464fr) minmax(0, 704fr); gap: var(--space-xl) var(--space-3xl); min-height: 35rem; padding: var(--space-3xl); }
+    .card[data-open] .cover { width: 95%; margin: 1.75rem 0 0; rotate: -5deg; }
+    .card[data-open]::before { background: linear-gradient(90deg, color-mix(in srgb, var(--veil) var(--edge), transparent), color-mix(in srgb, var(--veil) calc(50% + var(--edge) / 2), transparent) 34%, color-mix(in srgb, var(--veil) 93%, transparent) 46%, color-mix(in srgb, var(--veil) 96%, transparent)); }
+    .card[data-open] .inside { grid-area: 1 / 2 / span 2; }
+    .card[data-open] .action { align-self: end; }
+  }
+
+  @media (scripting: none) {
+    .card :global(.toggle) { display: none; }
+    .card:not([data-open]) .fallback { display: block; }
+  }
+
+  /* The card grows and its cover lifts like a lid. Names exist only while a card moves (work-cards.ts), so
+     page-to-page transitions never see them. The nav needs its own to stay above the cards. */
+  :global(:root[data-work-morph]) { overflow-anchor: none; }
+  :global(:root[data-work-morph] .site-nav) { view-transition-name: site-nav; }
+  :global(:root[data-work-morph]) .card { view-transition-name: var(--morph); view-transition-class: work-card; }
+  :global(::view-transition-group(.work-card)) { overflow: clip; border-radius: var(--radius-2xl); animation-duration: 480ms; animation-timing-function: var(--ease-in-out); }
+  /* Snapshots fill the box without stretching, and the old text leaves before the new one is readable. */
+  :global(::view-transition-old(.work-card)),
+  :global(::view-transition-new(.work-card)) { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  :global(::view-transition-old(.work-card)) { animation-duration: 160ms; }
+  :global(::view-transition-new(.work-card)) { animation-duration: 240ms; }
+</style>

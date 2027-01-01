@@ -6,6 +6,7 @@ lang: en
 translationKey: inspiration-garden
 tier: case-study
 publishDate: 2026-11-16
+updatedDate: 2026-12-31
 featured: true
 homeFeatured: false
 kind: Personal product
@@ -14,6 +15,7 @@ coverImage: './inspiration-garden/cover.png'
 coverImageAlt: 'Inspiration Garden library showing a collection of visual references'
 problem: 'References end up spread across bookmarks, screenshots and chats, and AI agents have nowhere shared to look.'
 myPart: 'All of it, on my own: product, design and code.'
+keyDecision: 'The site and its data live at one address. My login is a cookie the browser sends on its own, and that breaks with the API on another address.'
 whatItDoes: 'One library where people and AI agents save, tag and find references through the same API.'
 stack: ['Cloudflare Workers', Hono, D1, R2, React, three.js, Zod]
 demoUrl: 'https://inspo.jahattrinidad.com'
@@ -69,7 +71,7 @@ caseStudy:
           POST /api/categories   4 roots, 9 leaves
 
         Done: 75 → 64 tags, 190 items sorted into Web Design, AI, Learning and Dev Resources.
-      note: 'Reconstructed from the 15 Nov cleanup session [Owner: confirm wording]'
+      note: 'Reconstructed from the 15 Nov cleanup session'
   proof:
     title: 33 releases
     text: 'Each one runs lint, typecheck, tests, D1 migrations, deploy and a health check on its own. Shipping small is cheap when the checks are automatic.'
@@ -86,22 +88,18 @@ caseStudy:
 decisions:
   - choice: The site and its data live at one address
     rejected: 'Separate API address on its own origin, with CORS'
-    subtitle: 'one origin · API + app on one Worker'
     because: 'My login is a cookie the browser sends on its own. With the API on another address that breaks: CORS becomes mandatory and the CSRF guard loses its same-origin check.'
     cost: 'One deploy unit: the interface and the API always ship together.'
   - choice: 'AI assistants are trusted helpers, not guests'
     rejected: 'A review inbox or moderation queue for agent writes'
-    subtitle: 'agents write directly · no review inbox'
     because: 'Agents use the same API as the app, with read or read + write tokens I can revoke one by one.'
     cost: 'Trust over moderation. Revision history, soft delete and a recorded source soften it, but on day 53 one bad patch still cleared 58 items’ tags.'
   - choice: One shape for every kind of item
     rejected: 'One table per item kind'
-    subtitle: hybrid data model
     because: 'Core columns for what every item shares and a JSON field for what each kind needs, so a new kind does not need a new table.'
     cost: 'D1 cannot enforce the JSON, so shared Zod schemas validate it in the client and in the API.'
   - choice: 'Thumbnails, never originals'
     rejected: 'Serving original files to cards'
-    subtitle: thumbnails at the edge
     because: 'Cards were downloading full originals: 265 MB per session on a phone. Cloudflare Images makes WebP thumbnails once per width, and media fell to about 1.2 MB.'
     cost: 'A dependency on Cloudflare Images. If a thumbnail cannot be made, the card falls back to the original and retries later.'
 ---

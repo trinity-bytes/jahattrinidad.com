@@ -1,0 +1,50 @@
+---
+/*
+ * Selected work on the Home (Figma 2826:857 at 1440, 2826:1375 at 768, 2826:1894 at 390). One card is open at a
+ * time: it takes the whole row and the other two share the next one, so the grid never leaves a gap. The page
+ * arrives with the first card open, as on the boards. The grid itself is work/WorkCards.astro.
+ */
+import TextLink from '../ui/TextLink.astro';
+import WorkCards from './work/WorkCards.astro';
+import type { WorkCardProject } from './work/WorkCard.astro';
+import type { Dictionary } from '../../lib/i18n';
+
+interface Props {
+  strings: Dictionary['home']['work'];
+  labels: Pick<Dictionary['common'], 'problem' | 'whatItDoes'> & Pick<Dictionary['work'], 'seeProject'>;
+  projects: WorkCardProject[];
+  /** Number of projects behind the "see all" link. */
+  count: number;
+  allProjectsHref: string;
+}
+const { strings, labels, projects, count, allProjectsHref } = Astro.props;
+---
+<section id="work" class="work" aria-labelledby="work-heading">
+  <div class="container">
+    <header>
+      <div>
+        <p class="marker" data-reveal="text">{strings.marker}</p>
+        <h2 id="work-heading" data-reveal="text">{strings.headline}</h2>
+        <p class="sub" data-reveal="text">{strings.sub}</p>
+      </div>
+      <TextLink class="all" href={allProjectsHref} label={strings.seeAll(count)} data-reveal />
+    </header>
+    <WorkCards strings={strings} labels={labels} projects={projects} openFirst />
+  </div>
+</section>
+<style>
+  /* 72 / 86 / 104px at 390 / 768 / 1440. */
+  .work { padding-block: clamp(4.5rem, 4.09rem + 2.7vw, 6.5rem); background: var(--color-bg); }
+
+  header { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xl); margin-bottom: var(--space-xl); }
+  .marker { margin: 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  h2 { margin: var(--space-xs) 0 0; font: 600 2.5rem/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--color-heading); }
+  .sub { margin: var(--space-xs) 0 0; color: var(--green-900); }
+
+  @media (min-width: 48rem) {
+    h2 { font-size: 3rem; }
+  }
+  @media (min-width: 64.0625rem) {
+    header { flex-direction: row; align-items: flex-end; justify-content: space-between; margin-bottom: var(--space-2xl); }
+  }
+</style>

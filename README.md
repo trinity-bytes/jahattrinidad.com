@@ -2,7 +2,7 @@
 
 # Jahat Trinidad
 
-I build products people actually use — designed and built by the same person.
+I design products and build them, from first sketch to working code.
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -14,27 +14,29 @@ I build products people actually use — designed and built by the same person.
 
 </div>
 
-![The home page lens switching from Outside to Inside and back](docs/readme/lens.webp)
+![The home page: a moving wall of finished projects behind the portrait](docs/readme/home.webp)
 
 ## What's inside
 
-- **Two perspectives.** The lens switches between a welcoming Outside and a technical Inside, complete with annotated hero layers. Drag to preview on desktop, or press **I** to switch.
+- **A wall of finished work.** The home page opens with a WebGL wall of real projects that changes its color with each one. The page is complete without WebGL, and a pause button is always there.
+- **Details in place.** Every featured project opens where it is to show its stack, what I owned and the key decision. One page serves both a recruiter and an engineer.
+- **A real place.** The photos are mine, taken in the cloud forest of Oxapampa, Peru. The forest stays; each project borrows its accent from a flower.
 - **Three languages.** English, Spanish, and Brazilian Portuguese have localized routes and human translations. A first-visit redirect finds an available counterpart; `translate="no"` helps prevent browser translation from replacing the intended language.
 - **A conversational contact form.** A scripted chat guides visitors through the details before they send a message.
-- **Stories with substance.** Case studies combine the problem, decisions, and technical details in one view.
+- **Stories with substance.** Case studies cover the problem, how it works, and what each decision cost.
 - **Made to be shared.** Notes and case studies get generated Open Graph images; the site also publishes an [RSS feed](https://jahattrinidad.com/rss.xml) and sitemap.
-- **Motion with an exit.** Page transitions, section glow transitions, and scroll reveals add movement while respecting reduced-motion preferences.
+- **Motion with an exit.** Page transitions and scroll reveals add movement while respecting reduced-motion preferences; the wall and the background recording start paused for those visitors.
 - **A CV in each locale.** The site links to an English, Spanish, or Portuguese PDF for the selected language.
 
-| Outside | Inside | Mobile |
+| Work | Project page | Mobile |
 | --- | --- | --- |
-| ![The light Outside lens](docs/readme/outside.webp) | ![The dark Inside lens](docs/readme/inside.webp) | ![The home page on mobile](docs/readme/mobile.webp) |
+| ![The Work page, with a flower over its title](docs/readme/work.webp) | ![The Viora project page, in its own color](docs/readme/project.webp) | ![The home page on mobile](docs/readme/mobile.webp) |
 
-![The Inspiration Garden case study](docs/readme/case-study.webp)
+![The Notes page, with a dandelion over its title](docs/readme/notes.webp)
 
 ## By the numbers
 
-**25 pages built** · **3 locales** · **50 tests** · **8 runtime dependencies**  
+**54 pages built** · **3 locales** · **126 tests** · **8 runtime dependencies**  
 Measured from the local production build, Node test run, and `package.json`.
 
 ## Run locally
@@ -52,7 +54,7 @@ Open the local URL printed by Astro. Before submitting a change, run:
 npm run check
 ```
 
-This runs the architecture boundary checker, Node tests, Astro's diagnostics, and a production build. `npm run build` builds separately; `npm run preview` serves that build locally. The static output is written to `dist/`. The Cloudflare configuration in `wrangler.jsonc` serves that directory as static assets, without an Astro adapter or Worker script.
+This runs the architecture boundary checker, Node tests, Astro's diagnostics, a production build, and a check of every link in the built pages. `npm run build` builds separately; `npm run preview` serves that build locally. The static output is written to `dist/`. The Cloudflare configuration in `wrangler.jsonc` serves that directory as static assets, without an Astro adapter or Worker script.
 
 ## How it fits together
 
@@ -74,8 +76,9 @@ flowchart LR
       stmt  import { getCollection } from 'astro:content'
       fix   call the exported functions from src/lib/content.ts instead of importing astro:content directly
   ```
-- **Three locales.** English routes are unprefixed; Spanish and Brazilian Portuguese use `/es/` and `/pt/`. UI dictionaries are typed, and translated project entries are linked by `translationKey`. A first-visit redirect prefers an explicit language choice, then browser languages, and only redirects when a counterpart exists. Notes currently remain in English.
-- **Motion with an exit.** GSAP drives scroll reveals and transitions, with Lenis for smooth scrolling. Motion components respect reduced-motion preferences. The lens itself controls the semantic colors through `color-scheme` and CSS `light-dark()` tokens.
+- **Three locales.** English routes are unprefixed; Spanish and Brazilian Portuguese use `/es/` and `/pt/`. UI dictionaries are typed, and translated project entries are linked by `translationKey`. A first-visit redirect prefers an explicit language choice, then browser languages, and only redirects when a counterpart exists. Notes are translated one by one; the ones without a translation are listed in English.
+- **Motion with an exit.** GSAP drives scroll reveals and transitions, with Lenis for smooth scrolling. The hero wall is a small WebGL2 renderer of its own, with its math covered by tests.
+- **Color by surface.** Semantic tokens use CSS `light-dark()`. The page is light, and a dark surface sets `data-surface="dark"`, so every color inside it resolves on its own.
 - **Content and presentation.** Astro content collections validate MDX and JSON at build time. Shared page views are used by thin locale routes; interactive pieces use browser-side scripts rather than a UI framework.
 
 ## Project map
@@ -89,7 +92,7 @@ src/
   lib/              Content access, translations, paths, and site logic
   pages/            Shared views and locale routes
   styles/           Tokens and global styles
-scripts/            Architecture boundary checker
+scripts/            Boundary and link checkers, IndexNow
 openspec/           Design and implementation decisions
 wrangler.jsonc      Cloudflare static assets configuration
 ```
@@ -100,4 +103,4 @@ Read [CLAUDE.md](CLAUDE.md) for the project's detailed conventions. In particula
 
 ## Design notes
 
-The visual direction was developed in Figma before implementation. The [visual design proposal](openspec/changes/portfolio-visual-design/proposal.md) and [design record](openspec/changes/portfolio-visual-design/design.md) document the Outside/Inside model, palette, typography, and decisions; the [implementation proposal](openspec/changes/portfolio-implementation/proposal.md) connects those decisions to the code.
+The design is drawn and approved in Figma before it reaches the code. The [Oxapampa direction](openspec/changes/oxapampa-direction/proposal.md) records the current decisions, with the alternatives that were rejected; the [earlier design record](openspec/changes/portfolio-visual-design/proposal.md) keeps what it replaced, and the [implementation proposal](openspec/changes/portfolio-implementation/proposal.md) connects those decisions to the code.

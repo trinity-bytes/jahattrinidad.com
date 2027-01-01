@@ -1,0 +1,45 @@
+---
+/* The sections of an article: a list that follows the reading from 1025 px up, and a closed fold below. */
+interface Props {
+  title: string;
+  show: string;
+  hide: string;
+  sections: { slug: string; text: string }[];
+}
+const { title, show, hide, sections } = Astro.props;
+---
+<nav class="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">{title}</h2>
+  <ul>{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+</nav>
+<details class="fold">
+  <summary>
+    <span class="title">{title}</span>
+    <span class="action"><span class="show">{show}</span><span class="hide">{hide}</span></span>
+  </summary>
+  <ul>{sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+</details>
+<style>
+  h2, .title { margin: 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { display: block; padding-block: 0.375rem; font: 400 1rem/1.375 var(--font-sans); color: var(--color-text-muted); text-decoration: none; text-underline-offset: 0.2em; }
+  a[aria-current='location'] { font-weight: 500; color: var(--color-heading); }
+  a:active { text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { a:hover { text-decoration: underline; } }
+
+  .contents { display: none; }
+  .contents ul { margin-top: 0.375rem; }
+
+  .fold { border-block: 1px solid var(--color-heading); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-lg); font: 400 1rem/1.625 var(--font-sans); color: var(--color-heading); list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .action { flex: none; text-decoration: underline 1px var(--color-text-muted); text-underline-offset: 0.2em; }
+  .fold:not([open]) .hide, .fold[open] .show { display: none; }
+  .fold ul { padding-bottom: var(--space-md); }
+  .fold a { padding-block: 0.6875rem; }
+
+  @media (min-width: 64.0625rem) {
+    .contents { display: block; position: sticky; top: 6rem; }
+    .fold { display: none; }
+  }
+</style>

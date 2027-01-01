@@ -1,0 +1,43 @@
+---
+/*
+ * Notes on the Home (Figma 2826:1133 at 1440, 2826:1653 at 768, 2826:2172 at 390): the latest article as a card, then
+ * one list with the other articles and the posts published on other sites, newest first.
+ */
+import PublishedList from './notes/PublishedList.astro';
+import TextLink from '../ui/TextLink.astro';
+import type { ComponentProps } from 'astro/types';
+import type { Dictionary, Locale } from '../../lib/i18n';
+
+type ListProps = ComponentProps<typeof PublishedList>;
+interface Props {
+  lang: Locale;
+  strings: Dictionary['home']['notes'];
+  labels: ListProps['labels'] & Pick<Dictionary['notes'], 'allWriting'>;
+  /** From listPublished(). */
+  published: ListProps['published'];
+  allWritingHref: string;
+}
+const { lang, strings, labels, published, allWritingHref } = Astro.props;
+---
+<section id="notes" class="notes" aria-labelledby="notes-heading">
+  <div class="container">
+    <header>
+      <div>
+        <p class="marker" data-reveal="text">{strings.marker}</p>
+        <h2 id="notes-heading" data-reveal="text">{strings.headline}</h2>
+      </div>
+      <TextLink href={allWritingHref} label={labels.allWriting} data-reveal />
+    </header>
+    <PublishedList lang={lang} strings={strings} labels={labels} published={published} />
+  </div>
+</section>
+<style>
+  .notes { padding-bottom: var(--section-pad); background: var(--color-bg); }
+  header { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xl); margin-bottom: var(--space-2xl); }
+  .marker { margin: 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  h2 { margin: var(--space-sm) 0 0; font: 600 2.5rem/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--color-heading); }
+  @media (min-width: 48rem) {
+    header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    h2 { font-size: 3rem; }
+  }
+</style>

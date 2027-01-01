@@ -3,8 +3,8 @@ import Button from '../../ui/Button.astro';
 import Icon from '../../ui/Icon.astro';
 import { getDictionary, type Locale } from '../../../lib/i18n';
 /*
- * The Contact composer and the conversation it grows into (task 7.3, boards 2353:103 to 2354:320,
- * tablet 2358:302, desktop 2358:226). One element: idle it is the composer with its suggestions;
+ * The Contact composer and the conversation it grows into (task 7.3,
+ * component ChatCard 2519:1180). One element: idle it is the composer with its suggestions;
  * on the first message or chip the client (chat-client.ts) sets `data-open` and it becomes the card.
  * Every message, summary and button the script produces is cloned from the <template>s below so the
  * scoped styles reach it; the conversation logic itself lives in src/lib/chat/engine.ts.
@@ -67,7 +67,6 @@ const work = collectionPath('projects', lang);
         <button type="submit" class="send" aria-label={strings.send} disabled>
           <Icon name="send" sizing="control" />
         </button>
-        <slot name="annotation" />
       </div>
       {/* Honeypot: people never see or fill it; bots that tick it are dropped by Web3Forms. */}
       <input type="checkbox" name="botcheck" data-botcheck class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -120,9 +119,9 @@ const work = collectionPath('projects', lang);
   initChat();
 </script>
 <style>
-  /* Idle: the composer of Contact section 2516:702 (Composer 2515:570). Open: ChatCard 2519:1180,
+  /* Idle: the composer of the closing scene (2826:1181). Open: ChatCard 2519:1180,
      one 16px inset, Label/Meta for every label, 44px controls. */
-  .chat { display: flex; flex-direction: column; width: 100%; color: var(--color-heading); }
+  .chat { display: flex; flex-direction: column; width: 100%; max-width: 38.75rem; color: var(--color-heading); }
   .head, .pinned, .log { display: none; }
   .area { display: flex; flex-direction: column; gap: var(--space-sm); }
   .field { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); height: 4rem; padding: 0 var(--space-xs) 0 1.75rem; border: 1px solid var(--color-heading); border-radius: var(--radius-full); background: var(--color-card); }
@@ -135,14 +134,15 @@ const work = collectionPath('projects', lang);
   .send :global(svg) { translate: -1px 1px; }
   .send:not(:disabled):active { background: var(--color-accent-hover); scale: 0.97; }
   .trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-  .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+  .chips :global(.control-button) { border-color: var(--color-chip-border); color: var(--color-chip-text); }
   .chips:empty { display: none; }
   .note { margin: 0; font: var(--type-meta); letter-spacing: 0.02em; color: var(--color-text); }
   /* Without JavaScript the controls stay disabled: keep them reading as the finished design. */
   input:disabled, button:disabled { opacity: 1; cursor: default; }
 
   /* Open: the conversation card. */
-  .chat[data-open] { max-width: none; height: 44.6875rem; overflow: hidden; border: 1px solid var(--color-heading); border-radius: 28px; background: var(--color-card); }
+  .chat[data-open] { height: 44.6875rem; overflow: hidden; border: 1px solid var(--color-heading); border-radius: 28px; text-align: start; background: var(--color-card); }
   .chat[data-open] .head, .chat[data-open] .pinned { display: flex; flex: none; }
   .chat[data-open] .log { display: flex; }
   .head { align-items: center; gap: var(--space-sm); padding: var(--space-md); border-bottom: 1px solid var(--color-border); }
@@ -152,10 +152,6 @@ const work = collectionPath('projects', lang);
   .status, .label, .key { margin: 0; font: var(--type-meta); letter-spacing: var(--type-meta-tracking); text-transform: uppercase; color: var(--color-text-muted); }
   .status { display: flex; align-items: center; gap: 6px; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-signal); }
-  /* Inside: the composer's annotation describes the idle composer. In the conversation it would run off
-     the screen, so it leaves with its numbered list (which closes the Contact section, outside the card). */
-  .chat[data-open] :global(.annotation),
-  :global(#contact[data-chatting] .annotation-list) { display: none; }
   .pinned { flex-direction: column; gap: var(--space-2xs); padding: var(--space-md); border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
   .first, .value { margin: 0; overflow-wrap: anywhere; font: 400 var(--font-size-small)/1.5 var(--font-sans); color: var(--color-heading); }
   .log { flex: 1; min-height: 0; flex-direction: column; gap: var(--space-sm); padding: var(--space-md); overflow-y: auto; overscroll-behavior: contain; }
@@ -187,7 +183,7 @@ const work = collectionPath('projects', lang);
   .row:last-child { border-bottom: 0; }
   .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .pencil { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--color-heading); cursor: pointer; transition: background-color var(--dur-press) var(--ease-out), scale var(--dur-press) var(--ease-out); }
-  /* color-current differs from the card in both lenses (HI-06). */
+  /* color-current always differs from the card. */
   .pencil:active { background: var(--color-current); scale: 0.97; }
   @media (hover: hover) and (pointer: fine) {
     .pencil:hover { background: var(--color-current); }
@@ -212,9 +208,6 @@ const work = collectionPath('projects', lang);
 
   @media (min-width: 48rem) {
     .chat[data-open] { height: 40rem; }
-  }
-  @media (min-width: 64.0625rem) {
-    .chat { max-width: 38.75rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .msg, .block, .next, .actions { animation: rise 240ms ease-out; }

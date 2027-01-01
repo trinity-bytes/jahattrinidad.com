@@ -1,0 +1,63 @@
+---
+/*
+ * Top of an article (Figma 2769:1602 at 1440, 2769:1763 at 768, 2769:1920 at 390): the dandelion of the Notes
+ * cover, blurred, behind the title; the article's own cover beside it, or hanging over the edge below 1025 px.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BackLink from '../../ui/BackLink.astro';
+import KeepHyphenated from '../../ui/KeepHyphenated.astro';
+import backdrop from '../../../assets/covers/dandelion-blurred.jpg';
+
+interface Props {
+  back: { href: string; label: string };
+  title: string;
+  description: string;
+  cover?: ImageMetadata;
+}
+const { back, title, description, cover } = Astro.props;
+---
+<section class:list={['top', { 'has-cover': cover }]} data-hero data-surface="dark" aria-labelledby="article-title">
+  <Picture src={backdrop} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[720, 1440]} sizes="100vw" alt="" loading="eager" class="backdrop" />
+  <div class="layout">
+    <BackLink class="back" href={back.href} label={back.label} />
+    <div class="text">
+      <p class="marker"><slot /></p>
+      <h1 id="article-title"><KeepHyphenated text={title} /></h1>
+      <p class="description">{description}</p>
+    </div>
+    {cover && <Picture src={cover} formats={['avif', 'webp']} widths={[360, 640, 960, 1280]} sizes="(min-width: 64.0625rem) 616px, 92vw" alt="" loading="eager" fetchpriority="high" class="cover" />}
+  </div>
+</section>
+<style>
+  .top { --hang: 0px; position: relative; isolation: isolate; container-type: inline-size; color: var(--color-text); }
+  .backdrop { position: absolute; inset: 0 0 auto; z-index: -1; display: block; width: 100%; height: calc(100% - var(--hang)); object-fit: cover; background: var(--green-950); }
+  .layout { display: grid; justify-items: start; max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding: 5.5rem var(--gutter) var(--space-3xl); }
+  .marker { margin: 1.5rem 0 0.875rem; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--green-200); }
+  h1 { max-width: 43rem; margin: 0; font: 600 2.125rem/1.09 var(--font-display); letter-spacing: -0.02em; color: var(--color-heading); }
+  .description { max-width: 37.5rem; margin: 1.125rem 0 0; font: 400 1rem/1.5 var(--font-sans); }
+  .cover { display: block; width: 100%; height: auto; margin-top: 1.75rem; aspect-ratio: 350 / 231; border-radius: 0.875rem; object-fit: cover; }
+  /* The image itself is the grid item. */
+  .layout > :global(picture) { display: contents; }
+  .layout > :global(picture > source) { display: none; }
+  /* The last 40% of the cover hangs over the page. */
+  .has-cover .backdrop { --hang: calc((100cqw - 2 * var(--gutter)) * 0.264); }
+  .has-cover .layout { padding-bottom: 0; }
+
+  @media (min-width: 48rem) {
+    .layout { padding-top: 6.25rem; padding-bottom: var(--space-4xl); }
+    h1 { font-size: 2.875rem; }
+    .description { font-size: 1.125rem; }
+    .cover { margin-top: 2.25rem; aspect-ratio: 688 / 385; border-radius: 1.25rem; }
+    .has-cover .backdrop { --hang: calc((100cqw - 2 * var(--gutter)) * 0.224); }
+  }
+  @media (min-width: 64.0625rem) {
+    .layout { grid-template: auto 1fr / minmax(0, 1fr); padding-top: 7rem; }
+    .has-cover .layout { grid-template-columns: minmax(0, 600fr) minmax(0, 616fr); column-gap: 6rem; padding-bottom: 3.125rem; }
+    .has-cover .backdrop { --hang: 0px; }
+    .text { align-self: center; }
+    .has-cover .text { margin-bottom: 1.5rem; }
+    h1 { max-width: 56rem; font-size: 3.25rem; line-height: 1.08; }
+    .cover { grid-area: 1 / 2 / span 2; margin-top: 1.5rem; aspect-ratio: 616 / 440; }
+  }
+</style>
