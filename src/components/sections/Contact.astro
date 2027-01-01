@@ -94,7 +94,7 @@ const fallback = await getImage({ src: desktop, format: 'webp', width: 1440, qua
 <style>
   /* The bottom padding is the landscape's share of the page width: the copy always ends above the skyline. */
   .contact { position: relative; isolation: isolate; overflow: hidden; padding: 4.5rem var(--gutter) 76%; background: var(--green-950); color: var(--color-heading); }
-  /* The mask hides the edge of the grain when the section is taller than the scene. */
+  /* The mask hides the top edge of the scene when the section is taller than it. */
   .scene { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 15%); }
   .content { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); max-width: 65rem; margin-inline: auto; text-align: center; }
   .marker { margin: 0; font: var(--type-marker); letter-spacing: var(--type-marker-tracking); text-transform: uppercase; color: var(--green-200); }
