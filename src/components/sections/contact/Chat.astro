@@ -3,8 +3,8 @@ import Button from '../../ui/Button.astro';
 import Icon from '../../ui/Icon.astro';
 import { getDictionary, type Locale } from '../../../lib/i18n';
 /*
- * The Contact composer and the conversation it grows into (task 7.3, boards 2353:103 to 2354:320,
- * tablet 2358:302, desktop 2358:226). One element: idle it is the composer with its suggestions;
+ * The Contact composer and the conversation it grows into (task 7.3,
+ * component ChatCard 2519:1180). One element: idle it is the composer with its suggestions;
  * on the first message or chip the client (chat-client.ts) sets `data-open` and it becomes the card.
  * Every message, summary and button the script produces is cloned from the <template>s below so the
  * scoped styles reach it; the conversation logic itself lives in src/lib/chat/engine.ts.
@@ -119,7 +119,7 @@ const work = collectionPath('projects', lang);
   initChat();
 </script>
 <style>
-  /* Idle: the composer of the closing scene (2685:310). Open: ChatCard 2519:1180,
+  /* Idle: the composer of the closing scene (2826:1181). Open: ChatCard 2519:1180,
      one 16px inset, Label/Meta for every label, 44px controls. */
   .chat { display: flex; flex-direction: column; width: 100%; max-width: 38.75rem; color: var(--color-heading); }
   .head, .pinned, .log { display: none; }

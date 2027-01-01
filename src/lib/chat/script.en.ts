@@ -22,7 +22,7 @@ export const chatEn: ChatCopy = {
   composerPlaceholder,
   composerPlaceholderShort: 'What are you building?',
   suggestionsLabel: 'Suggestions',
-  // Card chrome: boards 2353:103 to 2354:320 (visual-design task 7.11).
+  // Card chrome: component ChatCard 2519:1180 (visual-design task 7.11).
   ui: {
     author: 'Jahat Trinidad',
     status: 'Open to an internship',

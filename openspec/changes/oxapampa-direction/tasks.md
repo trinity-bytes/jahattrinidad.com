@@ -2,7 +2,7 @@
 
 > Resume point (updated 2026-12-30), on the Figma page "Pages · Oxapampa" (called "Proposal · Oxapampa" until 2026-12-31):
 >
-> 1. **The design of Home and About is approved in the three sizes.** Home: `2658:222` (1440), `2700:310` (768), `2694:331` (390). About: `2709:15` (1440), `2712:14` (768), `2712:314` (390). Superseded boards are on the page "Archive · Oxapampa (superseded)".
+> 1. **The design of Home and About is approved in the three sizes.** Home: `2826:804` (1440), `2826:1335` (768), `2826:1855` (390). About: `2709:15` (1440), `2712:14` (768), `2712:314` (390). Superseded boards were deleted from the file on 2026-12-31.
 > 2. **Start here:** the implementation plan is `odd/tasks/oxapampa-redesign.md`, on the branch `feat/oxapampa-redesign`. The owner decided on 2026-12-30 that everything ships together, once Work, the project pages and Notes also have the new design (4.4).
 > 3. Not a blocker: the new hero portrait (3.1). It replaces the current one when the owner has it.
 >

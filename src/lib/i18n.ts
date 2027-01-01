@@ -45,7 +45,7 @@ export interface Dictionary {
     contact: string;
     openMenu: string;
     closeMenu: string;
-    /** Mobile menu sheet (board 2349:86). */
+    /** Mobile menu sheet (board 2812:6152). */
     elsewhere: string;
     availability: string;
     /** Accessible name of the EN / ES / PT switch. */
@@ -64,7 +64,7 @@ export interface Dictionary {
       pause: string;
       play: string;
     };
-    /** Selected work: cards that open in place (Figma 2658:249). */
+    /** Selected work: cards that open in place (Figma 2826:857). */
     work: {
       marker: string;
       headline: string;
@@ -76,7 +76,7 @@ export interface Dictionary {
       opened: (project: string) => string;
       rows: { stack: string; owned: string; decision: string };
     };
-    /** What you get, over the recording of the Garden (Figma 2658:320). */
+    /** What you get, over the recording of the Garden (Figma 2826:928). */
     values: {
       marker: string;
       /** Phrases: a line breaks between them. */
@@ -93,7 +93,7 @@ export interface Dictionary {
       pause: string;
       play: string;
     };
-    /** Notes: articles of this site and posts on other sites (Figma 2723:15). */
+    /** Notes: articles of this site and posts on other sites (Figma 2826:1133). */
     notes: { marker: string; headline: string; latest: string; also: string; inLanguage: Record<Locale, string> };
     /** The university award, between What you get and Experience (Figma 2826:1286). */
     firstPlace: {
@@ -116,7 +116,7 @@ export interface Dictionary {
       };
     };
     experience: { marker: string; headline: string; sub: string };
-    /** Card that links to the About page (Figma 2658:505). */
+    /** Card that links to the About page (Figma 2826:1116). */
     about: { marker: string; heading: string; text: string; link: string; photosAlt: string };
   };
   work: {
@@ -175,7 +175,7 @@ export interface Dictionary {
     now: string;
     groups: Record<'work' | 'volunteering' | 'beyond-class' | 'education', string>;
   };
-  /** About page, Figma page "Proposed · About" (boards 2596:13, 2600:285), approved 2026-11-27. */
+  /** About page (Figma 2709:15 at 1440, 2712:14 at 768, 2712:314 at 390). */
   about: {
     eyebrow: string;
     headline: string;
@@ -226,7 +226,7 @@ export interface Dictionary {
     rss: string;
     copyright: (year: number) => string;
   };
-  /** Project page v1 (Figma `2443:12`): the lighter technical page of a `tier: project` entry. */
+  /** Project page v1 (Figma `2769:619`): the lighter technical page of a `tier: project` entry. */
   projectPage: {
     eyebrow: string;
     howMarker: string;
@@ -290,7 +290,7 @@ export const en: Dictionary = {
     contact: 'Contact',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    // Mobile menu open state: boards 2349:86 / 2349:159.
+    // Mobile menu open state: boards 2812:6152 / 2812:5980.
     elsewhere: 'Elsewhere',
     availability: 'Open to an internship, now.',
     language: 'Language',
@@ -381,7 +381,7 @@ export const en: Dictionary = {
       link: 'More about me',
       photosAlt: 'Two photos that join into one: hands forming a heart around a waterfall in the forest.',
     },
-    // Markers and non-draft-copy text follow the Home boards 2191:86 and 2191:503.
+    // Markers and non-draft-copy text follow the Home boards 2826:804 and 2826:1855.
   },
   // Work boards 2743:7377, 2764:409 and 2764:916, approved on 2026-12-31.
   work: {
@@ -434,7 +434,7 @@ export const en: Dictionary = {
     sub: 'Essays on how I decide, and tutorials you can follow step by step.',
     allNotes: 'All notes',
   },
-  // Experience board 2191:236; the "carries over" label is the approved D14 copy.
+  // Experience board 2826:989; the "carries over" label is the approved D14 copy.
   experience: {
     carriesOver: 'What carries over to your team',
     inPractice: (what) => `In how I build: ${what}`,
@@ -498,7 +498,7 @@ export const en: Dictionary = {
       { name: 'Portuguese', level: 'Basic · A2' },
     ],
   },
-  // Closing 7 (Figma 2685:310), approved 2026-12-30.
+  // Closing 7 (Figma 2826:1181), approved 2026-12-30.
   contact: {
     marker: 'Contact',
     headline: 'Looking for someone who can design it and build it? Let’s\u00a0talk.',
@@ -529,7 +529,7 @@ export const en: Dictionary = {
     readingTime: (minutes) => `${minutes} min read`,
     inThisPost: 'In this article', showSections: (count) => `Show ${count} ${count === 1 ? 'section' : 'sections'}`, hideSections: 'Hide sections', published: 'First published on dev.to', updated: 'Updated', keepReading: 'Keep reading', copy: 'Copy', copied: 'Copied', code: 'Code', note: 'Note',
   },
-  // Labels reused by Work and case-study cards (boards 2239:17 and 2298:2).
+  // Labels reused by Work and case-study cards.
   links: {
     description: 'I design and build products, from the first sketch to the live site.',
     availability: 'Open to an internship · Lima, Peru',

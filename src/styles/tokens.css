@@ -141,17 +141,17 @@
     --post-card-pad-y: var(--space-xl);
 
     --font-size-label: 0.75rem;
-    /* Home 2210:86 / 2211:86 / 2191:86: 16 / 17 / 18px. */
+    /* At 390, 768 and 1440: 16 / 17 / 18px. */
     --font-size-body: clamp(1rem, 0.93551587rem + 0.26455026vw, 1.0625rem);
-    /* Home 2210:86 / 2211:86 / 2191:86: 26 / 30 / 34px. */
+    /* At 390, 768 and 1440: 26 / 30 / 34px. */
     --font-size-heading-sm: clamp(1.625rem, 1.36706349rem + 1.05820106vw, 1.875rem);
-    /* Home 2210:86 / 2211:86 / 2191:86: 32 / 40 / 44px. */
+    /* At 390, 768 and 1440: 32 / 40 / 44px. */
     --font-size-heading-md: clamp(2rem, 1.48412698rem + 2.11640212vw, 2.5rem);
-    /* Home 2210:86 / 2211:86 / 2191:86: 34 / 40 / 48px. */
+    /* At 390, 768 and 1440: 34 / 40 / 48px. */
     --font-size-heading-section: clamp(2.125rem, 1.73809524rem + 1.58730159vw, 2.5rem);
-    /* Home 2210:86 / 2211:86 / 2191:86: 34 / 48 / 60px. */
+    /* At 390, 768 and 1440: 34 / 48 / 60px. */
     --font-size-heading-lg: clamp(2.125rem, 1.22222222rem + 3.70370370vw, 3rem);
-    /* Home 2210:86 / 2211:86 / 2191:86: 130 / 210 / 300px. */
+    /* At 390, 768 and 1440: 130 / 210 / 300px. */
     --font-size-display: clamp(8.125rem, 2.96626984rem + 21.16402116vw, 13.125rem);
     /* Type ramp steps: mobile here, tablet and desktop in the media queries below. */
     --font-size-h1: 2.5rem;
@@ -198,17 +198,17 @@
       --font-size-h5: 1.375rem;
       --post-card-pad-x: var(--space-2xl);
       --post-card-pad-y: var(--space-2xl-b);
-      /* Home 2210:86 / 2211:86 / 2191:86: 16 / 17 / 18px. */
+      /* At 390, 768 and 1440: 16 / 17 / 18px. */
       --font-size-body: clamp(1.0625rem, 0.99107143rem + 0.14880952vw, 1.125rem);
-      /* Home 2210:86 / 2211:86 / 2191:86: 26 / 30 / 34px. */
+      /* At 390, 768 and 1440: 26 / 30 / 34px. */
       --font-size-heading-sm: clamp(1.875rem, 1.58928571rem + 0.59523810vw, 2.125rem);
-      /* Home 2210:86 / 2211:86 / 2191:86: 32 / 40 / 44px. */
+      /* At 390, 768 and 1440: 32 / 40 / 44px. */
       --font-size-heading-md: clamp(2.5rem, 2.21428571rem + 0.59523810vw, 2.75rem);
-      /* Home 2210:86 / 2211:86 / 2191:86: 34 / 40 / 48px. */
+      /* At 390, 768 and 1440: 34 / 40 / 48px. */
       --font-size-heading-section: clamp(2.5rem, 1.92857143rem + 1.19047619vw, 3rem);
-      /* Home 2210:86 / 2211:86 / 2191:86: 34 / 48 / 60px. */
+      /* At 390, 768 and 1440: 34 / 48 / 60px. */
       --font-size-heading-lg: clamp(3rem, 2.14285714rem + 1.78571429vw, 3.75rem);
-      /* Home 2210:86 / 2211:86 / 2191:86: 130 / 210 / 300px. */
+      /* At 390, 768 and 1440: 130 / 210 / 300px. */
       --font-size-display: clamp(13.125rem, 6.69642857rem + 13.39285714vw, 18.75rem);
     }
   }

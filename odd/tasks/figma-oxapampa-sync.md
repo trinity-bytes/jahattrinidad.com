@@ -14,6 +14,8 @@ Check: screenshots of the nodes against the captures of the built site, `figma/b
 - **S7 — Modes.** A new board or component frame sets the Color collection to "Oxapampa light" (`2730:0`), and its dark surfaces to "Oxapampa dark" (`2730:1`); otherwise it turns cream. Set the Breakpoint mode of its width.
 - **S8 — Photos (O4).** The owner's photos are sharp only up to about 700 px wide; larger, only blurred, darkened and with grain. No generated images.
 - **S9 — English.** Everything written in the file is in English, in sentence case, without the words "proposed" or "proposal" on what is approved.
+- **S10 — Same as the build.** Contact shows `src/assets/closing/cloud-forest-{desktop,tablet,mobile}.jpg` and Brand shows `public/favicon.svg`, as of commit `9c9fe57`.
+- **S11 — Clean file.** "deja le figma limpio de todo lo viejo". It replaces S4 for what is old. A named version is saved first, nothing current may depend on what is deleted, and originals that exist only in the file are not deleted without the owner's word.
 
 ## Tasks
 
@@ -23,6 +25,8 @@ Check: screenshots of the nodes against the captures of the built site, `figma/b
 - [x] T4 — Boards of Work and the project pages. Route: delegated, independent unit
 - [x] T5 — Boards of Notes, the article, Links and the covers. Route: delegated, independent unit
 - [x] T6 — Seam check over the whole file, records and `CLAUDE.md` with the new page names. Route: parent
+- [x] T7 — The redrawn cloud forest on every Contact (three widths) and the new favicon on Brand (S10). Route: Codex in Herdr, asked for by the owner (L11)
+- [x] T8 — Remove what is old from the file (S11). Route: inventory by Codex in Herdr, read-only; deletion after the parent checks the list
 
 ### T2 in detail
 
@@ -80,3 +84,9 @@ When a board is correct, its name is `<Page> · <width> · approved 2026-12-31`,
 - 2026-12-31: drawn as `2822:17` ("Proposed · Share card · Home and pages"), below the current card `2779:833`, which did not change. Same order as GitHub: Inspiration Garden, Tranqui, Mink'a. The headline went from 72 to 62 px to clear the wall. When the owner approves it: export to `public/og/default.jpg`, update `ogImageAlt` in the three languages ("a project screen" becomes several) and the node id in `src/lib/og.ts`, and mark `2779:833` as previous.
 - **L10 (2026-12-31), owner:** "si", approving the new share card.
 - 2026-12-31: `2822:17` is the current card of Home and pages, in the first place of the section; `2779:833` is kept below it as "Previous". Exported to `public/og/default.jpg`, with new `ogImageAlt` in the three languages. This is the only source change of this list.
+- **L11 (2026-12-31), owner:** "va. termina de actualizar el figma. apoyate de subagenes codex con herdr para qu te faciliten las cosas. deja le figma limpio de todo lo viejo"
+- 2026-12-31, T7 done (Codex, Herdr agent `figma-update`): the redrawn cloud forest in 32 places at the three widths, 0 uses of the old images left; the favicon master `2377:178` drawn again as vectors on mist. File version before the first write: `2439295361158837621`. Then the current content left the color modes Outside and Inside; the "More about me" link came out white and was corrected to the code's green (0 pixels of difference).
+- **L12 (2026-12-31), owner:** "si, borralas", to deleting the old pages and pieces, after knowing that 70 images were used only there.
+- 2026-12-31, T8 done: six pages (the four "Before Oxapampa", the archive and the empty divider), seven pieces of Brand, the retired components, the three Home boards without the first place block, 2 styles, 14 variables and the two old color modes. Recovery version: `2439342575755034277`. The 70 images are copied, with their hashes checked, in `design/figma-archive-2026-12-31/` (local only). Kept against the first inventory: the favicon, and the open chat, which is live; its components are now dark and say what the code says.
+- 2026-12-31, checked by a second Codex that did not take part in the deletion: nothing outside the approved list is gone, 0 instances without their component, no missing image or font, no overlapping sections. It found old layer names and wrong chat texts, both corrected after. Closing version: `2439264463181844182`, "Oxapampa · clean file · 2026-12-31". The code comments that cited deleted nodes point to the current ones.
+- Not checked: how the file looks in the owner's own Figma (S6). Three glass fills of the nav (`2789:3444`, `2789:3472`, `2789:3487`) are literal white at 82%, because binding the variable loses the opacity.

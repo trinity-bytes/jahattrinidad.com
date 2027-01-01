@@ -7,7 +7,7 @@ import type { Locale, TranslationLink } from './content';
 import { BCP47, OWNER_NAME } from './consts.ts';
 
 /**
- * The site-wide social preview (visual-design 8.2, Figma `2374:231`). Pages
+ * The site-wide social preview (visual-design 8.2, Figma `2822:17`). Pages
  * without their own image share it; its alt text lives in the Dictionary.
  */
 /** Per-page cards (`src/pages/og/`) share this size. */

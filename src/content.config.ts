@@ -129,7 +129,7 @@ const projects = defineCollection({
       message: '`page` is only rendered for `tier: project` entries',
       path: ['page'],
     })
-    // The project page's decision table shows one or two rows (Figma `2443:12`); the build rejects a third.
+    // The project page's decision table shows one or two rows (Figma `2769:619`); the build rejects a third.
     .refine((data) => !data.page || data.decisions.length <= 2, {
       message: 'a project page shows at most 2 decisions',
       path: ['decisions'],

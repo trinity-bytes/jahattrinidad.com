@@ -163,12 +163,12 @@ The earlier visual design is recorded in
 - `assets.md` — hero image files and the prompts that generated them.
 - `tasks.md` — what is done and what is next.
 
-The `Before Oxapampa · …` pages in Figma (Home, Work & projects, Notes &
-links, About; older records call them `Proposed · …`) are the design Oxapampa
-replaced: history, not a source for code. The boards
-before them (v3.5, Archive, `As built · …`) were deleted on 2026-11-27 and
-survive only in the file's version history, so node ids under `design.md` §6,
-in the audit reports and in the archived openspec records may point at nodes
+The file holds only the current design, in three pages: Brand, Design system and
+"Pages · Oxapampa". Everything Oxapampa replaced (the `Before Oxapampa · …`
+pages, older records call them `Proposed · …`, and the archive) was deleted on
+2026-12-31 by the owner's decision, like the boards before them on 2026-11-27.
+It survives only in the file's version history, so node ids under `design.md`
+§6, in the audit reports and in older openspec records may point at nodes
 that no longer exist. Read the **design audit**
 (`openspec/changes/design-audit/`, start with `proposal.md`) before any
 audit, UI review or Figma sync.
@@ -189,10 +189,12 @@ change that no approved board shows is proposed in the Figma file
 (`gq6glEp9QrPOnEyYG9dldh`) first, beside the current board, never over it,
 and waits for the owner's approval before any CSS or component code.
 
-**`design/` is ignored by git on purpose.** The hero images live in the
-Figma file; the local copies are the owner's working files and a fresh
-clone does not have them. Do not assume they exist and do not commit
-them; `assets.md` says what they are and how to regenerate them.
+**`design/` is ignored by git on purpose.** It holds the owner's working
+files, among them the scripts that draw the cloud forest of Contact
+(`design/illustrations/cloud-forest/`) and the images that were only in the
+deleted Figma pages (`design/figma-archive-2026-12-31/`). A fresh clone does
+not have them. Do not assume they exist and do not commit them; `assets.md`
+says what the hero images of the previous design were.
 
 ## Link arrows say where a link goes
 
