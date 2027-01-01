@@ -38,5 +38,13 @@
     "icon": "brand-x",
     "order": 5,
     "enabled": true
+  },
+  {
+    "id": "facebook",
+    "label": "Facebook",
+    "url": "https://www.facebook.com/trinitybytes",
+    "icon": "brand-facebook",
+    "order": 6,
+    "enabled": true
   }
 ]
