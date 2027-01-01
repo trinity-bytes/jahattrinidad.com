@@ -82,9 +82,10 @@ const contact = targets.contact;
   if (nav) {
     const sentinel = document.querySelector<HTMLElement>('[data-nav-sentinel]');
     if ('IntersectionObserver' in window) {
+      // Start floating before smooth scrolling settles on the last pixel.
       if (sentinel) new IntersectionObserver(([entry]) => {
         nav.dataset.state = entry.intersectionRatio === 1 ? 'top' : 'scrolled';
-      }, { threshold: 1 }).observe(sentinel);
+      }, { rootMargin: '16px 0px 0px', threshold: 1 }).observe(sentinel);
     }
     const button = nav.querySelector<HTMLButtonElement>('.menu-toggle');
     const menu = nav.querySelector<HTMLElement>('#mobile-navigation');
@@ -225,14 +226,15 @@ const contact = targets.contact;
 </script>
 <style>
   .nav-sentinel { height: 1px; margin-bottom: -1px; pointer-events: none; }
-  .site-nav { position: sticky; top: 0; z-index: 50; color: var(--color-heading); }
+  .site-nav { --nav-fade: var(--dur-ui) ease; position: sticky; top: 0; z-index: 50; color: var(--color-heading); }
+  .site-nav, .lang-switch, .lang-switch [aria-current] { transition: color var(--nav-fade); }
+  .nav-inner :global(.contact) { color: inherit; }
   /* Neutral white over a dark photo (decision O6): only the scheme changes, never an accent. */
   .site-nav[data-over='dark'][data-state='top']:not([data-menu='open']) { color-scheme: dark; }
   :global(body:has([data-hero], #hero)) .site-nav { margin-bottom: -69px; }
-  .site-nav::before { content: ''; position: absolute; inset: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-border); opacity: 1; transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1); pointer-events: none; }
-  /* Back to floating (the top of the page) is slower and softer than docking, so the bar is there as soon
-     as content scrolls under it. */
-  .site-nav[data-state='top']::before { opacity: 0; transition: opacity 480ms cubic-bezier(0.25, 1, 0.5, 1); }
+  /* Fade the same light glass in both directions, independently of the foreground scheme. */
+  .site-nav::before { content: ''; position: absolute; inset: 0; color-scheme: light; background: var(--color-bg); border-bottom: 1px solid var(--color-border); opacity: 1; transition: opacity var(--nav-fade); pointer-events: none; }
+  .site-nav[data-state='top']::before { opacity: 0; }
   @supports (backdrop-filter: blur(20px)) {
     .site-nav::before { background: light-dark(color-mix(in srgb, var(--color-bg) 82%, transparent), color-mix(in srgb, var(--color-bg) 78%, transparent)); backdrop-filter: blur(20px); }
   }
@@ -268,14 +270,14 @@ const contact = targets.contact;
     transform: translate(var(--x, 0px), -50%);
     opacity: 0;
     pointer-events: none;
-    transition: transform 260ms var(--ease-out), width 260ms var(--ease-out), opacity var(--dur-ui) ease;
+    transition: transform 260ms var(--ease-out), width 260ms var(--ease-out), opacity var(--dur-ui) ease, background-color var(--nav-fade);
   }
   .pill[data-visible='true'] { opacity: 1; }
   .pill[data-jump] { transition: opacity 200ms ease; }
   @media (prefers-reduced-motion: reduce) { .pill { transition: opacity 120ms ease; } }
   /* IconButton 2517:816: the menu toggle and the menu's profile links. */
   .menu-toggle { display: none; flex: none; width: 44px; height: 44px; aspect-ratio: 1; padding: 0; align-items: center; justify-content: center; border: 1px solid var(--color-control-border); border-radius: 50%; color: inherit; background: transparent; cursor: pointer; }
-  .menu-toggle, .profiles a { transition: background-color var(--dur-press) var(--ease-out), scale var(--dur-press) var(--ease-out); }
+  .menu-toggle, .profiles a { transition: background-color var(--dur-press) var(--ease-out), scale var(--dur-press) var(--ease-out), border-color var(--nav-fade); }
   .menu-toggle:active, .profiles a:active { background: var(--color-current); scale: 0.97; }
   @media (hover: hover) and (pointer: fine) { .menu-toggle:hover, .profiles a:hover { background: var(--color-current); } }
   @media (prefers-reduced-motion: reduce) { .menu-toggle, .profiles a { transition: none; } .menu-toggle:active, .profiles a:active { scale: none; } }
@@ -316,7 +318,7 @@ const contact = targets.contact;
     .sheet { animation: menu-fade 200ms cubic-bezier(0.23, 1, 0.32, 1); }
     .site-nav[data-menu] [aria-expanded='true'] .close-icon,
     .site-nav[data-menu] [aria-expanded='false'] .menu-icon { animation: none; }
-    .site-nav::before, .site-nav[data-state='top']::before { transition: opacity 80ms; }
+    .site-nav { --nav-fade: 80ms ease; }
     .brand { transition: opacity 80ms, visibility 0s; }
   }
   /* Bar or menu button: 57.5rem, where the bar with About fits in every language (owner, 2026-11-27). */
