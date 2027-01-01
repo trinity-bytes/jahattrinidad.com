@@ -32,6 +32,9 @@ if (!look || !data.coverImage) throw new Error(`The Work card of "${slug}" needs
 const backdrop = await getImage({ src: look.backdrop, format: 'webp', width: 640, quality: 70 });
 
 const cover = data.coverImage;
+// Reserve the closed card's full width on phones (two 1.25rem gutters), even when
+// the narrower, open card appears first. Closing it then needs no larger image.
+const coverSizes = '(min-width: 64.0625rem) 644px, (min-width: 48rem) 480px, calc(100vw - 2.5rem)';
 // Opened, a cover keeps its own shape; only one taller than the board's 440 x 269 is cropped to it.
 const coverRatio = Math.max(440 / 269, cover.width / cover.height).toFixed(3);
 
@@ -59,8 +62,8 @@ const insideId = `work-${slug}-inside`;
       formats={['avif']}
       fallbackFormat="webp"
       alt={data.coverImageAlt ?? ''}
-      widths={[360, 480, 700, 960, 1290]}
-      sizes="(min-width: 64.0625rem) 644px, (min-width: 48rem) 480px, 92vw"
+      widths={[360, 480, 700, 780, 960, 1080, 1290]}
+      sizes={coverSizes}
       loading={eager ? 'eager' : 'lazy'}
     />
   </div>
