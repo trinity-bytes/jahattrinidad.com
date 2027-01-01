@@ -19,6 +19,12 @@ export const BCP47 = { en: 'en-US', es: 'es', pt: 'pt-BR' } as const;
 /** The owner's full name: author, `Person` JSON-LD and the alt text of their portrait. */
 export const OWNER_NAME = 'Jahat Trinidad';
 
+/**
+ * The owner's page on the site of ArcadiaDevs, the university team behind Viora. Only structured data
+ * names it, so search engines know both pages are about one person; the visible links do not.
+ */
+export const TEAM_PROFILE_URL = 'https://arcadiadevs.com/team/jahat-trinidad';
+
 /** Public contact address, shown by Contact and used by the chat fallback. */
 export const CONTACT_EMAIL = 'jahatjassiel@outlook.com';
 /** Web3Forms access key for the Contact chat. Public by design: it ships in the browser. */

@@ -4,7 +4,7 @@
  * resolved values into canonical/alternate descriptors.
  */
 import type { Locale, TranslationLink } from './content';
-import { BCP47, OWNER_NAME } from './consts.ts';
+import { BCP47, OWNER_NAME, TEAM_PROFILE_URL } from './consts.ts';
 
 /**
  * The site-wide social preview (visual-design 8.2, Figma `2822:17`). Pages
@@ -203,7 +203,7 @@ export function personNode(input: PersonInput): SchemaNode {
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Peruana de Ciencias Aplicadas' },
     // Each one is on the site already: the hero eyebrow and the experience entries.
     knowsAbout: ['Frontend development', 'Product design', 'Web development', 'Graphic design', 'Branding'],
-    sameAs: input.sameAs,
+    sameAs: [...input.sameAs, TEAM_PROFILE_URL],
   };
 }
 
