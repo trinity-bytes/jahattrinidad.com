@@ -90,6 +90,7 @@ export function startWall(hero: HTMLElement): Promise<void> {
       renderer?.resize(box.width, box.height, { ...geometry, centerY: person.top - box.top + person.height * 0.231, radius: focal * 0.028, pixelRatio });
     }
     dirty = true;
+    run();
   }
 
   function paint() {
@@ -106,6 +107,7 @@ export function startWall(hero: HTMLElement): Promise<void> {
   function jump() {
     motion = { position: target, velocity: 0 };
     dirty = true;
+    run();
     if (!isStatic()) return;
     const project = projects[wrap(target, count)];
     still.src = phone.matches ? project.screenSmall : project.screen;
@@ -121,11 +123,13 @@ export function startWall(hero: HTMLElement): Promise<void> {
       canvas.style.opacity = '0';
       setTimeout(() => { jump(); canvas.style.opacity = ''; }, 170);
     }
+    run();
   }
 
   function setPaused(value: boolean) {
     paused = value;
     setPauseButton(pauseButton, value);
+    run();
   }
 
   let last = 0;
@@ -133,6 +137,7 @@ export function startWall(hero: HTMLElement): Promise<void> {
     if (!onScreen) { running = false; return; }
     const seconds = Math.min(0.05, (now - last) / 1000);
     last = now;
+    let settling = false;
     if (!drag) {
       if (!paused && !held) {
         progress += (seconds * 1000) / WALL.dwell;
@@ -141,13 +146,16 @@ export function startWall(hero: HTMLElement): Promise<void> {
       if (!isStatic() && !reduced.matches) {
         const rest = target + WALL.drift * progress;
         motion = springStep(motion, rest, seconds);
-        if (Math.abs(rest - motion.position) + Math.abs(motion.velocity) > 1e-4) dirty = true;
+        settling = Math.abs(rest - motion.position) + Math.abs(motion.velocity) > 1e-4;
+        if (settling) dirty = true;
       }
     }
     const active = wrap(target, count);
     fills.forEach((fill, i) => { fill.style.transform = `scaleX(${i !== active ? 0 : paused ? 1 : Math.min(1, progress)})`; });
     if (dirty) { dirty = false; paint(); }
-    requestAnimationFrame(frame);
+    // Finish a manual turn even when paused. Drag and resize events wake the wall themselves.
+    if (settling || (!paused && !held && !drag)) requestAnimationFrame(frame);
+    else running = false;
   }
   function run() {
     if (running || !onScreen) return;
@@ -159,7 +167,7 @@ export function startWall(hero: HTMLElement): Promise<void> {
   pauseButton.addEventListener('click', () => setPaused(!paused));
   dots.forEach((dot, i) => dot.addEventListener('click', () => go(target + shortestTurn(target, i, count), true)));
   controls.addEventListener('focusin', (event) => { held = event.target instanceof Element && event.target.matches(':focus-visible'); });
-  controls.addEventListener('focusout', () => { held = false; });
+  controls.addEventListener('focusout', () => { held = false; run(); });
   reduced.addEventListener('change', () => { if (reduced.matches) { setPaused(true); jump(); } });
 
   canvas.addEventListener('pointerdown', (event) => {
@@ -173,7 +181,7 @@ export function startWall(hero: HTMLElement): Promise<void> {
     const panels = -(event.clientX - drag.x) / (geometry.focal * 0.78);
     const seconds = Math.max(1, event.timeStamp - drag.time) / 1000;
     drag.velocity += (panels / seconds - drag.velocity) * 0.35;
-    if (!reduced.matches) { motion.position += panels; dirty = true; }
+    if (!reduced.matches) { motion.position += panels; dirty = true; run(); }
     drag.x = event.clientX;
     drag.time = event.timeStamp;
   });

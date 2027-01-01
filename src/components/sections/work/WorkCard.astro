@@ -4,7 +4,7 @@
  * (Figma 2826:896 closed, 2826:862 open). Both sides are in the HTML and `data-open` picks one.
  * Accent, veil and backdrop come from looks.ts.
  */
-import { Image, getImage } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import type { Dictionary } from '../../../lib/i18n';
 import Button from '../../ui/Button.astro';
@@ -54,8 +54,10 @@ const insideId = `work-${slug}-inside`;
 >
   <img class="backdrop" src={backdrop.src} alt="" width="640" height="400" loading="lazy" />
   <div class="cover">
-    <Image
+    <Picture
       src={cover}
+      formats={['avif']}
+      fallbackFormat="webp"
       alt={data.coverImageAlt ?? ''}
       widths={[360, 480, 700, 960, 1290]}
       sizes="(min-width: 64.0625rem) 644px, (min-width: 48rem) 480px, 92vw"
