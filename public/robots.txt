@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
 
+# Decorative layers say nothing about the page they are on: keep them out of Google Images.
+# Only the image crawler reads this group, so Googlebot still renders the pages in full.
+# A new background needs a name that ends in -blurred, -cutout or -backdrop, or its own line here.
+User-agent: Googlebot-Image
+Disallow: /_astro/*-blurred.
+Disallow: /_astro/*-cutout.
+Disallow: /_astro/*-backdrop.
+Disallow: /_astro/cloud-forest-
+Disallow: /_astro/hill.
+Disallow: /_astro/flower.
+Disallow: /_astro/dandelion.
+Disallow: /_astro/ferns.
+Disallow: /_astro/heart-
+Disallow: /_astro/still-
+
 Sitemap: https://jahattrinidad.com/sitemap-index.xml
