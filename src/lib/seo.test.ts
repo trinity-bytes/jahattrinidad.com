@@ -66,7 +66,12 @@ test('the person has one site-wide @id, a square portrait and only sourced facts
   assert.equal(person.alumniOf.name, 'Universidad Peruana de Ciencias Aplicadas');
   assert.equal(person.address.addressLocality, 'Lima');
   assert.ok(person.knowsAbout.length > 0);
-  assert.deepEqual(person.sameAs, ['https://github.com/trinity-bytes', 'https://x.com/trinitybytes']);
+  // The given profiles first, then the team page, which is not one of the visible links.
+  assert.deepEqual(person.sameAs, [
+    'https://github.com/trinity-bytes',
+    'https://x.com/trinitybytes',
+    'https://arcadiadevs.com/team/jahat-trinidad',
+  ]);
 });
 
 test('the website node names the site and is published by the person', () => {
